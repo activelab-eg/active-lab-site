@@ -70,22 +70,38 @@
   .services-intro{margin:-8px 0 14px;color:var(--muted);font-size:.95rem}
   .cats{display:flex;flex-direction:column;gap:10px}
   .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .cat summary{
+  .cat > summary{
     display:flex;align-items:center;gap:10px;cursor:pointer;
     padding:14px 16px;font-weight:700;font-size:1.02rem;color:var(--blue-dark);
     list-style:none;
   }
-  .cat summary::-webkit-details-marker{display:none}
-  .cat summary::after{
+  .cat > summary::-webkit-details-marker{display:none}
+  .cat > summary::after{
     content:"\25BE";margin-inline-start:auto;color:var(--red);font-size:.9rem;
     transition:transform .15s ease;
   }
-  .cat[open] summary::after{transform:rotate(180deg)}
+  .cat[open] > summary::after{transform:rotate(180deg)}
   .cat-count{
     font-size:.78rem;font-weight:700;color:var(--blue);background:#eaf2fb;
     border-radius:999px;padding:2px 10px;white-space:nowrap;
   }
-  .tests{list-style:none;margin:0;padding:2px 16px 14px;columns:1;column-gap:22px}
+  .subs{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
+  .sub{background:#fbfdff;border:1px solid var(--line);border-radius:10px}
+  .sub > summary{
+    display:flex;align-items:center;gap:8px;cursor:pointer;
+    padding:11px 14px;font-weight:700;font-size:.95rem;color:#22405f;list-style:none;
+  }
+  .sub > summary::-webkit-details-marker{display:none}
+  .sub > summary::after{
+    content:"\25BE";margin-inline-start:auto;color:#8298ae;font-size:.78rem;
+    transition:transform .15s ease;
+  }
+  .sub[open] > summary::after{transform:rotate(180deg)}
+  .sub-count{
+    font-size:.74rem;font-weight:700;color:var(--muted);background:#eef4fb;
+    border-radius:999px;padding:1px 8px;white-space:nowrap;
+  }
+  .tests{list-style:none;margin:0;padding:0 14px 12px;columns:1;column-gap:22px}
   .tests li{
     font-size:.9rem;line-height:1.6;padding:4px 0;border-bottom:1px solid #f0f4f8;
     break-inside:avoid;direction:ltr;text-align:left;unicode-bidi:isolate;color:#2b3a49;
@@ -171,495 +187,665 @@
 
   <section class="sec" id="services">
     <h2>الخدمات</h2>
-    <p class="services-intro">قائمة التحاليل المتاحة، مرتبة في ست مجموعات. اضغط على أي مجموعة لعرض تحاليلها.</p>
+    <p class="services-intro">قائمة التحاليل المتاحة، مرتبة في ست مجموعات، وكل مجموعة مقسومة أقسام فرعية. اضغط على القسم ثم على القسم الفرعي لعرض التحاليل.</p>
     <div class="cats">
     <details class="cat">
       <summary><span class="cat-name">تحاليل الدم</span><span class="cat-count">44 تحليل</span></summary>
-      <ul class="tests">
-        <li>ABO</li>
-        <li>Bleeding Time</li>
-        <li>Blood Rh</li>
-        <li>CBC</li>
-        <li>Clotting Time</li>
-        <li>Cross matching</li>
-        <li>Cross matching (including viral screening)</li>
-        <li>D-dimer</li>
-        <li>Direct Coombs</li>
-        <li>ESR</li>
-        <li>Factor II</li>
-        <li>Factor IX (F. 9)</li>
-        <li>Factor V (F. 5)</li>
-        <li>Factor V Leiden by PCR</li>
-        <li>Factor VII (F. 7)</li>
-        <li>Factor VIII (F. 8)</li>
-        <li>Factor X (F. 10)</li>
-        <li>Factor XI (F. 11)</li>
-        <li>Factor XII (F. 12)</li>
-        <li>FDP</li>
-        <li>Fibrinogen Level</li>
-        <li>G6PD (Qualitative)</li>
-        <li>G6PD (Quantitative)</li>
-        <li>Hct</li>
-        <li>Hemoglobin electrophoresis</li>
-        <li>Hgb</li>
-        <li>Hgb And Indices</li>
-        <li>Indirect Coombs</li>
-        <li>Osmotic fragility</li>
-        <li>Plasminogen</li>
-        <li>Plt</li>
-        <li>Protien C</li>
-        <li>Protien S</li>
-        <li>PRP</li>
-        <li>PT</li>
-        <li>PTT</li>
-        <li>RBC</li>
-        <li>Renal Failure (Hgb)</li>
-        <li>RETICS (Reticulocyte Count)</li>
-        <li>Rh Antibody Titre</li>
-        <li>Sickle cell smear</li>
-        <li>Thrombin Time (TT)</li>
-        <li>WBC</li>
-        <li>WBCs And Diff.</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">صورة الدم العامة</span><span class="sub-count">10</span></summary>
+          <ul class="tests">
+            <li>CBC</li>
+            <li>ESR</li>
+            <li>Hct</li>
+            <li>Hgb</li>
+            <li>Hgb And Indices</li>
+            <li>Plt</li>
+            <li>RBC</li>
+            <li>RETICS (Reticulocyte Count)</li>
+            <li>WBC</li>
+            <li>WBCs And Diff.</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-count">7</span></summary>
+          <ul class="tests">
+            <li>ABO</li>
+            <li>Blood Rh</li>
+            <li>Cross matching</li>
+            <li>Cross matching (including viral screening)</li>
+            <li>Direct Coombs</li>
+            <li>Indirect Coombs</li>
+            <li>Rh Antibody Titre</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-count">20</span></summary>
+          <ul class="tests">
+            <li>Bleeding Time</li>
+            <li>Clotting Time</li>
+            <li>D-dimer</li>
+            <li>Factor II</li>
+            <li>Factor IX (F. 9)</li>
+            <li>Factor V (F. 5)</li>
+            <li>Factor V Leiden by PCR</li>
+            <li>Factor VII (F. 7)</li>
+            <li>Factor VIII (F. 8)</li>
+            <li>Factor X (F. 10)</li>
+            <li>Factor XI (F. 11)</li>
+            <li>Factor XII (F. 12)</li>
+            <li>FDP</li>
+            <li>Fibrinogen Level</li>
+            <li>Plasminogen</li>
+            <li>Protien C</li>
+            <li>Protien S</li>
+            <li>PT</li>
+            <li>PTT</li>
+            <li>Thrombin Time (TT)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-count">7</span></summary>
+          <ul class="tests">
+            <li>G6PD (Qualitative)</li>
+            <li>G6PD (Quantitative)</li>
+            <li>Hemoglobin electrophoresis</li>
+            <li>Osmotic fragility</li>
+            <li>PRP</li>
+            <li>Renal Failure (Hgb)</li>
+            <li>Sickle cell smear</li>
+          </ul>
+        </details>
+      </div>
     </details>
     <details class="cat">
       <summary><span class="cat-name">الكيمياء</span><span class="cat-count">155 تحليل</span></summary>
-      <ul class="tests">
-        <li>5\ Nucleotidase</li>
-        <li>A/G Ratio</li>
-        <li>ACE</li>
-        <li>Acetone in urine</li>
-        <li>Albumin</li>
-        <li>Albumin (Urine)</li>
-        <li>Albumin / creatinine ratio</li>
-        <li>Alcohol (In blood)</li>
-        <li>Aldolase</li>
-        <li>Alk. Ph.</li>
-        <li>Aluminium (blood)</li>
-        <li>Aluminium (urine)</li>
-        <li>Aminogram (plasma)</li>
-        <li>Aminogram (urine)</li>
-        <li>Amonia</li>
-        <li>Amphetamine</li>
-        <li>Amylase</li>
-        <li>Arsenic (blood)</li>
-        <li>Arsenic (urine)</li>
-        <li>AST/ALT Ratio</li>
-        <li>B2 Microglobulin (Serum)</li>
-        <li>B2 Microglobulin (Urine)</li>
-        <li>Barbiturate</li>
-        <li>Bence jones protein (Urine)</li>
-        <li>Benzodiazepine (Valium)</li>
-        <li>Bicarbonate</li>
-        <li>Bilirubin Direct</li>
-        <li>Bilirubin Indirect</li>
-        <li>Bilirubin Total</li>
-        <li>Biotin</li>
-        <li>Blood Gases</li>
-        <li>Blood ph</li>
-        <li>Blood Urea Nitrogen (BUN)</li>
-        <li>Cadmium (blood)</li>
-        <li>Cadmium (urine)</li>
-        <li>Calcium (Ca) urine</li>
-        <li>Calcium (Ionized) serum</li>
-        <li>Calcium (Total) serum</li>
-        <li>Calcium/creatinine ratio</li>
-        <li>Cannabinoids (Hashish, Banjo)</li>
-        <li>Chlorides (CL) CSF</li>
-        <li>Chlorides (CL) serum</li>
-        <li>Chlorides (CL) urine</li>
-        <li>Cholesterol</li>
-        <li>Chromium (blood)</li>
-        <li>Chromium (urine)</li>
-        <li>CK (MB)</li>
-        <li>CK (Total)</li>
-        <li>Cobalt (blood)</li>
-        <li>Cobalt (urine)</li>
-        <li>Cocaine</li>
-        <li>Copper (blood)</li>
-        <li>Copper (urine)</li>
-        <li>Creatinine (Serum)</li>
-        <li>Creatinine (urine)</li>
-        <li>Creatinine After</li>
-        <li>Creatinine Before</li>
-        <li>Creatinine Clearance</li>
-        <li>Cyclosporine</li>
-        <li>Depakene (Valporic acid, Epilim)</li>
-        <li>Digoxin (Lanoxin)</li>
-        <li>eAG</li>
-        <li>Ecstasy</li>
-        <li>eGFR</li>
-        <li>Estimated GFR</li>
-        <li>FBG</li>
-        <li>Ferritin</li>
-        <li>Folate (Folic Acid)</li>
-        <li>Fructosamine</li>
-        <li>GGT</li>
-        <li>Globulin</li>
-        <li>GLUCOSE TOLERANCE CURVE</li>
-        <li>Glycosylated Hb</li>
-        <li>HbA1C</li>
-        <li>HDL</li>
-        <li>Homocystein</li>
-        <li>Imipramine</li>
-        <li>Iron Total (Serum)</li>
-        <li>Lactate</li>
-        <li>LDH</li>
-        <li>LDL</li>
-        <li>Lead (blood)</li>
-        <li>Lead (urine)</li>
-        <li>Lipase</li>
-        <li>Lipoprotein a</li>
-        <li>Lithium</li>
-        <li>Magnesium (Mg) CSF</li>
-        <li>Magnesium (Mg) serum</li>
-        <li>Magnesium (Mg) urine</li>
-        <li>Mercury (blood)</li>
-        <li>Mercury (urine)</li>
-        <li>Methotrexate</li>
-        <li>Microalbumin (Random)</li>
-        <li>Microalbuminuria</li>
-        <li>Nickel (blood)</li>
-        <li>Nickel (urine)</li>
-        <li>Non-HDL</li>
-        <li>Opiate (Heroin)</li>
-        <li>Osmolality. (serum)</li>
-        <li>Osmolality. (urine)</li>
-        <li>Phenobarbitone</li>
-        <li>Phenytoin (Epanutin, Dilantin)</li>
-        <li>Phosphorous (Ph) serum</li>
-        <li>Phosphorous (Ph) urine</li>
-        <li>Potassium (k) serum</li>
-        <li>Potassium (k) urine</li>
-        <li>PPBG</li>
-        <li>Protein electrophoresis</li>
-        <li>Protein in urine</li>
-        <li>Protein/creatinine ratio</li>
-        <li>Pyruvate</li>
-        <li>RBG</li>
-        <li>Renal Failure (Ca)</li>
-        <li>Renal Failure (k)</li>
-        <li>Renal Failure (Na)</li>
-        <li>Selenium (blood)</li>
-        <li>Selenium (urine)</li>
-        <li>Serum Transferrin</li>
-        <li>SGOT (AST)</li>
-        <li>SGPT (ALT)</li>
-        <li>Sodium (Na) serum</li>
-        <li>Sodium (Na) urine</li>
-        <li>Tacrolimus</li>
-        <li>Tegretol (Carbamazepine)</li>
-        <li>Theophylline</li>
-        <li>TIBC</li>
-        <li>Total Lipids</li>
-        <li>Total Protein</li>
-        <li>Tramadol</li>
-        <li>Transferrin</li>
-        <li>Transferrin Saturation</li>
-        <li>Triglyceride</li>
-        <li>Troponin (I)</li>
-        <li>Troponin (T)</li>
-        <li>UIBC</li>
-        <li>Urea</li>
-        <li>Urea After</li>
-        <li>Urea Before</li>
-        <li>Uric Acid</li>
-        <li>Uric Acid (Urine)</li>
-        <li>Uric acid/creatinine ratio</li>
-        <li>Vancomycin</li>
-        <li>Vitamin A</li>
-        <li>Vitamin B1</li>
-        <li>Vitamin B12</li>
-        <li>Vitamin B2</li>
-        <li>Vitamin B6</li>
-        <li>Vitamin C</li>
-        <li>Vitamin D</li>
-        <li>Vitamin D3</li>
-        <li>Vitamin E</li>
-        <li>Vitamin K</li>
-        <li>VLDL</li>
-        <li>Zinc (blood)</li>
-        <li>Zinc (urine)</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">الفيتامينات</span><span class="sub-count">12</span></summary>
+          <ul class="tests">
+            <li>Biotin</li>
+            <li>Folate (Folic Acid)</li>
+            <li>Vitamin A</li>
+            <li>Vitamin B1</li>
+            <li>Vitamin B12</li>
+            <li>Vitamin B2</li>
+            <li>Vitamin B6</li>
+            <li>Vitamin C</li>
+            <li>Vitamin D</li>
+            <li>Vitamin D3</li>
+            <li>Vitamin E</li>
+            <li>Vitamin K</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الأدوية والسموم</span><span class="sub-count">21</span></summary>
+          <ul class="tests">
+            <li>Alcohol (In blood)</li>
+            <li>Amphetamine</li>
+            <li>Barbiturate</li>
+            <li>Benzodiazepine (Valium)</li>
+            <li>Cannabinoids (Hashish, Banjo)</li>
+            <li>Cocaine</li>
+            <li>Cyclosporine</li>
+            <li>Depakene (Valporic acid, Epilim)</li>
+            <li>Digoxin (Lanoxin)</li>
+            <li>Ecstasy</li>
+            <li>Imipramine</li>
+            <li>Lithium</li>
+            <li>Methotrexate</li>
+            <li>Opiate (Heroin)</li>
+            <li>Phenobarbitone</li>
+            <li>Phenytoin (Epanutin, Dilantin)</li>
+            <li>Tacrolimus</li>
+            <li>Tegretol (Carbamazepine)</li>
+            <li>Theophylline</li>
+            <li>Tramadol</li>
+            <li>Vancomycin</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">غازات الدم والحموضة</span><span class="sub-count">4</span></summary>
+          <ul class="tests">
+            <li>Blood Gases</li>
+            <li>Blood ph</li>
+            <li>Lactate</li>
+            <li>Pyruvate</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">السكر</span><span class="sub-count">9</span></summary>
+          <ul class="tests">
+            <li>Acetone in urine</li>
+            <li>eAG</li>
+            <li>FBG</li>
+            <li>Fructosamine</li>
+            <li>GLUCOSE TOLERANCE CURVE</li>
+            <li>Glycosylated Hb</li>
+            <li>HbA1C</li>
+            <li>PPBG</li>
+            <li>RBG</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">وظائف الكبد</span><span class="sub-count">15</span></summary>
+          <ul class="tests">
+            <li>5\ Nucleotidase</li>
+            <li>A/G Ratio</li>
+            <li>Albumin</li>
+            <li>Alk. Ph.</li>
+            <li>Amonia</li>
+            <li>AST/ALT Ratio</li>
+            <li>Bilirubin Direct</li>
+            <li>Bilirubin Indirect</li>
+            <li>Bilirubin Total</li>
+            <li>GGT</li>
+            <li>Globulin</li>
+            <li>Protein electrophoresis</li>
+            <li>SGOT (AST)</li>
+            <li>SGPT (ALT)</li>
+            <li>Total Protein</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">وظائف الكلى</span><span class="sub-count">29</span></summary>
+          <ul class="tests">
+            <li>Albumin (Urine)</li>
+            <li>Albumin / creatinine ratio</li>
+            <li>B2 Microglobulin (Serum)</li>
+            <li>B2 Microglobulin (Urine)</li>
+            <li>Bence jones protein (Urine)</li>
+            <li>Blood Urea Nitrogen (BUN)</li>
+            <li>Calcium/creatinine ratio</li>
+            <li>Creatinine (Serum)</li>
+            <li>Creatinine (urine)</li>
+            <li>Creatinine After</li>
+            <li>Creatinine Before</li>
+            <li>Creatinine Clearance</li>
+            <li>eGFR</li>
+            <li>Estimated GFR</li>
+            <li>Microalbumin (Random)</li>
+            <li>Microalbuminuria</li>
+            <li>Osmolality. (serum)</li>
+            <li>Osmolality. (urine)</li>
+            <li>Protein in urine</li>
+            <li>Protein/creatinine ratio</li>
+            <li>Renal Failure (Ca)</li>
+            <li>Renal Failure (k)</li>
+            <li>Renal Failure (Na)</li>
+            <li>Urea</li>
+            <li>Urea After</li>
+            <li>Urea Before</li>
+            <li>Uric Acid</li>
+            <li>Uric Acid (Urine)</li>
+            <li>Uric acid/creatinine ratio</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الدهون</span><span class="sub-count">8</span></summary>
+          <ul class="tests">
+            <li>Cholesterol</li>
+            <li>HDL</li>
+            <li>LDL</li>
+            <li>Lipoprotein a</li>
+            <li>Non-HDL</li>
+            <li>Total Lipids</li>
+            <li>Triglyceride</li>
+            <li>VLDL</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الأملاح والكهارل</span><span class="sub-count">16</span></summary>
+          <ul class="tests">
+            <li>Bicarbonate</li>
+            <li>Calcium (Ca) urine</li>
+            <li>Calcium (Ionized) serum</li>
+            <li>Calcium (Total) serum</li>
+            <li>Chlorides (CL) CSF</li>
+            <li>Chlorides (CL) serum</li>
+            <li>Chlorides (CL) urine</li>
+            <li>Magnesium (Mg) CSF</li>
+            <li>Magnesium (Mg) serum</li>
+            <li>Magnesium (Mg) urine</li>
+            <li>Phosphorous (Ph) serum</li>
+            <li>Phosphorous (Ph) urine</li>
+            <li>Potassium (k) serum</li>
+            <li>Potassium (k) urine</li>
+            <li>Sodium (Na) serum</li>
+            <li>Sodium (Na) urine</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-count">22</span></summary>
+          <ul class="tests">
+            <li>Aluminium (blood)</li>
+            <li>Aluminium (urine)</li>
+            <li>Arsenic (blood)</li>
+            <li>Arsenic (urine)</li>
+            <li>Cadmium (blood)</li>
+            <li>Cadmium (urine)</li>
+            <li>Chromium (blood)</li>
+            <li>Chromium (urine)</li>
+            <li>Cobalt (blood)</li>
+            <li>Cobalt (urine)</li>
+            <li>Copper (blood)</li>
+            <li>Copper (urine)</li>
+            <li>Lead (blood)</li>
+            <li>Lead (urine)</li>
+            <li>Mercury (blood)</li>
+            <li>Mercury (urine)</li>
+            <li>Nickel (blood)</li>
+            <li>Nickel (urine)</li>
+            <li>Selenium (blood)</li>
+            <li>Selenium (urine)</li>
+            <li>Zinc (blood)</li>
+            <li>Zinc (urine)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-count">6</span></summary>
+          <ul class="tests">
+            <li>Aldolase</li>
+            <li>CK (MB)</li>
+            <li>CK (Total)</li>
+            <li>LDH</li>
+            <li>Troponin (I)</li>
+            <li>Troponin (T)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-count">7</span></summary>
+          <ul class="tests">
+            <li>Ferritin</li>
+            <li>Iron Total (Serum)</li>
+            <li>Serum Transferrin</li>
+            <li>TIBC</li>
+            <li>Transferrin</li>
+            <li>Transferrin Saturation</li>
+            <li>UIBC</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-count">6</span></summary>
+          <ul class="tests">
+            <li>ACE</li>
+            <li>Aminogram (plasma)</li>
+            <li>Aminogram (urine)</li>
+            <li>Amylase</li>
+            <li>Homocystein</li>
+            <li>Lipase</li>
+          </ul>
+        </details>
+      </div>
     </details>
     <details class="cat">
       <summary><span class="cat-name">الهرمونات</span><span class="cat-count">59 تحليل</span></summary>
-      <ul class="tests">
-        <li>17 OH Progesterone</li>
-        <li>ACTH (9 AM)</li>
-        <li>ACTH (9 PM)</li>
-        <li>Adrenaline</li>
-        <li>Aldosterone</li>
-        <li>AMH</li>
-        <li>Androstenedione</li>
-        <li>Anti Diuretic hormone</li>
-        <li>BHCG pregnancy in serum Quant.</li>
-        <li>C-Peptide (Fasting)</li>
-        <li>C-Peptide (Posprendial)</li>
-        <li>C-Peptide (Urine)</li>
-        <li>Calcitonin</li>
-        <li>Catecholamines (Urine)</li>
-        <li>Cortisol (9 AM)</li>
-        <li>Cortisol (9 PM)</li>
-        <li>Cortisol (Urine)</li>
-        <li>DHEA</li>
-        <li>DHEA-S</li>
-        <li>DHT</li>
-        <li>Dopamine</li>
-        <li>Dopamine Beta hydroxylase</li>
-        <li>E1 (Estrone)</li>
-        <li>E2 (Estradiol)</li>
-        <li>E3 (Estriol)</li>
-        <li>Erythropoietin (EPO)</li>
-        <li>Free T3</li>
-        <li>Free T4</li>
-        <li>FSH</li>
-        <li>FTI</li>
-        <li>Gastrin</li>
-        <li>Glucagon</li>
-        <li>Growth Hormone</li>
-        <li>Homa-IR</li>
-        <li>Insulin (120 Min.)</li>
-        <li>Insulin (180 Min.)</li>
-        <li>Insulin (30 Min.)</li>
-        <li>Insulin (60 Min.)</li>
-        <li>Insulin (Fasting)</li>
-        <li>LH</li>
-        <li>Noradrenaline</li>
-        <li>Oesteocalcin</li>
-        <li>Parathormone (PTH)</li>
-        <li>PBI</li>
-        <li>pregnancy in serum Qualt.</li>
-        <li>pregnancy in urine Qualt.</li>
-        <li>Progesterone</li>
-        <li>Prolactin</li>
-        <li>Renin</li>
-        <li>SHBG</li>
-        <li>T3RU</li>
-        <li>Testosterone Free</li>
-        <li>Testosterone Total</li>
-        <li>Thyroglobulin</li>
-        <li>Total T3</li>
-        <li>Total T4</li>
-        <li>TSH</li>
-        <li>TSH ReceptorAntibody:TRAB</li>
-        <li>VMA (Urine)</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">الغدة الدرقية</span><span class="sub-count">11</span></summary>
+          <ul class="tests">
+            <li>Calcitonin</li>
+            <li>Free T3</li>
+            <li>Free T4</li>
+            <li>FTI</li>
+            <li>PBI</li>
+            <li>T3RU</li>
+            <li>Thyroglobulin</li>
+            <li>Total T3</li>
+            <li>Total T4</li>
+            <li>TSH</li>
+            <li>TSH ReceptorAntibody:TRAB</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-count">19</span></summary>
+          <ul class="tests">
+            <li>17 OH Progesterone</li>
+            <li>AMH</li>
+            <li>Androstenedione</li>
+            <li>BHCG pregnancy in serum Quant.</li>
+            <li>DHEA</li>
+            <li>DHEA-S</li>
+            <li>DHT</li>
+            <li>E1 (Estrone)</li>
+            <li>E2 (Estradiol)</li>
+            <li>E3 (Estriol)</li>
+            <li>FSH</li>
+            <li>LH</li>
+            <li>pregnancy in serum Qualt.</li>
+            <li>pregnancy in urine Qualt.</li>
+            <li>Progesterone</li>
+            <li>Prolactin</li>
+            <li>SHBG</li>
+            <li>Testosterone Free</li>
+            <li>Testosterone Total</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-count">15</span></summary>
+          <ul class="tests">
+            <li>ACTH (9 AM)</li>
+            <li>ACTH (9 PM)</li>
+            <li>Adrenaline</li>
+            <li>Aldosterone</li>
+            <li>Anti Diuretic hormone</li>
+            <li>Catecholamines (Urine)</li>
+            <li>Cortisol (9 AM)</li>
+            <li>Cortisol (9 PM)</li>
+            <li>Cortisol (Urine)</li>
+            <li>Dopamine</li>
+            <li>Dopamine Beta hydroxylase</li>
+            <li>Growth Hormone</li>
+            <li>Noradrenaline</li>
+            <li>Renin</li>
+            <li>VMA (Urine)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-count">10</span></summary>
+          <ul class="tests">
+            <li>C-Peptide (Fasting)</li>
+            <li>C-Peptide (Posprendial)</li>
+            <li>C-Peptide (Urine)</li>
+            <li>Glucagon</li>
+            <li>Homa-IR</li>
+            <li>Insulin (120 Min.)</li>
+            <li>Insulin (180 Min.)</li>
+            <li>Insulin (30 Min.)</li>
+            <li>Insulin (60 Min.)</li>
+            <li>Insulin (Fasting)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">هرمونات أخرى</span><span class="sub-count">4</span></summary>
+          <ul class="tests">
+            <li>Erythropoietin (EPO)</li>
+            <li>Gastrin</li>
+            <li>Oesteocalcin</li>
+            <li>Parathormone (PTH)</li>
+          </ul>
+        </details>
+      </div>
     </details>
     <details class="cat">
       <summary><span class="cat-name">المناعة والأمصال</span><span class="cat-count">158 تحليل</span></summary>
-      <ul class="tests">
-        <li>AFP</li>
-        <li>Alpha-1 antitrypsin</li>
-        <li>Alpha-2 macroglobulin</li>
-        <li>Ambeic antibody</li>
-        <li>Amyloid A protein</li>
-        <li>ANA (Elisa)</li>
-        <li>ANA (IFA)</li>
-        <li>ANCA-Total</li>
-        <li>Anti Cardiolipin IgG (ACL IgG)</li>
-        <li>Anti Cardiolipin IgM (ACL IgM)</li>
-        <li>Anti CCP antibodies</li>
-        <li>Anti Centromere Antibodies</li>
-        <li>Anti Endomysial IgA</li>
-        <li>Anti Jo1</li>
-        <li>Anti Keratin Antibodies</li>
-        <li>Anti LKM (Liver Kidney Microsomal Antibody)</li>
-        <li>Anti Microsomal Antibody</li>
-        <li>Anti Mitochondrial antibody (AMA)</li>
-        <li>Anti Parietal Cell Antibody (APA)</li>
-        <li>Anti Phospholipid IgG (APL IgG)</li>
-        <li>Anti Phospholipid IgM (APL IgM)</li>
-        <li>Anti reticulin</li>
-        <li>Anti Scl 70</li>
-        <li>Anti Smith</li>
-        <li>Anti Smooth muscle antibody (ASMA)</li>
-        <li>Anti SSA (Ro)</li>
-        <li>Anti SSB (La)</li>
-        <li>Anti thrombin III</li>
-        <li>Anti Thyroglobulin Ab</li>
-        <li>Anti Thyroid Peroxidase Ab (Anti TPO)</li>
-        <li>Anti-DGP Ab</li>
-        <li>Anti-gliadin IgA</li>
-        <li>Anti-gliadin IgG</li>
-        <li>Anti-RNP</li>
-        <li>Apolipoprotein A1</li>
-        <li>Apolipoprotein B</li>
-        <li>ASCA-IgG</li>
-        <li>ASOT</li>
-        <li>B2 Glycoprotein IgM</li>
-        <li>Bilharzias Antibodies (serum)</li>
-        <li>Bilharzias Antigen (serum)</li>
-        <li>Bilharzias Antigen (urine)</li>
-        <li>Brucella (IgG)</li>
-        <li>Brucella (IgM)</li>
-        <li>Brucella Test</li>
-        <li>C3</li>
-        <li>C4</li>
-        <li>CA 125</li>
-        <li>CA 15.3</li>
-        <li>CA 19.9</li>
-        <li>CD 10</li>
-        <li>CD 19</li>
-        <li>CD 20</li>
-        <li>CD 3</li>
-        <li>CD 34</li>
-        <li>CD 5</li>
-        <li>CD 7</li>
-        <li>CEA</li>
-        <li>Ceruloplasmin</li>
-        <li>Chlamydia antigen</li>
-        <li>Chlamydia lgG</li>
-        <li>CMV DNA by PCR</li>
-        <li>CMV IgG</li>
-        <li>CMV IgM</li>
-        <li>CRP</li>
-        <li>Cryoglobulins</li>
-        <li>ds-DNA (Anti DNA antibody)</li>
-        <li>Endomysial IgG</li>
-        <li>Epstein barr virus (EBV IgG)</li>
-        <li>Epstein barr virus (EBV IgM)</li>
-        <li>Fasciola antibody</li>
-        <li>H pylori Ab (Serum)</li>
-        <li>H pylori Ag (Stool) (Automated Elisa)</li>
-        <li>H pylori Ag in Stool</li>
-        <li>H pylori biopsy</li>
-        <li>H pylori IgA (Serum)</li>
-        <li>H pylori IgG (Serum)</li>
-        <li>H pylori IgM (Serum)</li>
-        <li>Haptoglobin</li>
-        <li>HAV Antibodies</li>
-        <li>HAV IgG antibodies</li>
-        <li>HAV IgM antibodies</li>
-        <li>HBc IgG antibodies</li>
-        <li>HBc IgM antibodies</li>
-        <li>HBe antibodies</li>
-        <li>HBe antigen</li>
-        <li>HBs antibodies</li>
-        <li>HBs Antigen</li>
-        <li>HBV - DNA (Qualitative) by PCR</li>
-        <li>HBV - DNA (Quantitative) by PCR</li>
-        <li>HCV - RNA (Qualitative) by PCR</li>
-        <li>HCV - RNA (Quantitative) by PCR</li>
-        <li>HCV antibodies</li>
-        <li>HCV genotyping</li>
-        <li>HCV IgG antibodies</li>
-        <li>HCV in liver biopsy by (ISH)</li>
-        <li>HCV lgM</li>
-        <li>HDV antibody (total)</li>
-        <li>HDV IgG</li>
-        <li>HDV IgM</li>
-        <li>Herpes IgG I</li>
-        <li>Herpes IgG II</li>
-        <li>Herpes IgM I</li>
-        <li>Herpes IgM II</li>
-        <li>HEV antibodies IgM</li>
-        <li>HEV antibody IgG</li>
-        <li>HGV-RNA by PCR</li>
-        <li>HIV Antibody</li>
-        <li>HIV by PCR</li>
-        <li>HIV by Western Blott</li>
-        <li>HLA B27</li>
-        <li>HLA Class l (ABC)</li>
-        <li>HLA Class ll (DR) by PCR</li>
-        <li>HSV (I) DNA by PCR</li>
-        <li>HSV (II) DNA by PCR</li>
-        <li>Hydatid antibody</li>
-        <li>IgA</li>
-        <li>IgD</li>
-        <li>IgE Food allergy test panel</li>
-        <li>IgE Inhalant allergy testing panel</li>
-        <li>IgM</li>
-        <li>Islet cell anti body</li>
-        <li>LE cell</li>
-        <li>Lupus Anticoagulant</li>
-        <li>Mixed Allergy Panel (Food &amp; Inhalant) (40 Causes)</li>
-        <li>Monospot</li>
-        <li>Neutrophil Function (chemotoxis)</li>
-        <li>Neutrophil Function (NBT)</li>
-        <li>NSE</li>
-        <li>Paul Bunnel</li>
-        <li>Pediatric Panel (Food &amp; Inhalant) (20 Causes of Al</li>
-        <li>Procalcitonin</li>
-        <li>PSA (Free)</li>
-        <li>PSA (Total)</li>
-        <li>PSA Ratio</li>
-        <li>RF (Rheumatoid Factor)</li>
-        <li>Rose waller (titre)</li>
-        <li>Rota virus antigen detection</li>
-        <li>RPR</li>
-        <li>Rubella IgG</li>
-        <li>Rubella IgM</li>
-        <li>Salm. paratyphi AH Ab</li>
-        <li>Salm. paratyphi BH Ab</li>
-        <li>Salmonella typhi (IgG)</li>
-        <li>Salmonella typhi (IgM)</li>
-        <li>TB - DNA by PCR</li>
-        <li>Tissue Transglutaminase(IgA)</li>
-        <li>Tissue Transglutaminase(IgG)</li>
-        <li>Total IgE</li>
-        <li>Total IgG</li>
-        <li>Toxo IgG</li>
-        <li>Toxo IgM</li>
-        <li>Toxo IHA</li>
-        <li>TPHA</li>
-        <li>TUBERCULIN TEST</li>
-        <li>VDRL</li>
-        <li>Weil Felix Test</li>
-        <li>Widal Test</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">فيروسات الكبد</span><span class="sub-count">24</span></summary>
+          <ul class="tests">
+            <li>HAV Antibodies</li>
+            <li>HAV IgG antibodies</li>
+            <li>HAV IgM antibodies</li>
+            <li>HBc IgG antibodies</li>
+            <li>HBc IgM antibodies</li>
+            <li>HBe antibodies</li>
+            <li>HBe antigen</li>
+            <li>HBs antibodies</li>
+            <li>HBs Antigen</li>
+            <li>HBV - DNA (Qualitative) by PCR</li>
+            <li>HBV - DNA (Quantitative) by PCR</li>
+            <li>HCV - RNA (Qualitative) by PCR</li>
+            <li>HCV - RNA (Quantitative) by PCR</li>
+            <li>HCV antibodies</li>
+            <li>HCV genotyping</li>
+            <li>HCV IgG antibodies</li>
+            <li>HCV in liver biopsy by (ISH)</li>
+            <li>HCV lgM</li>
+            <li>HDV antibody (total)</li>
+            <li>HDV IgG</li>
+            <li>HDV IgM</li>
+            <li>HEV antibodies IgM</li>
+            <li>HEV antibody IgG</li>
+            <li>HGV-RNA by PCR</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الفيروسات</span><span class="sub-count">19</span></summary>
+          <ul class="tests">
+            <li>CMV DNA by PCR</li>
+            <li>CMV IgG</li>
+            <li>CMV IgM</li>
+            <li>Epstein barr virus (EBV IgG)</li>
+            <li>Epstein barr virus (EBV IgM)</li>
+            <li>Herpes IgG I</li>
+            <li>Herpes IgG II</li>
+            <li>Herpes IgM I</li>
+            <li>Herpes IgM II</li>
+            <li>HIV Antibody</li>
+            <li>HIV by PCR</li>
+            <li>HIV by Western Blott</li>
+            <li>HSV (I) DNA by PCR</li>
+            <li>HSV (II) DNA by PCR</li>
+            <li>Monospot</li>
+            <li>Paul Bunnel</li>
+            <li>Rota virus antigen detection</li>
+            <li>Rubella IgG</li>
+            <li>Rubella IgM</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-count">8</span></summary>
+          <ul class="tests">
+            <li>Anti Endomysial IgA</li>
+            <li>Anti-DGP Ab</li>
+            <li>Anti-gliadin IgA</li>
+            <li>Anti-gliadin IgG</li>
+            <li>ASCA-IgG</li>
+            <li>Endomysial IgG</li>
+            <li>Tissue Transglutaminase(IgA)</li>
+            <li>Tissue Transglutaminase(IgG)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">دلالات الأورام</span><span class="sub-count">9</span></summary>
+          <ul class="tests">
+            <li>AFP</li>
+            <li>CA 125</li>
+            <li>CA 15.3</li>
+            <li>CA 19.9</li>
+            <li>CEA</li>
+            <li>NSE</li>
+            <li>PSA (Free)</li>
+            <li>PSA (Total)</li>
+            <li>PSA Ratio</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">المناعة الذاتية</span><span class="sub-count">32</span></summary>
+          <ul class="tests">
+            <li>ANA (Elisa)</li>
+            <li>ANA (IFA)</li>
+            <li>ANCA-Total</li>
+            <li>Anti Cardiolipin IgG (ACL IgG)</li>
+            <li>Anti Cardiolipin IgM (ACL IgM)</li>
+            <li>Anti CCP antibodies</li>
+            <li>Anti Centromere Antibodies</li>
+            <li>Anti Jo1</li>
+            <li>Anti Keratin Antibodies</li>
+            <li>Anti LKM (Liver Kidney Microsomal Antibody)</li>
+            <li>Anti Microsomal Antibody</li>
+            <li>Anti Mitochondrial antibody (AMA)</li>
+            <li>Anti Parietal Cell Antibody (APA)</li>
+            <li>Anti Phospholipid IgG (APL IgG)</li>
+            <li>Anti Phospholipid IgM (APL IgM)</li>
+            <li>Anti reticulin</li>
+            <li>Anti Scl 70</li>
+            <li>Anti Smith</li>
+            <li>Anti Smooth muscle antibody (ASMA)</li>
+            <li>Anti SSA (Ro)</li>
+            <li>Anti SSB (La)</li>
+            <li>Anti Thyroglobulin Ab</li>
+            <li>Anti Thyroid Peroxidase Ab (Anti TPO)</li>
+            <li>ds-DNA (Anti DNA antibody)</li>
+            <li>HLA B27</li>
+            <li>HLA Class l (ABC)</li>
+            <li>HLA Class ll (DR) by PCR</li>
+            <li>Islet cell anti body</li>
+            <li>LE cell</li>
+            <li>Lupus Anticoagulant</li>
+            <li>RF (Rheumatoid Factor)</li>
+            <li>Rose waller (titre)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-count">9</span></summary>
+          <ul class="tests">
+            <li>IgA</li>
+            <li>IgD</li>
+            <li>IgE Food allergy test panel</li>
+            <li>IgE Inhalant allergy testing panel</li>
+            <li>IgM</li>
+            <li>Mixed Allergy Panel (Food &amp; Inhalant) (40 Causes)</li>
+            <li>Pediatric Panel (Food &amp; Inhalant) (20 Causes of Al</li>
+            <li>Total IgE</li>
+            <li>Total IgG</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-count">33</span></summary>
+          <ul class="tests">
+            <li>Ambeic antibody</li>
+            <li>ASOT</li>
+            <li>Bilharzias Antibodies (serum)</li>
+            <li>Bilharzias Antigen (serum)</li>
+            <li>Bilharzias Antigen (urine)</li>
+            <li>Brucella (IgG)</li>
+            <li>Brucella (IgM)</li>
+            <li>Brucella Test</li>
+            <li>Chlamydia antigen</li>
+            <li>Chlamydia lgG</li>
+            <li>Fasciola antibody</li>
+            <li>H pylori Ab (Serum)</li>
+            <li>H pylori Ag (Stool) (Automated Elisa)</li>
+            <li>H pylori Ag in Stool</li>
+            <li>H pylori biopsy</li>
+            <li>H pylori IgA (Serum)</li>
+            <li>H pylori IgG (Serum)</li>
+            <li>H pylori IgM (Serum)</li>
+            <li>Hydatid antibody</li>
+            <li>RPR</li>
+            <li>Salm. paratyphi AH Ab</li>
+            <li>Salm. paratyphi BH Ab</li>
+            <li>Salmonella typhi (IgG)</li>
+            <li>Salmonella typhi (IgM)</li>
+            <li>TB - DNA by PCR</li>
+            <li>Toxo IgG</li>
+            <li>Toxo IgM</li>
+            <li>Toxo IHA</li>
+            <li>TPHA</li>
+            <li>TUBERCULIN TEST</li>
+            <li>VDRL</li>
+            <li>Weil Felix Test</li>
+            <li>Widal Test</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">مناعة والتهاب</span><span class="sub-count">24</span></summary>
+          <ul class="tests">
+            <li>Alpha-1 antitrypsin</li>
+            <li>Alpha-2 macroglobulin</li>
+            <li>Amyloid A protein</li>
+            <li>Anti thrombin III</li>
+            <li>Anti-RNP</li>
+            <li>Apolipoprotein A1</li>
+            <li>Apolipoprotein B</li>
+            <li>B2 Glycoprotein IgM</li>
+            <li>C3</li>
+            <li>C4</li>
+            <li>CD 10</li>
+            <li>CD 19</li>
+            <li>CD 20</li>
+            <li>CD 3</li>
+            <li>CD 34</li>
+            <li>CD 5</li>
+            <li>CD 7</li>
+            <li>Ceruloplasmin</li>
+            <li>CRP</li>
+            <li>Cryoglobulins</li>
+            <li>Haptoglobin</li>
+            <li>Neutrophil Function (chemotoxis)</li>
+            <li>Neutrophil Function (NBT)</li>
+            <li>Procalcitonin</li>
+          </ul>
+        </details>
+      </div>
     </details>
     <details class="cat">
       <summary><span class="cat-name">الأحياء الدقيقة</span><span class="cat-count">29 تحليل</span></summary>
-      <ul class="tests">
-        <li>ACID-FAST STAIN (ZN Film)</li>
-        <li>Blood Culture (Automated)</li>
-        <li>Breast Discharge Culture</li>
-        <li>Calprotectin in Stool</li>
-        <li>Cervical Swab Culture</li>
-        <li>Conjunctival Swab Culture</li>
-        <li>Ear Discharge Culture</li>
-        <li>Eye Culture</li>
-        <li>Fungal Culture</li>
-        <li>Gum Discharge Culture</li>
-        <li>KOH examination</li>
-        <li>Nasal Swab Culture</li>
-        <li>Occult Blood In Stool</li>
-        <li>PH in Stool</li>
-        <li>Prostatic Discharge Examination</li>
-        <li>Prostatic Secretion Culture</li>
-        <li>Pus From Wound Culture</li>
-        <li>Reducing substance in stool</li>
-        <li>Semen Culture</li>
-        <li>Sputum Culture</li>
-        <li>Stool</li>
-        <li>Stool Culture</li>
-        <li>Synovial Fluid Culture</li>
-        <li>Throat Swab Culture</li>
-        <li>Urethral Discharge Culture</li>
-        <li>Urine</li>
-        <li>Urine Culture</li>
-        <li>Urine Volume</li>
-        <li>Vaginal Swab Culture</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">المزارع</span><span class="sub-count">19</span></summary>
+          <ul class="tests">
+            <li>Blood Culture (Automated)</li>
+            <li>Breast Discharge Culture</li>
+            <li>Cervical Swab Culture</li>
+            <li>Conjunctival Swab Culture</li>
+            <li>Ear Discharge Culture</li>
+            <li>Eye Culture</li>
+            <li>Fungal Culture</li>
+            <li>Gum Discharge Culture</li>
+            <li>Nasal Swab Culture</li>
+            <li>Prostatic Secretion Culture</li>
+            <li>Pus From Wound Culture</li>
+            <li>Semen Culture</li>
+            <li>Sputum Culture</li>
+            <li>Stool Culture</li>
+            <li>Synovial Fluid Culture</li>
+            <li>Throat Swab Culture</li>
+            <li>Urethral Discharge Culture</li>
+            <li>Urine Culture</li>
+            <li>Vaginal Swab Culture</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-count">3</span></summary>
+          <ul class="tests">
+            <li>ACID-FAST STAIN (ZN Film)</li>
+            <li>KOH examination</li>
+            <li>Prostatic Discharge Examination</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">فحوص البراز والبول</span><span class="sub-count">7</span></summary>
+          <ul class="tests">
+            <li>Calprotectin in Stool</li>
+            <li>Occult Blood In Stool</li>
+            <li>PH in Stool</li>
+            <li>Reducing substance in stool</li>
+            <li>Stool</li>
+            <li>Urine</li>
+            <li>Urine Volume</li>
+          </ul>
+        </details>
+      </div>
     </details>
     <details class="cat">
       <summary><span class="cat-name">أخرى</span><span class="cat-count">13 تحليل</span></summary>
-      <ul class="tests">
-        <li>Alpha Glucosidase in semen</li>
-        <li>Anti Sperm Antibodies</li>
-        <li>Bone marrow examination</li>
-        <li>CSF EXAMINATION (Pleural, Synovial)</li>
-        <li>FMF Gene Mutation</li>
-        <li>Fructose in semen</li>
-        <li>Liquid Base Cytology (LBC)</li>
-        <li>POST-COITAL</li>
-        <li>Semen Examination</li>
-        <li>Semen Examination WHO5</li>
-        <li>Semen Examination(CASA)</li>
-        <li>Stone Analysis</li>
-        <li>Stone calculus</li>
-      </ul>
+      <div class="subs">
+        <details class="sub">
+          <summary><span class="sub-name">السائل المنوي</span><span class="sub-count">7</span></summary>
+          <ul class="tests">
+            <li>Alpha Glucosidase in semen</li>
+            <li>Anti Sperm Antibodies</li>
+            <li>Fructose in semen</li>
+            <li>POST-COITAL</li>
+            <li>Semen Examination</li>
+            <li>Semen Examination WHO5</li>
+            <li>Semen Examination(CASA)</li>
+          </ul>
+        </details>
+        <details class="sub">
+          <summary><span class="sub-name">فحوص متنوعة</span><span class="sub-count">6</span></summary>
+          <ul class="tests">
+            <li>Bone marrow examination</li>
+            <li>CSF EXAMINATION (Pleural, Synovial)</li>
+            <li>FMF Gene Mutation</li>
+            <li>Liquid Base Cytology (LBC)</li>
+            <li>Stone Analysis</li>
+            <li>Stone calculus</li>
+          </ul>
+        </details>
+      </div>
     </details>
     </div>
   </section>
