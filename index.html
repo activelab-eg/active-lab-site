@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b4f9c">
+<title>معامل أكتف لاب | تحاليل طبية</title>
+<meta name="description" content="معامل أكتف لاب للتحاليل الطبية. الفرع الرئيسي في شبراقاص داخل عيادات دار الأطباء التخصصية، وفرعا طنطا وسانتا. يومياً من 8 صباحاً حتى 12 منتصف الليل.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --blue:#0b4f9c;
+    --blue-dark:#083a70;
+    --red:#c4161c;
+    --ink:#16222f;
+    --muted:#56687a;
+    --line:#e2e9f1;
+    --bg:#f5f9fd;
+    --card:#ffffff;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.8;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{width:100%;max-width:860px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(120% 85% at 50% 0%,#ffffff 0%,#eef5fc 58%,#e4eef9 100%);
+    border-bottom:4px solid var(--red);
+    padding:34px 0 32px;
+    text-align:center;
+  }
+  .hero .logo{width:168px;max-width:44vw;height:auto;margin:0 auto 16px}
+  .hero h1{margin:0 0 4px;font-size:1.8rem;line-height:1.4;color:var(--blue-dark);font-weight:800}
+  .kicker{display:block;color:var(--red);font-weight:700;font-size:1.05rem;margin:0 0 10px}
+  .lead{margin:0 auto;max-width:32rem;color:var(--muted);font-size:1rem}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:12px 22px;border-radius:999px;
+    font-size:1rem;font-weight:700;border:2px solid transparent;
+    transition:opacity .15s ease;
+  }
+  .btn:active{opacity:.85}
+  .btn-wa{background:#1faa53;color:#fff}
+  .btn-call{background:var(--blue);color:#fff}
+  .btn-ghost{background:#fff;color:var(--blue);border-color:#c9dcef}
+
+  /* ---------- sections ---------- */
+  .sec{padding:30px 0 4px}
+  .sec h2{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 16px;font-size:1.22rem;font-weight:800;color:var(--blue-dark);
+  }
+  .sec h2::before{content:"";width:5px;height:1.1em;border-radius:3px;background:var(--red);flex:none}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px;
+  }
+
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+  .grid li{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 14px;font-weight:600;font-size:.98rem;
+    border-inline-start:4px solid var(--blue);
+  }
+  .grid li:nth-child(even){border-inline-start-color:var(--red)}
+
+  /* branches */
+  .branch{display:flex;flex-direction:column;gap:6px}
+  .branch + .branch{margin-top:12px}
+  .branch-main{border-color:#c9dcef;box-shadow:0 2px 10px rgba(11,79,156,.07)}
+  .branch-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .branch-head strong{font-size:1.05rem;color:var(--blue-dark)}
+  .badge{
+    background:var(--red);color:#fff;font-size:.75rem;font-weight:700;
+    padding:2px 10px;border-radius:999px;line-height:1.9;
+  }
+  .branch p{margin:0;color:var(--muted);font-size:.96rem}
+  .branches-note{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+
+  /* hours */
+  .hours{display:flex;align-items:center;gap:14px}
+  .hours .dot{
+    flex:none;width:12px;height:12px;border-radius:50%;background:#1faa53;
+    box-shadow:0 0 0 5px rgba(31,170,83,.14);
+  }
+  .hours strong{display:block;font-size:1.08rem;color:var(--blue-dark)}
+  .hours span{color:var(--muted);font-size:.95rem}
+
+  /* contact */
+  .phones{display:flex;flex-direction:column;gap:8px}
+  .phone{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;min-height:52px;font-weight:700;font-size:1.05rem;
+  }
+  .phone .num{direction:ltr;unicode-bidi:isolate;letter-spacing:.4px;color:var(--blue-dark)}
+  .phone .act{font-size:.8rem;font-weight:600;color:var(--muted);flex:none}
+  .phone:hover{border-color:#c9dcef}
+  .contact-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .contact-foot .btn{flex:1 1 220px}
+
+  /* footer */
+  footer{
+    margin-top:38px;background:var(--blue-dark);color:#dce8f5;
+    padding:26px 0 30px;text-align:center;font-size:.92rem;
+  }
+  footer .fname{color:#fff;font-weight:800;font-size:1.05rem;margin:0 0 4px}
+  footer p{margin:0}
+  footer .small{margin-top:10px;color:#a9c3dd;font-size:.82rem}
+
+  @media (min-width:640px){
+    body{font-size:18px}
+    .hero{padding:46px 0 40px}
+    .hero .logo{width:190px}
+    .hero h1{font-size:2.2rem}
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sec{padding:38px 0 4px}
+    .sec h2{font-size:1.35rem}
+    .card{padding:22px 22px}
+    .branch{flex-direction:row;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .branch p{margin:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="شعار معامل أكتف لاب" width="480" height="480">
+    <h1>معامل أكتف لاب</h1>
+    <span class="kicker">تحاليل طبية</span>
+    <p class="lead">معمل تحاليل طبية بخدمة يومية، والفرع الرئيسي في شبراقاص داخل عيادات دار الأطباء التخصصية.</p>
+    <div class="actions">
+      <a class="btn btn-wa" href="https://wa.me/201557160017">كلمنا على واتساب</a>
+      <a class="btn btn-call" href="tel:+201020305388">اتصل بينا</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="services">
+    <h2>الخدمات</h2>
+    <ul class="grid">
+      <li>تحاليل الدم</li>
+      <li>الكيمياء</li>
+      <li>الهرمونات</li>
+      <li>المناعة</li>
+      <li>الأحياء الدقيقة</li>
+      <li>السكر التراكمي</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="branches">
+    <h2>الفروع</h2>
+
+    <div class="card branch-main branch">
+      <div class="branch-head">
+        <strong>فرع شبراقاص</strong>
+        <span class="badge">الفرع الرئيسي</span>
+      </div>
+      <p>الموقف - داخل عيادات دار الأطباء التخصصية</p>
+    </div>
+
+    <div class="card branch">
+      <div class="branch-head"><strong>فرع طنطا</strong></div>
+    </div>
+
+    <div class="card branch">
+      <div class="branch-head"><strong>فرع سانتا</strong></div>
+    </div>
+
+    <p class="branches-note">للاستفسار عن وصول أي فرع، كلمنا على أرقام التواصل تحت.</p>
+  </section>
+
+  <section class="sec" id="hours">
+    <h2>مواعيد العمل</h2>
+    <div class="card hours">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <strong>يومياً من 8 صباحاً حتى 12 منتصف الليل</strong>
+        <span>طوال أيام الأسبوع</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2>أرقام التواصل</h2>
+    <div class="phones">
+      <a class="phone" href="tel:+201020305388"><span class="num">01020305388</span><span class="act">اتصال</span></a>
+      <a class="phone" href="tel:+201020304584"><span class="num">01020304584</span><span class="act">اتصال</span></a>
+      <a class="phone" href="tel:+201221146218"><span class="num">01221146218</span><span class="act">اتصال</span></a>
+      <a class="phone" href="tel:+201557160017"><span class="num">01557160017</span><span class="act">اتصال</span></a>
+      <a class="phone" href="tel:+20404306001"><span class="num">040/4306001</span><span class="act">اتصال</span></a>
+    </div>
+    <div class="contact-foot">
+      <a class="btn btn-wa" href="https://wa.me/201557160017">كلمنا على واتساب</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">معامل أكتف لاب</p>
+    <p>تحاليل طبية - شبراقاص، طنطا، سانتا</p>
+    <p class="small">© 2026 معامل أكتف لاب</p>
+  </div>
+</footer>
+
+</body>
+</html>
