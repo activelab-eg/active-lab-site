@@ -175,6 +175,14 @@
     .branch p{margin:0}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.card.hours{align-items:flex-start}
+.card.hours .dot{flex:0 0 auto;margin-top:7px}
+.hours-list{flex:1;min-width:0}
+.hours-row{display:flex;flex-wrap:wrap;gap:2px 8px;padding:7px 0;border-bottom:1px solid #eaf1f8}
+.hours-row:last-of-type{border-bottom:0}
+.hours .hb{font-weight:700;color:var(--blue-dark);font-size:1.02rem}
+.hours .ht{color:var(--muted);font-size:.95rem}
+.hours-note{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -900,9 +908,11 @@
     <h2>مواعيد العمل</h2>
     <div class="card hours">
       <span class="dot" aria-hidden="true"></span>
-      <div>
-        <strong>يومياً من 8 صباحاً حتى 12 منتصف الليل</strong>
-        <span>طوال أيام الأسبوع</span>
+      <div class="hours-list">
+        <div class="hours-row"><span class="hb">فرع طنطا</span><span class="ht">يومياً من 8 صباحاً حتى 11 مساءً</span></div>
+        <div class="hours-row"><span class="hb">فرع شبراقاص</span><span class="ht">يومياً من 8 صباحاً حتى 12 منتصف الليل</span></div>
+        <div class="hours-row"><span class="hb">فرع السنطة</span><span class="ht">يومياً من 8 صباحاً حتى 12 منتصف الليل</span></div>
+        <span class="hours-note">طوال أيام الأسبوع</span>
       </div>
     </div>
   </section>
@@ -920,4 +930,4 @@
 </footer>
 
 </body>
-      </html>
+  </html>
