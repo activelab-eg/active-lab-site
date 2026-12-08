@@ -120,6 +120,15 @@
     padding:2px 10px;border-radius:999px;line-height:1.9;
   }
   .branch p{margin:0;color:var(--muted);font-size:.96rem}
+  .branch-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;flex-basis:100%}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;
+    border-radius:999px;font-size:.88rem;font-weight:700;border:1px solid transparent;
+  }
+  .chip-call{background:var(--blue);color:#fff}
+  .chip-wa{background:#1faa53;color:#fff}
+  .chip-tel{background:#fff;color:var(--blue);border-color:#c9dcef}
+  .chip .num{direction:ltr;unicode-bidi:isolate;letter-spacing:.3px}
   .branches-note{margin:14px 0 0;color:var(--muted);font-size:.9rem}
   .contact-note{margin:-8px 0 14px;color:var(--muted);font-size:.95rem}
 
@@ -864,14 +873,22 @@
     <div class="card branch">
       <div class="branch-head"><strong>فرع شبراقاص</strong></div>
       <p>الموقف - داخل عيادات دار الأطباء التخصصية</p>
+      <div class="branch-actions">
+        <a class="chip chip-call" href="tel:+201020305388">اتصال <span class="num">01020305388</span></a>
+        <a class="chip chip-wa" href="https://wa.me/201557160017">واتساب <span class="num">01557160017</span></a>
+      </div>
     </div>
 
     <div class="card branch">
       <div class="branch-head"><strong>فرع السنطة</strong></div>
       <p>شارع الجمهورية - برج الكمال - أعلى فرع أورنج</p>
+      <div class="branch-actions">
+        <a class="chip chip-call" href="tel:+201000428618">اتصال <span class="num">01000428618</span></a>
+        <a class="chip chip-wa" href="https://wa.me/201000428618">واتساب <span class="num">01000428618</span></a>
+        <a class="chip chip-tel" href="tel:+20404470034">أرضي <span class="num">040 4470034</span></a>
+      </div>
     </div>
 
-    <p class="branches-note">أرقام التواصل تحت هي أرقام فرع شبراقاص. للاستفسار عن الوصول لأي فرع، كلمنا عليها.</p>
   </section>
 
   <section class="sec" id="hours">
@@ -911,4 +928,4 @@
 </footer>
 
 </body>
-</html>
+  </html>
