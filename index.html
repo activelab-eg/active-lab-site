@@ -116,11 +116,11 @@
   }
   .sub > summary::-webkit-details-marker{display:none}
   .ico{
-    grid-area:ico;justify-self:start;width:40px;height:40px;border-radius:12px;padding:0 2px;
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    color:#fff;font-weight:700;font-size:.8rem;line-height:1.05;
+    grid-area:ico;justify-self:start;flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    background:#EAF0FA;display:flex;align-items:center;justify-content:center;
+    color:#1B4F9C;
   }
-  .ico.sm{font-size:.65rem}
+  .ico svg{width:26px;height:26px;display:block}
   .stx{grid-area:stx;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right}
   .sub-name{font-weight:700;font-size:.88rem;line-height:1.35;color:var(--ink);
     word-break:normal;overflow-wrap:normal;hyphens:none}
@@ -265,7 +265,7 @@
       <summary><span class="cat-name">تحاليل الدم</span><span class="cat-count">44 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico" style="background:#8d5a63">دم</span><span class="stx"><span class="sub-name">صورة الدم العامة</span><span class="sub-lat" dir="ltr">CBC</span></span><span class="sub-count">10</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" /> <path d="M8.5 2h7" /> <path d="M14.5 16h-5" /></svg></span><span class="stx"><span class="sub-name">صورة الدم العامة</span><span class="sub-lat" dir="ltr">CBC</span></span><span class="sub-count">10</span></summary>
           <ul class="tests">
             <li><a href="tests/cbc.html">CBC</a></li>
             <li><a href="tests/esr.html">ESR</a></li>
@@ -280,7 +280,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#a8763a">زمرة</span><span class="stx"><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-lat" dir="ltr">Blood Type</span></span><span class="sub-count">7</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></svg></span><span class="stx"><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-lat" dir="ltr">Blood Type</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/abo.html">ABO</a></li>
             <li><a href="tests/blood-rh.html">Blood Rh</a></li>
@@ -292,7 +292,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#4f6f9c">تجلط</span><span class="stx"><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-lat" dir="ltr">Coagulation</span></span><span class="sub-count">20</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></svg></span><span class="stx"><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-lat" dir="ltr">Coagulation</span></span><span class="sub-count">20</span></summary>
           <ul class="tests">
             <li><a href="tests/bleeding-time.html">Bleeding Time</a></li>
             <li><a href="tests/clotting-time.html">Clotting Time</a></li>
@@ -317,7 +317,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#7d5a8e">فقر</span><span class="stx"><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-lat" dir="ltr">Anemia</span></span><span class="sub-count">7</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="12" r="10" /></svg></span><span class="stx"><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-lat" dir="ltr">Anemia</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/g6pd-qualitative.html">G6PD (Qualitative)</a></li>
             <li><a href="tests/g6pd-quantitative.html">G6PD (Quantitative)</a></li>
@@ -334,7 +334,7 @@
       <summary><span class="cat-name">الكيمياء</span><span class="cat-count">155 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico sm" style="background:#3f7d6e">فيتامين</span><span class="stx"><span class="sub-name">الفيتامينات</span><span class="sub-lat" dir="ltr">Vitamins</span></span><span class="sub-count">12</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7" /> <path d="m8.5 8.5 7 7" /></svg></span><span class="stx"><span class="sub-name">الفيتامينات</span><span class="sub-lat" dir="ltr">Vitamins</span></span><span class="sub-count">12</span></summary>
           <ul class="tests">
             <li><a href="tests/biotin.html">Biotin</a></li>
             <li><a href="tests/folate-folic-acid.html">Folate (Folic Acid)</a></li>
@@ -351,7 +351,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#b4534b">سموم</span><span class="stx"><span class="sub-name">الأدوية والسموم</span><span class="sub-lat" dir="ltr">Toxins</span></span><span class="sub-count">21</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6.292a7 7 0 1 0 4 0V2" /> <path d="M5 15h14" /> <path d="M8.5 2h7" /></svg></span><span class="stx"><span class="sub-name">الأدوية والسموم</span><span class="sub-lat" dir="ltr">Toxins</span></span><span class="sub-count">21</span></summary>
           <ul class="tests">
             <li><a href="tests/alcohol-in-blood.html">Alcohol (In blood)</a></li>
             <li><a href="tests/amphetamine.html">Amphetamine</a></li>
@@ -377,7 +377,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#8a6a3b">غازات</span><span class="stx"><span class="sub-name">غازات الدم والحموضة</span><span class="sub-lat" dir="ltr">Blood Gases</span></span><span class="sub-count">4</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></svg></span><span class="stx"><span class="sub-name">غازات الدم والحموضة</span><span class="sub-lat" dir="ltr">Blood Gases</span></span><span class="sub-count">4</span></summary>
           <ul class="tests">
             <li><a href="tests/blood-gases.html">Blood Gases</a></li>
             <li><a href="tests/blood-ph.html">Blood ph</a></li>
@@ -386,7 +386,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#6d7b3c">سكر</span><span class="stx"><span class="sub-name">السكر</span><span class="sub-lat" dir="ltr">Diabetes</span></span><span class="sub-count">9</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg></span><span class="stx"><span class="sub-name">السكر</span><span class="sub-lat" dir="ltr">Diabetes</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/acetone-in-urine.html">Acetone in urine</a></li>
             <li><a href="tests/eag.html">eAG</a></li>
@@ -400,7 +400,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#6b5b4b">كبد</span><span class="stx"><span class="sub-name">وظائف الكبد</span><span class="sub-lat" dir="ltr">Liver</span></span><span class="sub-count">15</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span><span class="stx"><span class="sub-name">وظائف الكبد</span><span class="sub-lat" dir="ltr">Liver</span></span><span class="sub-count">15</span></summary>
           <ul class="tests">
             <li><a href="tests/5-nucleotidase.html">5\ Nucleotidase</a></li>
             <li><a href="tests/a-g-ratio.html">A/G Ratio</a></li>
@@ -420,7 +420,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#7b8794">كلى</span><span class="stx"><span class="sub-name">وظائف الكلى</span><span class="sub-lat" dir="ltr">Kidney</span></span><span class="sub-count">29</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></svg></span><span class="stx"><span class="sub-name">وظائف الكلى</span><span class="sub-lat" dir="ltr">Kidney</span></span><span class="sub-count">29</span></summary>
           <ul class="tests">
             <li><a href="tests/albumin-urine.html">Albumin (Urine)</a></li>
             <li><a href="tests/albumin-creatinine-ratio.html">Albumin / creatinine ratio</a></li>
@@ -454,7 +454,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#9a5f8a">دهون</span><span class="stx"><span class="sub-name">الدهون</span><span class="sub-lat" dir="ltr">Lipids</span></span><span class="sub-count">8</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12z" /></svg></span><span class="stx"><span class="sub-name">الدهون</span><span class="sub-lat" dir="ltr">Lipids</span></span><span class="sub-count">8</span></summary>
           <ul class="tests">
             <li><a href="tests/cholesterol.html">Cholesterol</a></li>
             <li><a href="tests/hdl.html">HDL</a></li>
@@ -467,7 +467,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#4a7d8c">أملاح</span><span class="stx"><span class="sub-name">الأملاح والكهارل</span><span class="sub-lat" dir="ltr">Electrolytes</span></span><span class="sub-count">16</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><span class="stx"><span class="sub-name">الأملاح والكهارل</span><span class="sub-lat" dir="ltr">Electrolytes</span></span><span class="sub-count">16</span></summary>
           <ul class="tests">
             <li><a href="tests/bicarbonate.html">Bicarbonate</a></li>
             <li><a href="tests/calcium-ca-urine.html">Calcium (Ca) urine</a></li>
@@ -488,7 +488,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#5b7f9a">معادن</span><span class="stx"><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-lat" dir="ltr">Trace Metals</span></span><span class="sub-count">22</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 15 4 4" /> <path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z" /> <path d="m5 8 4 4" /></svg></span><span class="stx"><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-lat" dir="ltr">Trace Metals</span></span><span class="sub-count">22</span></summary>
           <ul class="tests">
             <li><a href="tests/aluminium-blood.html">Aluminium (blood)</a></li>
             <li><a href="tests/aluminium-urine.html">Aluminium (urine)</a></li>
@@ -515,7 +515,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#7f6a4f">قلب</span><span class="stx"><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-lat" dir="ltr">Cardiac</span></span><span class="sub-count">6</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></span><span class="stx"><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-lat" dir="ltr">Cardiac</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/aldolase.html">Aldolase</a></li>
             <li><a href="tests/ck-mb.html">CK (MB)</a></li>
@@ -526,7 +526,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#6a7f5f">حديد</span><span class="stx"><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-lat" dir="ltr">Iron</span></span><span class="sub-count">7</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v16" /> <path d="m19 13 2-1a9 9 0 0 1-18 0l2 1" /> <path d="M9 11h6" /> <circle cx="12" cy="4" r="2" /></svg></span><span class="stx"><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-lat" dir="ltr">Iron</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/ferritin.html">Ferritin</a></li>
             <li><a href="tests/iron-total-serum.html">Iron Total (Serum)</a></li>
@@ -538,7 +538,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#a0603f">إنزيم</span><span class="stx"><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-lat" dir="ltr">Enzymes</span></span><span class="sub-count">6</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg></span><span class="stx"><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-lat" dir="ltr">Enzymes</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/ace.html">ACE</a></li>
             <li><a href="tests/aminogram-plasma.html">Aminogram (plasma)</a></li>
@@ -554,7 +554,7 @@
       <summary><span class="cat-name">الهرمونات</span><span class="cat-count">59 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico" style="background:#8d5a63">غدة</span><span class="stx"><span class="sub-name">الغدة الدرقية</span><span class="sub-lat" dir="ltr">Thyroid</span></span><span class="sub-count">11</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16" /></svg></span><span class="stx"><span class="sub-name">الغدة الدرقية</span><span class="sub-lat" dir="ltr">Thyroid</span></span><span class="sub-count">11</span></summary>
           <ul class="tests">
             <li><a href="tests/calcitonin.html">Calcitonin</a></li>
             <li><a href="tests/free-t3.html">Free T3</a></li>
@@ -570,7 +570,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#a8763a">خصوبة</span><span class="stx"><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-lat" dir="ltr">Fertility</span></span><span class="sub-count">19</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M15 12h.01" /> <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /> <path d="M9 12h.01" /></svg></span><span class="stx"><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-lat" dir="ltr">Fertility</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/17-oh-progesterone.html">17 OH Progesterone</a></li>
             <li><a href="tests/amh.html">AMH</a></li>
@@ -594,7 +594,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#4f6f9c">كظرية</span><span class="stx"><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-lat" dir="ltr">Adrenal</span></span><span class="sub-count">15</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg></span><span class="stx"><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-lat" dir="ltr">Adrenal</span></span><span class="sub-count">15</span></summary>
           <ul class="tests">
             <li><a href="tests/acth-9-am.html">ACTH (9 AM)</a></li>
             <li><a href="tests/acth-9-pm.html">ACTH (9 PM)</a></li>
@@ -614,7 +614,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#7d5a8e">تمثيل</span><span class="stx"><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-lat" dir="ltr">Metabolic</span></span><span class="sub-count">10</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg></span><span class="stx"><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-lat" dir="ltr">Metabolic</span></span><span class="sub-count">10</span></summary>
           <ul class="tests">
             <li><a href="tests/c-peptide-fasting.html">C-Peptide (Fasting)</a></li>
             <li><a href="tests/c-peptide-posprendial.html">C-Peptide (Posprendial)</a></li>
@@ -629,7 +629,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#3f7d6e">هرمون</span><span class="stx"><span class="sub-name">هرمونات أخرى</span><span class="sub-lat" dir="ltr">Hormones</span></span><span class="sub-count">4</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" /></svg></span><span class="stx"><span class="sub-name">هرمونات أخرى</span><span class="sub-lat" dir="ltr">Hormones</span></span><span class="sub-count">4</span></summary>
           <ul class="tests">
             <li><a href="tests/erythropoietin-epo.html">Erythropoietin (EPO)</a></li>
             <li><a href="tests/gastrin.html">Gastrin</a></li>
@@ -643,7 +643,7 @@
       <summary><span class="cat-name">المناعة والأمصال</span><span class="cat-count">158 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico" style="background:#b4534b">كبد</span><span class="stx"><span class="sub-name">فيروسات الكبد</span><span class="sub-lat" dir="ltr">Hepatitis</span></span><span class="sub-count">24</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></svg></span><span class="stx"><span class="sub-name">فيروسات الكبد</span><span class="sub-lat" dir="ltr">Hepatitis</span></span><span class="sub-count">24</span></summary>
           <ul class="tests">
             <li><a href="tests/hav-antibodies.html">HAV Antibodies</a></li>
             <li><a href="tests/hav-igg-antibodies.html">HAV IgG antibodies</a></li>
@@ -672,7 +672,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#8a6a3b">فيروس</span><span class="stx"><span class="sub-name">الفيروسات</span><span class="sub-lat" dir="ltr">Viruses</span></span><span class="sub-count">19</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.991h.01" /> <path d="M12 22v-3" /> <path d="M12 2v3" /> <path d="M13 22h-2" /> <path d="M13 2h-2" /> <path d="M13.99 10H14" /> <path d="m16.5 19.794-1-1.733" /> <path d="m16.5 4.205-1 1.732" /> <path d="m19.794 16.5-1.732-1" /> <path d="m19.794 7.5-1.732 1" /> <path d="M2 12h3" /> <path d="M2 13v-2" /> <path d="M22 12h-3" /> <path d="M22 13v-2" /> <path d="m4.206 16.5 1.732-1" /> <path d="m4.206 7.5 1.732 1" /> <path d="m7.5 19.794 1-1.733" /> <path d="m7.5 4.205 1 1.732" /> <path d="M9 12h.01" /> <circle cx="12" cy="12" r="7" /></svg></span><span class="stx"><span class="sub-name">الفيروسات</span><span class="sub-lat" dir="ltr">Viruses</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/cmv-dna-by-pcr.html">CMV DNA by PCR</a></li>
             <li><a href="tests/cmv-igg.html">CMV IgG</a></li>
@@ -696,7 +696,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#6d7b3c">قمح</span><span class="stx"><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-lat" dir="ltr">Celiac</span></span><span class="sub-count">8</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /></svg></span><span class="stx"><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-lat" dir="ltr">Celiac</span></span><span class="sub-count">8</span></summary>
           <ul class="tests">
             <li><a href="tests/anti-endomysial-iga.html">Anti Endomysial IgA</a></li>
             <li><a href="tests/anti-dgp-ab.html">Anti-DGP Ab</a></li>
@@ -709,7 +709,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#6b5b4b">أورام</span><span class="stx"><span class="sub-name">دلالات الأورام</span><span class="sub-lat" dir="ltr">Tumor Markers</span></span><span class="sub-count">9</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg></span><span class="stx"><span class="sub-name">دلالات الأورام</span><span class="sub-lat" dir="ltr">Tumor Markers</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/afp.html">AFP</a></li>
             <li><a href="tests/ca-125.html">CA 125</a></li>
@@ -723,7 +723,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#7b8794">ذاتية</span><span class="stx"><span class="sub-name">المناعة الذاتية</span><span class="sub-lat" dir="ltr">Autoimmune</span></span><span class="sub-count">32</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span class="stx"><span class="sub-name">المناعة الذاتية</span><span class="sub-lat" dir="ltr">Autoimmune</span></span><span class="sub-count">32</span></summary>
           <ul class="tests">
             <li><a href="tests/ana-elisa.html">ANA (Elisa)</a></li>
             <li><a href="tests/ana-ifa.html">ANA (IFA)</a></li>
@@ -760,7 +760,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#9a5f8a">حساسية</span><span class="stx"><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-lat" dir="ltr">Allergy</span></span><span class="sub-count">9</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /></svg></span><span class="stx"><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-lat" dir="ltr">Allergy</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/iga.html">IgA</a></li>
             <li><a href="tests/igd.html">IgD</a></li>
@@ -774,7 +774,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#4a7d8c">بكتيريا</span><span class="stx"><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-lat" dir="ltr">Bacteria</span></span><span class="sub-count">33</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg></span><span class="stx"><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-lat" dir="ltr">Bacteria</span></span><span class="sub-count">33</span></summary>
           <ul class="tests">
             <li><a href="tests/ambeic-antibody.html">Ambeic antibody</a></li>
             <li><a href="tests/asot.html">ASOT</a></li>
@@ -812,7 +812,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#5b7f9a">مناعة</span><span class="stx"><span class="sub-name">مناعة والتهاب</span><span class="sub-lat" dir="ltr">Inflammation</span></span><span class="sub-count">24</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" /></svg></span><span class="stx"><span class="sub-name">مناعة والتهاب</span><span class="sub-lat" dir="ltr">Inflammation</span></span><span class="sub-count">24</span></summary>
           <ul class="tests">
             <li><a href="tests/alpha-1-antitrypsin.html">Alpha-1 antitrypsin</a></li>
             <li><a href="tests/alpha-2-macroglobulin.html">Alpha-2 macroglobulin</a></li>
@@ -846,7 +846,7 @@
       <summary><span class="cat-name">الأحياء الدقيقة</span><span class="cat-count">29 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico sm" style="background:#7f6a4f">مزرعة</span><span class="stx"><span class="sub-name">المزارع</span><span class="sub-lat" dir="ltr">Cultures</span></span><span class="sub-count">19</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01 2.83 2.83 0 0 1 0-4L17 3" /> <path d="m16 2 6 6" /> <path d="M12 16H4" /></svg></span><span class="stx"><span class="sub-name">المزارع</span><span class="sub-lat" dir="ltr">Cultures</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/blood-culture-automated.html">Blood Culture (Automated)</a></li>
             <li><a href="tests/breast-discharge-culture.html">Breast Discharge Culture</a></li>
@@ -870,7 +870,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#6a7f5f">صبغة</span><span class="stx"><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-lat" dir="ltr">Stains</span></span><span class="sub-count">3</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span><span class="stx"><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-lat" dir="ltr">Stains</span></span><span class="sub-count">3</span></summary>
           <ul class="tests">
             <li><a href="tests/acid-fast-stain-zn-film.html">ACID-FAST STAIN (ZN Film)</a></li>
             <li><a href="tests/koh-examination.html">KOH examination</a></li>
@@ -878,7 +878,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico" style="background:#a0603f">بول</span><span class="stx"><span class="sub-name">فحوص البراز والبول</span><span class="sub-lat" dir="ltr">Urine / Stool</span></span><span class="sub-count">7</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15" /> <path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3" /> <path d="M6 14h12" /></svg></span><span class="stx"><span class="sub-name">فحوص البراز والبول</span><span class="sub-lat" dir="ltr">Urine / Stool</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/calprotectin-in-stool.html">Calprotectin in Stool</a></li>
             <li><a href="tests/occult-blood-in-stool.html">Occult Blood In Stool</a></li>
@@ -895,7 +895,7 @@
       <summary><span class="cat-name">أخرى</span><span class="cat-count">13 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="ico" style="background:#8d5a63">منوي</span><span class="stx"><span class="sub-name">السائل المنوي</span><span class="sub-lat" dir="ltr">Semen</span></span><span class="sub-count">7</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v17.5A2.5 2.5 0 0 1 6.5 22 2.5 2.5 0 0 1 4 19.5V2" /> <path d="M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.5-2.5V2" /> <path d="M3 2h7" /> <path d="M14 2h7" /> <path d="M9 16H4" /> <path d="M20 16h-5" /></svg></span><span class="stx"><span class="sub-name">السائل المنوي</span><span class="sub-lat" dir="ltr">Semen</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/alpha-glucosidase-in-semen.html">Alpha Glucosidase in semen</a></li>
             <li><a href="tests/anti-sperm-antibodies.html">Anti Sperm Antibodies</a></li>
@@ -907,7 +907,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="ico sm" style="background:#a8763a">متنوع</span><span class="stx"><span class="sub-name">فحوص متنوعة</span><span class="sub-lat" dir="ltr">Misc</span></span><span class="sub-count">6</span></summary>
+          <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg></span><span class="stx"><span class="sub-name">فحوص متنوعة</span><span class="sub-lat" dir="ltr">Misc</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/bone-marrow-examination.html">Bone marrow examination</a></li>
             <li><a href="tests/csf-examination-pleural-synovial.html">CSF EXAMINATION (Pleural, Synovial)</a></li>
