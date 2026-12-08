@@ -183,6 +183,22 @@
 .hours .hb{font-weight:700;color:var(--blue-dark);font-size:1.02rem}
 .hours .ht{color:var(--muted);font-size:.95rem}
 .hours-note{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+.tests a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;color:inherit;text-decoration:none}
+  .tests a::after{content:"\2039";color:var(--blue);opacity:.5;font-size:1.1rem;line-height:1}
+  .tests a:hover,.tests a:hover::after{color:var(--blue);opacity:1}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  [hidden]{display:none!important}
+  .search{margin:2px 0 10px}
+  .search input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,79,156,.05)}
+  .search input::placeholder{color:#8b9aab}
+  .search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,79,156,.12)}
+  .search-meta{margin:6px 2px 12px;color:var(--muted);font-size:.9rem}
+  .trow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:inherit;text-decoration:none}
+  .trow:active{background:#f2f8fd}
+  .trow .tn{flex:1;font-weight:600;color:var(--ink)}
+  .trow .tc{color:var(--muted);font-size:.85rem;white-space:nowrap}
+  .trow::after{content:"\2039";color:var(--blue);opacity:.55;font-size:1.1rem;line-height:1}
+  .empty{color:var(--muted);text-align:center;padding:14px 0}
 </style>
 </head>
 <body>
@@ -204,73 +220,79 @@
 
   <section class="sec" id="services">
     <h2>الخدمات</h2>
-    <p class="services-intro">قائمة التحاليل المتاحة، مرتبة في ست مجموعات، وكل مجموعة مقسومة أقسام فرعية. اضغط على القسم ثم على القسم الفرعي لعرض التحاليل.</p>
-    <div class="cats">
+    <div class="search">
+      <label class="sr-only" for="q">ابحث عن تحليل</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم التحليل أو بالعربي (مثال: سكر أو CBC)">
+    </div>
+    <p class="search-meta" id="qmeta" hidden></p>
+    <div class="results" id="qres" hidden></div>
+    <p class="services-intro">قائمة التحاليل المتاحة، مرتبة في ست مجموعات، وكل مجموعة مقسومة أقسام فرعية. اضغط على القسم ثم على القسم الفرعي لعرض التحاليل. اضغط على أي تحليل لتفاصيله.</p>
+    <div class="cats" id="cats">
     <details class="cat">
       <summary><span class="cat-name">تحاليل الدم</span><span class="cat-count">44 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
           <summary><span class="sub-name">صورة الدم العامة</span><span class="sub-count">10 تحليل</span></summary>
           <ul class="tests">
-            <li>CBC</li>
-            <li>ESR</li>
-            <li>Hct</li>
-            <li>Hgb</li>
-            <li>Hgb And Indices</li>
-            <li>Plt</li>
-            <li>RBC</li>
-            <li>RETICS (Reticulocyte Count)</li>
-            <li>WBC</li>
-            <li>WBCs And Diff.</li>
+            <li><a href="tests/cbc.html">CBC</a></li>
+            <li><a href="tests/esr.html">ESR</a></li>
+            <li><a href="tests/hct.html">Hct</a></li>
+            <li><a href="tests/hgb.html">Hgb</a></li>
+            <li><a href="tests/hgb-and-indices.html">Hgb And Indices</a></li>
+            <li><a href="tests/plt.html">Plt</a></li>
+            <li><a href="tests/rbc.html">RBC</a></li>
+            <li><a href="tests/retics-reticulocyte-count.html">RETICS (Reticulocyte Count)</a></li>
+            <li><a href="tests/wbc.html">WBC</a></li>
+            <li><a href="tests/wbcs-and-diff.html">WBCs And Diff.</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-count">7 تحليل</span></summary>
           <ul class="tests">
-            <li>ABO</li>
-            <li>Blood Rh</li>
-            <li>Cross matching</li>
-            <li>Cross matching (including viral screening)</li>
-            <li>Direct Coombs</li>
-            <li>Indirect Coombs</li>
-            <li>Rh Antibody Titre</li>
+            <li><a href="tests/abo.html">ABO</a></li>
+            <li><a href="tests/blood-rh.html">Blood Rh</a></li>
+            <li><a href="tests/cross-matching.html">Cross matching</a></li>
+            <li><a href="tests/cross-matching-including-viral-screening.html">Cross matching (including viral screening)</a></li>
+            <li><a href="tests/direct-coombs.html">Direct Coombs</a></li>
+            <li><a href="tests/indirect-coombs.html">Indirect Coombs</a></li>
+            <li><a href="tests/rh-antibody-titre.html">Rh Antibody Titre</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-count">20 تحليل</span></summary>
           <ul class="tests">
-            <li>Bleeding Time</li>
-            <li>Clotting Time</li>
-            <li>D-dimer</li>
-            <li>Factor II</li>
-            <li>Factor IX (F. 9)</li>
-            <li>Factor V (F. 5)</li>
-            <li>Factor V Leiden by PCR</li>
-            <li>Factor VII (F. 7)</li>
-            <li>Factor VIII (F. 8)</li>
-            <li>Factor X (F. 10)</li>
-            <li>Factor XI (F. 11)</li>
-            <li>Factor XII (F. 12)</li>
-            <li>FDP</li>
-            <li>Fibrinogen Level</li>
-            <li>Plasminogen</li>
-            <li>Protien C</li>
-            <li>Protien S</li>
-            <li>PT</li>
-            <li>PTT</li>
-            <li>Thrombin Time (TT)</li>
+            <li><a href="tests/bleeding-time.html">Bleeding Time</a></li>
+            <li><a href="tests/clotting-time.html">Clotting Time</a></li>
+            <li><a href="tests/d-dimer.html">D-dimer</a></li>
+            <li><a href="tests/factor-ii.html">Factor II</a></li>
+            <li><a href="tests/factor-ix-f-9.html">Factor IX (F. 9)</a></li>
+            <li><a href="tests/factor-v-f-5.html">Factor V (F. 5)</a></li>
+            <li><a href="tests/factor-v-leiden-by-pcr.html">Factor V Leiden by PCR</a></li>
+            <li><a href="tests/factor-vii-f-7.html">Factor VII (F. 7)</a></li>
+            <li><a href="tests/factor-viii-f-8.html">Factor VIII (F. 8)</a></li>
+            <li><a href="tests/factor-x-f-10.html">Factor X (F. 10)</a></li>
+            <li><a href="tests/factor-xi-f-11.html">Factor XI (F. 11)</a></li>
+            <li><a href="tests/factor-xii-f-12.html">Factor XII (F. 12)</a></li>
+            <li><a href="tests/fdp.html">FDP</a></li>
+            <li><a href="tests/fibrinogen-level.html">Fibrinogen Level</a></li>
+            <li><a href="tests/plasminogen.html">Plasminogen</a></li>
+            <li><a href="tests/protien-c.html">Protien C</a></li>
+            <li><a href="tests/protien-s.html">Protien S</a></li>
+            <li><a href="tests/pt.html">PT</a></li>
+            <li><a href="tests/ptt.html">PTT</a></li>
+            <li><a href="tests/thrombin-time-tt.html">Thrombin Time (TT)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-count">7 تحليل</span></summary>
           <ul class="tests">
-            <li>G6PD (Qualitative)</li>
-            <li>G6PD (Quantitative)</li>
-            <li>Hemoglobin electrophoresis</li>
-            <li>Osmotic fragility</li>
-            <li>PRP</li>
-            <li>Renal Failure (Hgb)</li>
-            <li>Sickle cell smear</li>
+            <li><a href="tests/g6pd-qualitative.html">G6PD (Qualitative)</a></li>
+            <li><a href="tests/g6pd-quantitative.html">G6PD (Quantitative)</a></li>
+            <li><a href="tests/hemoglobin-electrophoresis.html">Hemoglobin electrophoresis</a></li>
+            <li><a href="tests/osmotic-fragility.html">Osmotic fragility</a></li>
+            <li><a href="tests/prp.html">PRP</a></li>
+            <li><a href="tests/renal-failure-hgb.html">Renal Failure (Hgb)</a></li>
+            <li><a href="tests/sickle-cell-smear.html">Sickle cell smear</a></li>
           </ul>
         </details>
       </div>
@@ -281,216 +303,216 @@
         <details class="sub">
           <summary><span class="sub-name">الفيتامينات</span><span class="sub-count">12 تحليل</span></summary>
           <ul class="tests">
-            <li>Biotin</li>
-            <li>Folate (Folic Acid)</li>
-            <li>Vitamin A</li>
-            <li>Vitamin B1</li>
-            <li>Vitamin B12</li>
-            <li>Vitamin B2</li>
-            <li>Vitamin B6</li>
-            <li>Vitamin C</li>
-            <li>Vitamin D</li>
-            <li>Vitamin D3</li>
-            <li>Vitamin E</li>
-            <li>Vitamin K</li>
+            <li><a href="tests/biotin.html">Biotin</a></li>
+            <li><a href="tests/folate-folic-acid.html">Folate (Folic Acid)</a></li>
+            <li><a href="tests/vitamin-a.html">Vitamin A</a></li>
+            <li><a href="tests/vitamin-b1.html">Vitamin B1</a></li>
+            <li><a href="tests/vitamin-b12.html">Vitamin B12</a></li>
+            <li><a href="tests/vitamin-b2.html">Vitamin B2</a></li>
+            <li><a href="tests/vitamin-b6.html">Vitamin B6</a></li>
+            <li><a href="tests/vitamin-c.html">Vitamin C</a></li>
+            <li><a href="tests/vitamin-d.html">Vitamin D</a></li>
+            <li><a href="tests/vitamin-d3.html">Vitamin D3</a></li>
+            <li><a href="tests/vitamin-e.html">Vitamin E</a></li>
+            <li><a href="tests/vitamin-k.html">Vitamin K</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الأدوية والسموم</span><span class="sub-count">21 تحليل</span></summary>
           <ul class="tests">
-            <li>Alcohol (In blood)</li>
-            <li>Amphetamine</li>
-            <li>Barbiturate</li>
-            <li>Benzodiazepine (Valium)</li>
-            <li>Cannabinoids (Hashish, Banjo)</li>
-            <li>Cocaine</li>
-            <li>Cyclosporine</li>
-            <li>Depakene (Valporic acid, Epilim)</li>
-            <li>Digoxin (Lanoxin)</li>
-            <li>Ecstasy</li>
-            <li>Imipramine</li>
-            <li>Lithium</li>
-            <li>Methotrexate</li>
-            <li>Opiate (Heroin)</li>
-            <li>Phenobarbitone</li>
-            <li>Phenytoin (Epanutin, Dilantin)</li>
-            <li>Tacrolimus</li>
-            <li>Tegretol (Carbamazepine)</li>
-            <li>Theophylline</li>
-            <li>Tramadol</li>
-            <li>Vancomycin</li>
+            <li><a href="tests/alcohol-in-blood.html">Alcohol (In blood)</a></li>
+            <li><a href="tests/amphetamine.html">Amphetamine</a></li>
+            <li><a href="tests/barbiturate.html">Barbiturate</a></li>
+            <li><a href="tests/benzodiazepine-valium.html">Benzodiazepine (Valium)</a></li>
+            <li><a href="tests/cannabinoids-hashish-banjo.html">Cannabinoids (Hashish, Banjo)</a></li>
+            <li><a href="tests/cocaine.html">Cocaine</a></li>
+            <li><a href="tests/cyclosporine.html">Cyclosporine</a></li>
+            <li><a href="tests/depakene-valporic-acid-epilim.html">Depakene (Valporic acid, Epilim)</a></li>
+            <li><a href="tests/digoxin-lanoxin.html">Digoxin (Lanoxin)</a></li>
+            <li><a href="tests/ecstasy.html">Ecstasy</a></li>
+            <li><a href="tests/imipramine.html">Imipramine</a></li>
+            <li><a href="tests/lithium.html">Lithium</a></li>
+            <li><a href="tests/methotrexate.html">Methotrexate</a></li>
+            <li><a href="tests/opiate-heroin.html">Opiate (Heroin)</a></li>
+            <li><a href="tests/phenobarbitone.html">Phenobarbitone</a></li>
+            <li><a href="tests/phenytoin-epanutin-dilantin.html">Phenytoin (Epanutin, Dilantin)</a></li>
+            <li><a href="tests/tacrolimus.html">Tacrolimus</a></li>
+            <li><a href="tests/tegretol-carbamazepine.html">Tegretol (Carbamazepine)</a></li>
+            <li><a href="tests/theophylline.html">Theophylline</a></li>
+            <li><a href="tests/tramadol.html">Tramadol</a></li>
+            <li><a href="tests/vancomycin.html">Vancomycin</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">غازات الدم والحموضة</span><span class="sub-count">4 تحليل</span></summary>
           <ul class="tests">
-            <li>Blood Gases</li>
-            <li>Blood ph</li>
-            <li>Lactate</li>
-            <li>Pyruvate</li>
+            <li><a href="tests/blood-gases.html">Blood Gases</a></li>
+            <li><a href="tests/blood-ph.html">Blood ph</a></li>
+            <li><a href="tests/lactate.html">Lactate</a></li>
+            <li><a href="tests/pyruvate.html">Pyruvate</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">السكر</span><span class="sub-count">9 تحليل</span></summary>
           <ul class="tests">
-            <li>Acetone in urine</li>
-            <li>eAG</li>
-            <li>FBG</li>
-            <li>Fructosamine</li>
-            <li>GLUCOSE TOLERANCE CURVE</li>
-            <li>Glycosylated Hb</li>
-            <li>HbA1C</li>
-            <li>PPBG</li>
-            <li>RBG</li>
+            <li><a href="tests/acetone-in-urine.html">Acetone in urine</a></li>
+            <li><a href="tests/eag.html">eAG</a></li>
+            <li><a href="tests/fbg.html">FBG</a></li>
+            <li><a href="tests/fructosamine.html">Fructosamine</a></li>
+            <li><a href="tests/glucose-tolerance-curve.html">GLUCOSE TOLERANCE CURVE</a></li>
+            <li><a href="tests/glycosylated-hb.html">Glycosylated Hb</a></li>
+            <li><a href="tests/hba1c.html">HbA1C</a></li>
+            <li><a href="tests/ppbg.html">PPBG</a></li>
+            <li><a href="tests/rbg.html">RBG</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">وظائف الكبد</span><span class="sub-count">15 تحليل</span></summary>
           <ul class="tests">
-            <li>5\ Nucleotidase</li>
-            <li>A/G Ratio</li>
-            <li>Albumin</li>
-            <li>Alk. Ph.</li>
-            <li>Amonia</li>
-            <li>AST/ALT Ratio</li>
-            <li>Bilirubin Direct</li>
-            <li>Bilirubin Indirect</li>
-            <li>Bilirubin Total</li>
-            <li>GGT</li>
-            <li>Globulin</li>
-            <li>Protein electrophoresis</li>
-            <li>SGOT (AST)</li>
-            <li>SGPT (ALT)</li>
-            <li>Total Protein</li>
+            <li><a href="tests/5-nucleotidase.html">5\ Nucleotidase</a></li>
+            <li><a href="tests/a-g-ratio.html">A/G Ratio</a></li>
+            <li><a href="tests/albumin.html">Albumin</a></li>
+            <li><a href="tests/alk-ph.html">Alk. Ph.</a></li>
+            <li><a href="tests/amonia.html">Amonia</a></li>
+            <li><a href="tests/ast-alt-ratio.html">AST/ALT Ratio</a></li>
+            <li><a href="tests/bilirubin-direct.html">Bilirubin Direct</a></li>
+            <li><a href="tests/bilirubin-indirect.html">Bilirubin Indirect</a></li>
+            <li><a href="tests/bilirubin-total.html">Bilirubin Total</a></li>
+            <li><a href="tests/ggt.html">GGT</a></li>
+            <li><a href="tests/globulin.html">Globulin</a></li>
+            <li><a href="tests/protein-electrophoresis.html">Protein electrophoresis</a></li>
+            <li><a href="tests/sgot-ast.html">SGOT (AST)</a></li>
+            <li><a href="tests/sgpt-alt.html">SGPT (ALT)</a></li>
+            <li><a href="tests/total-protein.html">Total Protein</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">وظائف الكلى</span><span class="sub-count">29 تحليل</span></summary>
           <ul class="tests">
-            <li>Albumin (Urine)</li>
-            <li>Albumin / creatinine ratio</li>
-            <li>B2 Microglobulin (Serum)</li>
-            <li>B2 Microglobulin (Urine)</li>
-            <li>Bence jones protein (Urine)</li>
-            <li>Blood Urea Nitrogen (BUN)</li>
-            <li>Calcium/creatinine ratio</li>
-            <li>Creatinine (Serum)</li>
-            <li>Creatinine (urine)</li>
-            <li>Creatinine After</li>
-            <li>Creatinine Before</li>
-            <li>Creatinine Clearance</li>
-            <li>eGFR</li>
-            <li>Estimated GFR</li>
-            <li>Microalbumin (Random)</li>
-            <li>Microalbuminuria</li>
-            <li>Osmolality. (serum)</li>
-            <li>Osmolality. (urine)</li>
-            <li>Protein in urine</li>
-            <li>Protein/creatinine ratio</li>
-            <li>Renal Failure (Ca)</li>
-            <li>Renal Failure (k)</li>
-            <li>Renal Failure (Na)</li>
-            <li>Urea</li>
-            <li>Urea After</li>
-            <li>Urea Before</li>
-            <li>Uric Acid</li>
-            <li>Uric Acid (Urine)</li>
-            <li>Uric acid/creatinine ratio</li>
+            <li><a href="tests/albumin-urine.html">Albumin (Urine)</a></li>
+            <li><a href="tests/albumin-creatinine-ratio.html">Albumin / creatinine ratio</a></li>
+            <li><a href="tests/b2-microglobulin-serum.html">B2 Microglobulin (Serum)</a></li>
+            <li><a href="tests/b2-microglobulin-urine.html">B2 Microglobulin (Urine)</a></li>
+            <li><a href="tests/bence-jones-protein-urine.html">Bence jones protein (Urine)</a></li>
+            <li><a href="tests/blood-urea-nitrogen-bun.html">Blood Urea Nitrogen (BUN)</a></li>
+            <li><a href="tests/calcium-creatinine-ratio.html">Calcium/creatinine ratio</a></li>
+            <li><a href="tests/creatinine-serum.html">Creatinine (Serum)</a></li>
+            <li><a href="tests/creatinine-urine.html">Creatinine (urine)</a></li>
+            <li><a href="tests/creatinine-after.html">Creatinine After</a></li>
+            <li><a href="tests/creatinine-before.html">Creatinine Before</a></li>
+            <li><a href="tests/creatinine-clearance.html">Creatinine Clearance</a></li>
+            <li><a href="tests/egfr.html">eGFR</a></li>
+            <li><a href="tests/estimated-gfr.html">Estimated GFR</a></li>
+            <li><a href="tests/microalbumin-random.html">Microalbumin (Random)</a></li>
+            <li><a href="tests/microalbuminuria.html">Microalbuminuria</a></li>
+            <li><a href="tests/osmolality-serum.html">Osmolality. (serum)</a></li>
+            <li><a href="tests/osmolality-urine.html">Osmolality. (urine)</a></li>
+            <li><a href="tests/protein-in-urine.html">Protein in urine</a></li>
+            <li><a href="tests/protein-creatinine-ratio.html">Protein/creatinine ratio</a></li>
+            <li><a href="tests/renal-failure-ca.html">Renal Failure (Ca)</a></li>
+            <li><a href="tests/renal-failure-k.html">Renal Failure (k)</a></li>
+            <li><a href="tests/renal-failure-na.html">Renal Failure (Na)</a></li>
+            <li><a href="tests/urea.html">Urea</a></li>
+            <li><a href="tests/urea-after.html">Urea After</a></li>
+            <li><a href="tests/urea-before.html">Urea Before</a></li>
+            <li><a href="tests/uric-acid.html">Uric Acid</a></li>
+            <li><a href="tests/uric-acid-urine.html">Uric Acid (Urine)</a></li>
+            <li><a href="tests/uric-acid-creatinine-ratio.html">Uric acid/creatinine ratio</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الدهون</span><span class="sub-count">8 تحليل</span></summary>
           <ul class="tests">
-            <li>Cholesterol</li>
-            <li>HDL</li>
-            <li>LDL</li>
-            <li>Lipoprotein a</li>
-            <li>Non-HDL</li>
-            <li>Total Lipids</li>
-            <li>Triglyceride</li>
-            <li>VLDL</li>
+            <li><a href="tests/cholesterol.html">Cholesterol</a></li>
+            <li><a href="tests/hdl.html">HDL</a></li>
+            <li><a href="tests/ldl.html">LDL</a></li>
+            <li><a href="tests/lipoprotein-a.html">Lipoprotein a</a></li>
+            <li><a href="tests/non-hdl.html">Non-HDL</a></li>
+            <li><a href="tests/total-lipids.html">Total Lipids</a></li>
+            <li><a href="tests/triglyceride.html">Triglyceride</a></li>
+            <li><a href="tests/vldl.html">VLDL</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الأملاح والكهارل</span><span class="sub-count">16 تحليل</span></summary>
           <ul class="tests">
-            <li>Bicarbonate</li>
-            <li>Calcium (Ca) urine</li>
-            <li>Calcium (Ionized) serum</li>
-            <li>Calcium (Total) serum</li>
-            <li>Chlorides (CL) CSF</li>
-            <li>Chlorides (CL) serum</li>
-            <li>Chlorides (CL) urine</li>
-            <li>Magnesium (Mg) CSF</li>
-            <li>Magnesium (Mg) serum</li>
-            <li>Magnesium (Mg) urine</li>
-            <li>Phosphorous (Ph) serum</li>
-            <li>Phosphorous (Ph) urine</li>
-            <li>Potassium (k) serum</li>
-            <li>Potassium (k) urine</li>
-            <li>Sodium (Na) serum</li>
-            <li>Sodium (Na) urine</li>
+            <li><a href="tests/bicarbonate.html">Bicarbonate</a></li>
+            <li><a href="tests/calcium-ca-urine.html">Calcium (Ca) urine</a></li>
+            <li><a href="tests/calcium-ionized-serum.html">Calcium (Ionized) serum</a></li>
+            <li><a href="tests/calcium-total-serum.html">Calcium (Total) serum</a></li>
+            <li><a href="tests/chlorides-cl-csf.html">Chlorides (CL) CSF</a></li>
+            <li><a href="tests/chlorides-cl-serum.html">Chlorides (CL) serum</a></li>
+            <li><a href="tests/chlorides-cl-urine.html">Chlorides (CL) urine</a></li>
+            <li><a href="tests/magnesium-mg-csf.html">Magnesium (Mg) CSF</a></li>
+            <li><a href="tests/magnesium-mg-serum.html">Magnesium (Mg) serum</a></li>
+            <li><a href="tests/magnesium-mg-urine.html">Magnesium (Mg) urine</a></li>
+            <li><a href="tests/phosphorous-ph-serum.html">Phosphorous (Ph) serum</a></li>
+            <li><a href="tests/phosphorous-ph-urine.html">Phosphorous (Ph) urine</a></li>
+            <li><a href="tests/potassium-k-serum.html">Potassium (k) serum</a></li>
+            <li><a href="tests/potassium-k-urine.html">Potassium (k) urine</a></li>
+            <li><a href="tests/sodium-na-serum.html">Sodium (Na) serum</a></li>
+            <li><a href="tests/sodium-na-urine.html">Sodium (Na) urine</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-count">22 تحليل</span></summary>
           <ul class="tests">
-            <li>Aluminium (blood)</li>
-            <li>Aluminium (urine)</li>
-            <li>Arsenic (blood)</li>
-            <li>Arsenic (urine)</li>
-            <li>Cadmium (blood)</li>
-            <li>Cadmium (urine)</li>
-            <li>Chromium (blood)</li>
-            <li>Chromium (urine)</li>
-            <li>Cobalt (blood)</li>
-            <li>Cobalt (urine)</li>
-            <li>Copper (blood)</li>
-            <li>Copper (urine)</li>
-            <li>Lead (blood)</li>
-            <li>Lead (urine)</li>
-            <li>Mercury (blood)</li>
-            <li>Mercury (urine)</li>
-            <li>Nickel (blood)</li>
-            <li>Nickel (urine)</li>
-            <li>Selenium (blood)</li>
-            <li>Selenium (urine)</li>
-            <li>Zinc (blood)</li>
-            <li>Zinc (urine)</li>
+            <li><a href="tests/aluminium-blood.html">Aluminium (blood)</a></li>
+            <li><a href="tests/aluminium-urine.html">Aluminium (urine)</a></li>
+            <li><a href="tests/arsenic-blood.html">Arsenic (blood)</a></li>
+            <li><a href="tests/arsenic-urine.html">Arsenic (urine)</a></li>
+            <li><a href="tests/cadmium-blood.html">Cadmium (blood)</a></li>
+            <li><a href="tests/cadmium-urine.html">Cadmium (urine)</a></li>
+            <li><a href="tests/chromium-blood.html">Chromium (blood)</a></li>
+            <li><a href="tests/chromium-urine.html">Chromium (urine)</a></li>
+            <li><a href="tests/cobalt-blood.html">Cobalt (blood)</a></li>
+            <li><a href="tests/cobalt-urine.html">Cobalt (urine)</a></li>
+            <li><a href="tests/copper-blood.html">Copper (blood)</a></li>
+            <li><a href="tests/copper-urine.html">Copper (urine)</a></li>
+            <li><a href="tests/lead-blood.html">Lead (blood)</a></li>
+            <li><a href="tests/lead-urine.html">Lead (urine)</a></li>
+            <li><a href="tests/mercury-blood.html">Mercury (blood)</a></li>
+            <li><a href="tests/mercury-urine.html">Mercury (urine)</a></li>
+            <li><a href="tests/nickel-blood.html">Nickel (blood)</a></li>
+            <li><a href="tests/nickel-urine.html">Nickel (urine)</a></li>
+            <li><a href="tests/selenium-blood.html">Selenium (blood)</a></li>
+            <li><a href="tests/selenium-urine.html">Selenium (urine)</a></li>
+            <li><a href="tests/zinc-blood.html">Zinc (blood)</a></li>
+            <li><a href="tests/zinc-urine.html">Zinc (urine)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-count">6 تحليل</span></summary>
           <ul class="tests">
-            <li>Aldolase</li>
-            <li>CK (MB)</li>
-            <li>CK (Total)</li>
-            <li>LDH</li>
-            <li>Troponin (I)</li>
-            <li>Troponin (T)</li>
+            <li><a href="tests/aldolase.html">Aldolase</a></li>
+            <li><a href="tests/ck-mb.html">CK (MB)</a></li>
+            <li><a href="tests/ck-total.html">CK (Total)</a></li>
+            <li><a href="tests/ldh.html">LDH</a></li>
+            <li><a href="tests/troponin-i.html">Troponin (I)</a></li>
+            <li><a href="tests/troponin-t.html">Troponin (T)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-count">7 تحليل</span></summary>
           <ul class="tests">
-            <li>Ferritin</li>
-            <li>Iron Total (Serum)</li>
-            <li>Serum Transferrin</li>
-            <li>TIBC</li>
-            <li>Transferrin</li>
-            <li>Transferrin Saturation</li>
-            <li>UIBC</li>
+            <li><a href="tests/ferritin.html">Ferritin</a></li>
+            <li><a href="tests/iron-total-serum.html">Iron Total (Serum)</a></li>
+            <li><a href="tests/serum-transferrin.html">Serum Transferrin</a></li>
+            <li><a href="tests/tibc.html">TIBC</a></li>
+            <li><a href="tests/transferrin.html">Transferrin</a></li>
+            <li><a href="tests/transferrin-saturation.html">Transferrin Saturation</a></li>
+            <li><a href="tests/uibc.html">UIBC</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-count">6 تحليل</span></summary>
           <ul class="tests">
-            <li>ACE</li>
-            <li>Aminogram (plasma)</li>
-            <li>Aminogram (urine)</li>
-            <li>Amylase</li>
-            <li>Homocystein</li>
-            <li>Lipase</li>
+            <li><a href="tests/ace.html">ACE</a></li>
+            <li><a href="tests/aminogram-plasma.html">Aminogram (plasma)</a></li>
+            <li><a href="tests/aminogram-urine.html">Aminogram (urine)</a></li>
+            <li><a href="tests/amylase.html">Amylase</a></li>
+            <li><a href="tests/homocystein.html">Homocystein</a></li>
+            <li><a href="tests/lipase.html">Lipase</a></li>
           </ul>
         </details>
       </div>
@@ -501,85 +523,85 @@
         <details class="sub">
           <summary><span class="sub-name">الغدة الدرقية</span><span class="sub-count">11 تحليل</span></summary>
           <ul class="tests">
-            <li>Calcitonin</li>
-            <li>Free T3</li>
-            <li>Free T4</li>
-            <li>FTI</li>
-            <li>PBI</li>
-            <li>T3RU</li>
-            <li>Thyroglobulin</li>
-            <li>Total T3</li>
-            <li>Total T4</li>
-            <li>TSH</li>
-            <li>TSH ReceptorAntibody:TRAB</li>
+            <li><a href="tests/calcitonin.html">Calcitonin</a></li>
+            <li><a href="tests/free-t3.html">Free T3</a></li>
+            <li><a href="tests/free-t4.html">Free T4</a></li>
+            <li><a href="tests/fti.html">FTI</a></li>
+            <li><a href="tests/pbi.html">PBI</a></li>
+            <li><a href="tests/t3ru.html">T3RU</a></li>
+            <li><a href="tests/thyroglobulin.html">Thyroglobulin</a></li>
+            <li><a href="tests/total-t3.html">Total T3</a></li>
+            <li><a href="tests/total-t4.html">Total T4</a></li>
+            <li><a href="tests/tsh.html">TSH</a></li>
+            <li><a href="tests/tsh-receptorantibody-trab.html">TSH ReceptorAntibody:TRAB</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-count">19 تحليل</span></summary>
           <ul class="tests">
-            <li>17 OH Progesterone</li>
-            <li>AMH</li>
-            <li>Androstenedione</li>
-            <li>BHCG pregnancy in serum Quant.</li>
-            <li>DHEA</li>
-            <li>DHEA-S</li>
-            <li>DHT</li>
-            <li>E1 (Estrone)</li>
-            <li>E2 (Estradiol)</li>
-            <li>E3 (Estriol)</li>
-            <li>FSH</li>
-            <li>LH</li>
-            <li>pregnancy in serum Qualt.</li>
-            <li>pregnancy in urine Qualt.</li>
-            <li>Progesterone</li>
-            <li>Prolactin</li>
-            <li>SHBG</li>
-            <li>Testosterone Free</li>
-            <li>Testosterone Total</li>
+            <li><a href="tests/17-oh-progesterone.html">17 OH Progesterone</a></li>
+            <li><a href="tests/amh.html">AMH</a></li>
+            <li><a href="tests/androstenedione.html">Androstenedione</a></li>
+            <li><a href="tests/bhcg-pregnancy-in-serum-quant.html">BHCG pregnancy in serum Quant.</a></li>
+            <li><a href="tests/dhea.html">DHEA</a></li>
+            <li><a href="tests/dhea-s.html">DHEA-S</a></li>
+            <li><a href="tests/dht.html">DHT</a></li>
+            <li><a href="tests/e1-estrone.html">E1 (Estrone)</a></li>
+            <li><a href="tests/e2-estradiol.html">E2 (Estradiol)</a></li>
+            <li><a href="tests/e3-estriol.html">E3 (Estriol)</a></li>
+            <li><a href="tests/fsh.html">FSH</a></li>
+            <li><a href="tests/lh.html">LH</a></li>
+            <li><a href="tests/pregnancy-in-serum-qualt.html">pregnancy in serum Qualt.</a></li>
+            <li><a href="tests/pregnancy-in-urine-qualt.html">pregnancy in urine Qualt.</a></li>
+            <li><a href="tests/progesterone.html">Progesterone</a></li>
+            <li><a href="tests/prolactin.html">Prolactin</a></li>
+            <li><a href="tests/shbg.html">SHBG</a></li>
+            <li><a href="tests/testosterone-free.html">Testosterone Free</a></li>
+            <li><a href="tests/testosterone-total.html">Testosterone Total</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-count">15 تحليل</span></summary>
           <ul class="tests">
-            <li>ACTH (9 AM)</li>
-            <li>ACTH (9 PM)</li>
-            <li>Adrenaline</li>
-            <li>Aldosterone</li>
-            <li>Anti Diuretic hormone</li>
-            <li>Catecholamines (Urine)</li>
-            <li>Cortisol (9 AM)</li>
-            <li>Cortisol (9 PM)</li>
-            <li>Cortisol (Urine)</li>
-            <li>Dopamine</li>
-            <li>Dopamine Beta hydroxylase</li>
-            <li>Growth Hormone</li>
-            <li>Noradrenaline</li>
-            <li>Renin</li>
-            <li>VMA (Urine)</li>
+            <li><a href="tests/acth-9-am.html">ACTH (9 AM)</a></li>
+            <li><a href="tests/acth-9-pm.html">ACTH (9 PM)</a></li>
+            <li><a href="tests/adrenaline.html">Adrenaline</a></li>
+            <li><a href="tests/aldosterone.html">Aldosterone</a></li>
+            <li><a href="tests/anti-diuretic-hormone.html">Anti Diuretic hormone</a></li>
+            <li><a href="tests/catecholamines-urine.html">Catecholamines (Urine)</a></li>
+            <li><a href="tests/cortisol-9-am.html">Cortisol (9 AM)</a></li>
+            <li><a href="tests/cortisol-9-pm.html">Cortisol (9 PM)</a></li>
+            <li><a href="tests/cortisol-urine.html">Cortisol (Urine)</a></li>
+            <li><a href="tests/dopamine.html">Dopamine</a></li>
+            <li><a href="tests/dopamine-beta-hydroxylase.html">Dopamine Beta hydroxylase</a></li>
+            <li><a href="tests/growth-hormone.html">Growth Hormone</a></li>
+            <li><a href="tests/noradrenaline.html">Noradrenaline</a></li>
+            <li><a href="tests/renin.html">Renin</a></li>
+            <li><a href="tests/vma-urine.html">VMA (Urine)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-count">10 تحليل</span></summary>
           <ul class="tests">
-            <li>C-Peptide (Fasting)</li>
-            <li>C-Peptide (Posprendial)</li>
-            <li>C-Peptide (Urine)</li>
-            <li>Glucagon</li>
-            <li>Homa-IR</li>
-            <li>Insulin (120 Min.)</li>
-            <li>Insulin (180 Min.)</li>
-            <li>Insulin (30 Min.)</li>
-            <li>Insulin (60 Min.)</li>
-            <li>Insulin (Fasting)</li>
+            <li><a href="tests/c-peptide-fasting.html">C-Peptide (Fasting)</a></li>
+            <li><a href="tests/c-peptide-posprendial.html">C-Peptide (Posprendial)</a></li>
+            <li><a href="tests/c-peptide-urine.html">C-Peptide (Urine)</a></li>
+            <li><a href="tests/glucagon.html">Glucagon</a></li>
+            <li><a href="tests/homa-ir.html">Homa-IR</a></li>
+            <li><a href="tests/insulin-120-min.html">Insulin (120 Min.)</a></li>
+            <li><a href="tests/insulin-180-min.html">Insulin (180 Min.)</a></li>
+            <li><a href="tests/insulin-30-min.html">Insulin (30 Min.)</a></li>
+            <li><a href="tests/insulin-60-min.html">Insulin (60 Min.)</a></li>
+            <li><a href="tests/insulin-fasting.html">Insulin (Fasting)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">هرمونات أخرى</span><span class="sub-count">4 تحليل</span></summary>
           <ul class="tests">
-            <li>Erythropoietin (EPO)</li>
-            <li>Gastrin</li>
-            <li>Oesteocalcin</li>
-            <li>Parathormone (PTH)</li>
+            <li><a href="tests/erythropoietin-epo.html">Erythropoietin (EPO)</a></li>
+            <li><a href="tests/gastrin.html">Gastrin</a></li>
+            <li><a href="tests/oesteocalcin.html">Oesteocalcin</a></li>
+            <li><a href="tests/parathormone-pth.html">Parathormone (PTH)</a></li>
           </ul>
         </details>
       </div>
@@ -590,199 +612,199 @@
         <details class="sub">
           <summary><span class="sub-name">فيروسات الكبد</span><span class="sub-count">24 تحليل</span></summary>
           <ul class="tests">
-            <li>HAV Antibodies</li>
-            <li>HAV IgG antibodies</li>
-            <li>HAV IgM antibodies</li>
-            <li>HBc IgG antibodies</li>
-            <li>HBc IgM antibodies</li>
-            <li>HBe antibodies</li>
-            <li>HBe antigen</li>
-            <li>HBs antibodies</li>
-            <li>HBs Antigen</li>
-            <li>HBV - DNA (Qualitative) by PCR</li>
-            <li>HBV - DNA (Quantitative) by PCR</li>
-            <li>HCV - RNA (Qualitative) by PCR</li>
-            <li>HCV - RNA (Quantitative) by PCR</li>
-            <li>HCV antibodies</li>
-            <li>HCV genotyping</li>
-            <li>HCV IgG antibodies</li>
-            <li>HCV in liver biopsy by (ISH)</li>
-            <li>HCV lgM</li>
-            <li>HDV antibody (total)</li>
-            <li>HDV IgG</li>
-            <li>HDV IgM</li>
-            <li>HEV antibodies IgM</li>
-            <li>HEV antibody IgG</li>
-            <li>HGV-RNA by PCR</li>
+            <li><a href="tests/hav-antibodies.html">HAV Antibodies</a></li>
+            <li><a href="tests/hav-igg-antibodies.html">HAV IgG antibodies</a></li>
+            <li><a href="tests/hav-igm-antibodies.html">HAV IgM antibodies</a></li>
+            <li><a href="tests/hbc-igg-antibodies.html">HBc IgG antibodies</a></li>
+            <li><a href="tests/hbc-igm-antibodies.html">HBc IgM antibodies</a></li>
+            <li><a href="tests/hbe-antibodies.html">HBe antibodies</a></li>
+            <li><a href="tests/hbe-antigen.html">HBe antigen</a></li>
+            <li><a href="tests/hbs-antibodies.html">HBs antibodies</a></li>
+            <li><a href="tests/hbs-antigen.html">HBs Antigen</a></li>
+            <li><a href="tests/hbv-dna-qualitative-by-pcr.html">HBV - DNA (Qualitative) by PCR</a></li>
+            <li><a href="tests/hbv-dna-quantitative-by-pcr.html">HBV - DNA (Quantitative) by PCR</a></li>
+            <li><a href="tests/hcv-rna-qualitative-by-pcr.html">HCV - RNA (Qualitative) by PCR</a></li>
+            <li><a href="tests/hcv-rna-quantitative-by-pcr.html">HCV - RNA (Quantitative) by PCR</a></li>
+            <li><a href="tests/hcv-antibodies.html">HCV antibodies</a></li>
+            <li><a href="tests/hcv-genotyping.html">HCV genotyping</a></li>
+            <li><a href="tests/hcv-igg-antibodies.html">HCV IgG antibodies</a></li>
+            <li><a href="tests/hcv-in-liver-biopsy-by-ish.html">HCV in liver biopsy by (ISH)</a></li>
+            <li><a href="tests/hcv-lgm.html">HCV lgM</a></li>
+            <li><a href="tests/hdv-antibody-total.html">HDV antibody (total)</a></li>
+            <li><a href="tests/hdv-igg.html">HDV IgG</a></li>
+            <li><a href="tests/hdv-igm.html">HDV IgM</a></li>
+            <li><a href="tests/hev-antibodies-igm.html">HEV antibodies IgM</a></li>
+            <li><a href="tests/hev-antibody-igg.html">HEV antibody IgG</a></li>
+            <li><a href="tests/hgv-rna-by-pcr.html">HGV-RNA by PCR</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الفيروسات</span><span class="sub-count">19 تحليل</span></summary>
           <ul class="tests">
-            <li>CMV DNA by PCR</li>
-            <li>CMV IgG</li>
-            <li>CMV IgM</li>
-            <li>Epstein barr virus (EBV IgG)</li>
-            <li>Epstein barr virus (EBV IgM)</li>
-            <li>Herpes IgG I</li>
-            <li>Herpes IgG II</li>
-            <li>Herpes IgM I</li>
-            <li>Herpes IgM II</li>
-            <li>HIV Antibody</li>
-            <li>HIV by PCR</li>
-            <li>HIV by Western Blott</li>
-            <li>HSV (I) DNA by PCR</li>
-            <li>HSV (II) DNA by PCR</li>
-            <li>Monospot</li>
-            <li>Paul Bunnel</li>
-            <li>Rota virus antigen detection</li>
-            <li>Rubella IgG</li>
-            <li>Rubella IgM</li>
+            <li><a href="tests/cmv-dna-by-pcr.html">CMV DNA by PCR</a></li>
+            <li><a href="tests/cmv-igg.html">CMV IgG</a></li>
+            <li><a href="tests/cmv-igm.html">CMV IgM</a></li>
+            <li><a href="tests/epstein-barr-virus-ebv-igg.html">Epstein barr virus (EBV IgG)</a></li>
+            <li><a href="tests/epstein-barr-virus-ebv-igm.html">Epstein barr virus (EBV IgM)</a></li>
+            <li><a href="tests/herpes-igg-i.html">Herpes IgG I</a></li>
+            <li><a href="tests/herpes-igg-ii.html">Herpes IgG II</a></li>
+            <li><a href="tests/herpes-igm-i.html">Herpes IgM I</a></li>
+            <li><a href="tests/herpes-igm-ii.html">Herpes IgM II</a></li>
+            <li><a href="tests/hiv-antibody.html">HIV Antibody</a></li>
+            <li><a href="tests/hiv-by-pcr.html">HIV by PCR</a></li>
+            <li><a href="tests/hiv-by-western-blott.html">HIV by Western Blott</a></li>
+            <li><a href="tests/hsv-i-dna-by-pcr.html">HSV (I) DNA by PCR</a></li>
+            <li><a href="tests/hsv-ii-dna-by-pcr.html">HSV (II) DNA by PCR</a></li>
+            <li><a href="tests/monospot.html">Monospot</a></li>
+            <li><a href="tests/paul-bunnel.html">Paul Bunnel</a></li>
+            <li><a href="tests/rota-virus-antigen-detection.html">Rota virus antigen detection</a></li>
+            <li><a href="tests/rubella-igg.html">Rubella IgG</a></li>
+            <li><a href="tests/rubella-igm.html">Rubella IgM</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-count">8 تحليل</span></summary>
           <ul class="tests">
-            <li>Anti Endomysial IgA</li>
-            <li>Anti-DGP Ab</li>
-            <li>Anti-gliadin IgA</li>
-            <li>Anti-gliadin IgG</li>
-            <li>ASCA-IgG</li>
-            <li>Endomysial IgG</li>
-            <li>Tissue Transglutaminase(IgA)</li>
-            <li>Tissue Transglutaminase(IgG)</li>
+            <li><a href="tests/anti-endomysial-iga.html">Anti Endomysial IgA</a></li>
+            <li><a href="tests/anti-dgp-ab.html">Anti-DGP Ab</a></li>
+            <li><a href="tests/anti-gliadin-iga.html">Anti-gliadin IgA</a></li>
+            <li><a href="tests/anti-gliadin-igg.html">Anti-gliadin IgG</a></li>
+            <li><a href="tests/asca-igg.html">ASCA-IgG</a></li>
+            <li><a href="tests/endomysial-igg.html">Endomysial IgG</a></li>
+            <li><a href="tests/tissue-transglutaminase-iga.html">Tissue Transglutaminase(IgA)</a></li>
+            <li><a href="tests/tissue-transglutaminase-igg.html">Tissue Transglutaminase(IgG)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">دلالات الأورام</span><span class="sub-count">9 تحليل</span></summary>
           <ul class="tests">
-            <li>AFP</li>
-            <li>CA 125</li>
-            <li>CA 15.3</li>
-            <li>CA 19.9</li>
-            <li>CEA</li>
-            <li>NSE</li>
-            <li>PSA (Free)</li>
-            <li>PSA (Total)</li>
-            <li>PSA Ratio</li>
+            <li><a href="tests/afp.html">AFP</a></li>
+            <li><a href="tests/ca-125.html">CA 125</a></li>
+            <li><a href="tests/ca-15-3.html">CA 15.3</a></li>
+            <li><a href="tests/ca-19-9.html">CA 19.9</a></li>
+            <li><a href="tests/cea.html">CEA</a></li>
+            <li><a href="tests/nse.html">NSE</a></li>
+            <li><a href="tests/psa-free.html">PSA (Free)</a></li>
+            <li><a href="tests/psa-total.html">PSA (Total)</a></li>
+            <li><a href="tests/psa-ratio.html">PSA Ratio</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">المناعة الذاتية</span><span class="sub-count">32 تحليل</span></summary>
           <ul class="tests">
-            <li>ANA (Elisa)</li>
-            <li>ANA (IFA)</li>
-            <li>ANCA-Total</li>
-            <li>Anti Cardiolipin IgG (ACL IgG)</li>
-            <li>Anti Cardiolipin IgM (ACL IgM)</li>
-            <li>Anti CCP antibodies</li>
-            <li>Anti Centromere Antibodies</li>
-            <li>Anti Jo1</li>
-            <li>Anti Keratin Antibodies</li>
-            <li>Anti LKM (Liver Kidney Microsomal Antibody)</li>
-            <li>Anti Microsomal Antibody</li>
-            <li>Anti Mitochondrial antibody (AMA)</li>
-            <li>Anti Parietal Cell Antibody (APA)</li>
-            <li>Anti Phospholipid IgG (APL IgG)</li>
-            <li>Anti Phospholipid IgM (APL IgM)</li>
-            <li>Anti reticulin</li>
-            <li>Anti Scl 70</li>
-            <li>Anti Smith</li>
-            <li>Anti Smooth muscle antibody (ASMA)</li>
-            <li>Anti SSA (Ro)</li>
-            <li>Anti SSB (La)</li>
-            <li>Anti Thyroglobulin Ab</li>
-            <li>Anti Thyroid Peroxidase Ab (Anti TPO)</li>
-            <li>ds-DNA (Anti DNA antibody)</li>
-            <li>HLA B27</li>
-            <li>HLA Class l (ABC)</li>
-            <li>HLA Class ll (DR) by PCR</li>
-            <li>Islet cell anti body</li>
-            <li>LE cell</li>
-            <li>Lupus Anticoagulant</li>
-            <li>RF (Rheumatoid Factor)</li>
-            <li>Rose waller (titre)</li>
+            <li><a href="tests/ana-elisa.html">ANA (Elisa)</a></li>
+            <li><a href="tests/ana-ifa.html">ANA (IFA)</a></li>
+            <li><a href="tests/anca-total.html">ANCA-Total</a></li>
+            <li><a href="tests/anti-cardiolipin-igg-acl-igg.html">Anti Cardiolipin IgG (ACL IgG)</a></li>
+            <li><a href="tests/anti-cardiolipin-igm-acl-igm.html">Anti Cardiolipin IgM (ACL IgM)</a></li>
+            <li><a href="tests/anti-ccp-antibodies.html">Anti CCP antibodies</a></li>
+            <li><a href="tests/anti-centromere-antibodies.html">Anti Centromere Antibodies</a></li>
+            <li><a href="tests/anti-jo1.html">Anti Jo1</a></li>
+            <li><a href="tests/anti-keratin-antibodies.html">Anti Keratin Antibodies</a></li>
+            <li><a href="tests/anti-lkm-liver-kidney-microsomal-antibody.html">Anti LKM (Liver Kidney Microsomal Antibody)</a></li>
+            <li><a href="tests/anti-microsomal-antibody.html">Anti Microsomal Antibody</a></li>
+            <li><a href="tests/anti-mitochondrial-antibody-ama.html">Anti Mitochondrial antibody (AMA)</a></li>
+            <li><a href="tests/anti-parietal-cell-antibody-apa.html">Anti Parietal Cell Antibody (APA)</a></li>
+            <li><a href="tests/anti-phospholipid-igg-apl-igg.html">Anti Phospholipid IgG (APL IgG)</a></li>
+            <li><a href="tests/anti-phospholipid-igm-apl-igm.html">Anti Phospholipid IgM (APL IgM)</a></li>
+            <li><a href="tests/anti-reticulin.html">Anti reticulin</a></li>
+            <li><a href="tests/anti-scl-70.html">Anti Scl 70</a></li>
+            <li><a href="tests/anti-smith.html">Anti Smith</a></li>
+            <li><a href="tests/anti-smooth-muscle-antibody-asma.html">Anti Smooth muscle antibody (ASMA)</a></li>
+            <li><a href="tests/anti-ssa-ro.html">Anti SSA (Ro)</a></li>
+            <li><a href="tests/anti-ssb-la.html">Anti SSB (La)</a></li>
+            <li><a href="tests/anti-thyroglobulin-ab.html">Anti Thyroglobulin Ab</a></li>
+            <li><a href="tests/anti-thyroid-peroxidase-ab-anti-tpo.html">Anti Thyroid Peroxidase Ab (Anti TPO)</a></li>
+            <li><a href="tests/ds-dna-anti-dna-antibody.html">ds-DNA (Anti DNA antibody)</a></li>
+            <li><a href="tests/hla-b27.html">HLA B27</a></li>
+            <li><a href="tests/hla-class-l-abc.html">HLA Class l (ABC)</a></li>
+            <li><a href="tests/hla-class-ll-dr-by-pcr.html">HLA Class ll (DR) by PCR</a></li>
+            <li><a href="tests/islet-cell-anti-body.html">Islet cell anti body</a></li>
+            <li><a href="tests/le-cell.html">LE cell</a></li>
+            <li><a href="tests/lupus-anticoagulant.html">Lupus Anticoagulant</a></li>
+            <li><a href="tests/rf-rheumatoid-factor.html">RF (Rheumatoid Factor)</a></li>
+            <li><a href="tests/rose-waller-titre.html">Rose waller (titre)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-count">9 تحليل</span></summary>
           <ul class="tests">
-            <li>IgA</li>
-            <li>IgD</li>
-            <li>IgE Food allergy test panel</li>
-            <li>IgE Inhalant allergy testing panel</li>
-            <li>IgM</li>
-            <li>Mixed Allergy Panel (Food &amp; Inhalant) (40 Causes)</li>
-            <li>Pediatric Panel (Food &amp; Inhalant) (20 Causes of Al</li>
-            <li>Total IgE</li>
-            <li>Total IgG</li>
+            <li><a href="tests/iga.html">IgA</a></li>
+            <li><a href="tests/igd.html">IgD</a></li>
+            <li><a href="tests/ige-food-allergy-test-panel.html">IgE Food allergy test panel</a></li>
+            <li><a href="tests/ige-inhalant-allergy-testing-panel.html">IgE Inhalant allergy testing panel</a></li>
+            <li><a href="tests/igm.html">IgM</a></li>
+            <li><a href="tests/mixed-allergy-panel-food-inhalant-40-causes.html">Mixed Allergy Panel (Food &amp; Inhalant) (40 Causes)</a></li>
+            <li><a href="tests/pediatric-panel-food-inhalant-20-causes-of-al.html">Pediatric Panel (Food &amp; Inhalant) (20 Causes of Al</a></li>
+            <li><a href="tests/total-ige.html">Total IgE</a></li>
+            <li><a href="tests/total-igg.html">Total IgG</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-count">33 تحليل</span></summary>
           <ul class="tests">
-            <li>Ambeic antibody</li>
-            <li>ASOT</li>
-            <li>Bilharzias Antibodies (serum)</li>
-            <li>Bilharzias Antigen (serum)</li>
-            <li>Bilharzias Antigen (urine)</li>
-            <li>Brucella (IgG)</li>
-            <li>Brucella (IgM)</li>
-            <li>Brucella Test</li>
-            <li>Chlamydia antigen</li>
-            <li>Chlamydia lgG</li>
-            <li>Fasciola antibody</li>
-            <li>H pylori Ab (Serum)</li>
-            <li>H pylori Ag (Stool) (Automated Elisa)</li>
-            <li>H pylori Ag in Stool</li>
-            <li>H pylori biopsy</li>
-            <li>H pylori IgA (Serum)</li>
-            <li>H pylori IgG (Serum)</li>
-            <li>H pylori IgM (Serum)</li>
-            <li>Hydatid antibody</li>
-            <li>RPR</li>
-            <li>Salm. paratyphi AH Ab</li>
-            <li>Salm. paratyphi BH Ab</li>
-            <li>Salmonella typhi (IgG)</li>
-            <li>Salmonella typhi (IgM)</li>
-            <li>TB - DNA by PCR</li>
-            <li>Toxo IgG</li>
-            <li>Toxo IgM</li>
-            <li>Toxo IHA</li>
-            <li>TPHA</li>
-            <li>TUBERCULIN TEST</li>
-            <li>VDRL</li>
-            <li>Weil Felix Test</li>
-            <li>Widal Test</li>
+            <li><a href="tests/ambeic-antibody.html">Ambeic antibody</a></li>
+            <li><a href="tests/asot.html">ASOT</a></li>
+            <li><a href="tests/bilharzias-antibodies-serum.html">Bilharzias Antibodies (serum)</a></li>
+            <li><a href="tests/bilharzias-antigen-serum.html">Bilharzias Antigen (serum)</a></li>
+            <li><a href="tests/bilharzias-antigen-urine.html">Bilharzias Antigen (urine)</a></li>
+            <li><a href="tests/brucella-igg.html">Brucella (IgG)</a></li>
+            <li><a href="tests/brucella-igm.html">Brucella (IgM)</a></li>
+            <li><a href="tests/brucella-test.html">Brucella Test</a></li>
+            <li><a href="tests/chlamydia-antigen.html">Chlamydia antigen</a></li>
+            <li><a href="tests/chlamydia-lgg.html">Chlamydia lgG</a></li>
+            <li><a href="tests/fasciola-antibody.html">Fasciola antibody</a></li>
+            <li><a href="tests/h-pylori-ab-serum.html">H pylori Ab (Serum)</a></li>
+            <li><a href="tests/h-pylori-ag-stool-automated-elisa.html">H pylori Ag (Stool) (Automated Elisa)</a></li>
+            <li><a href="tests/h-pylori-ag-in-stool.html">H pylori Ag in Stool</a></li>
+            <li><a href="tests/h-pylori-biopsy.html">H pylori biopsy</a></li>
+            <li><a href="tests/h-pylori-iga-serum.html">H pylori IgA (Serum)</a></li>
+            <li><a href="tests/h-pylori-igg-serum.html">H pylori IgG (Serum)</a></li>
+            <li><a href="tests/h-pylori-igm-serum.html">H pylori IgM (Serum)</a></li>
+            <li><a href="tests/hydatid-antibody.html">Hydatid antibody</a></li>
+            <li><a href="tests/rpr.html">RPR</a></li>
+            <li><a href="tests/salm-paratyphi-ah-ab.html">Salm. paratyphi AH Ab</a></li>
+            <li><a href="tests/salm-paratyphi-bh-ab.html">Salm. paratyphi BH Ab</a></li>
+            <li><a href="tests/salmonella-typhi-igg.html">Salmonella typhi (IgG)</a></li>
+            <li><a href="tests/salmonella-typhi-igm.html">Salmonella typhi (IgM)</a></li>
+            <li><a href="tests/tb-dna-by-pcr.html">TB - DNA by PCR</a></li>
+            <li><a href="tests/toxo-igg.html">Toxo IgG</a></li>
+            <li><a href="tests/toxo-igm.html">Toxo IgM</a></li>
+            <li><a href="tests/toxo-iha.html">Toxo IHA</a></li>
+            <li><a href="tests/tpha.html">TPHA</a></li>
+            <li><a href="tests/tuberculin-test.html">TUBERCULIN TEST</a></li>
+            <li><a href="tests/vdrl.html">VDRL</a></li>
+            <li><a href="tests/weil-felix-test.html">Weil Felix Test</a></li>
+            <li><a href="tests/widal-test.html">Widal Test</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">مناعة والتهاب</span><span class="sub-count">24 تحليل</span></summary>
           <ul class="tests">
-            <li>Alpha-1 antitrypsin</li>
-            <li>Alpha-2 macroglobulin</li>
-            <li>Amyloid A protein</li>
-            <li>Anti thrombin III</li>
-            <li>Anti-RNP</li>
-            <li>Apolipoprotein A1</li>
-            <li>Apolipoprotein B</li>
-            <li>B2 Glycoprotein IgM</li>
-            <li>C3</li>
-            <li>C4</li>
-            <li>CD 10</li>
-            <li>CD 19</li>
-            <li>CD 20</li>
-            <li>CD 3</li>
-            <li>CD 34</li>
-            <li>CD 5</li>
-            <li>CD 7</li>
-            <li>Ceruloplasmin</li>
-            <li>CRP</li>
-            <li>Cryoglobulins</li>
-            <li>Haptoglobin</li>
-            <li>Neutrophil Function (chemotoxis)</li>
-            <li>Neutrophil Function (NBT)</li>
-            <li>Procalcitonin</li>
+            <li><a href="tests/alpha-1-antitrypsin.html">Alpha-1 antitrypsin</a></li>
+            <li><a href="tests/alpha-2-macroglobulin.html">Alpha-2 macroglobulin</a></li>
+            <li><a href="tests/amyloid-a-protein.html">Amyloid A protein</a></li>
+            <li><a href="tests/anti-thrombin-iii.html">Anti thrombin III</a></li>
+            <li><a href="tests/anti-rnp.html">Anti-RNP</a></li>
+            <li><a href="tests/apolipoprotein-a1.html">Apolipoprotein A1</a></li>
+            <li><a href="tests/apolipoprotein-b.html">Apolipoprotein B</a></li>
+            <li><a href="tests/b2-glycoprotein-igm.html">B2 Glycoprotein IgM</a></li>
+            <li><a href="tests/c3.html">C3</a></li>
+            <li><a href="tests/c4.html">C4</a></li>
+            <li><a href="tests/cd-10.html">CD 10</a></li>
+            <li><a href="tests/cd-19.html">CD 19</a></li>
+            <li><a href="tests/cd-20.html">CD 20</a></li>
+            <li><a href="tests/cd-3.html">CD 3</a></li>
+            <li><a href="tests/cd-34.html">CD 34</a></li>
+            <li><a href="tests/cd-5.html">CD 5</a></li>
+            <li><a href="tests/cd-7.html">CD 7</a></li>
+            <li><a href="tests/ceruloplasmin.html">Ceruloplasmin</a></li>
+            <li><a href="tests/crp.html">CRP</a></li>
+            <li><a href="tests/cryoglobulins.html">Cryoglobulins</a></li>
+            <li><a href="tests/haptoglobin.html">Haptoglobin</a></li>
+            <li><a href="tests/neutrophil-function-chemotoxis.html">Neutrophil Function (chemotoxis)</a></li>
+            <li><a href="tests/neutrophil-function-nbt.html">Neutrophil Function (NBT)</a></li>
+            <li><a href="tests/procalcitonin.html">Procalcitonin</a></li>
           </ul>
         </details>
       </div>
@@ -793,45 +815,45 @@
         <details class="sub">
           <summary><span class="sub-name">المزارع</span><span class="sub-count">19 تحليل</span></summary>
           <ul class="tests">
-            <li>Blood Culture (Automated)</li>
-            <li>Breast Discharge Culture</li>
-            <li>Cervical Swab Culture</li>
-            <li>Conjunctival Swab Culture</li>
-            <li>Ear Discharge Culture</li>
-            <li>Eye Culture</li>
-            <li>Fungal Culture</li>
-            <li>Gum Discharge Culture</li>
-            <li>Nasal Swab Culture</li>
-            <li>Prostatic Secretion Culture</li>
-            <li>Pus From Wound Culture</li>
-            <li>Semen Culture</li>
-            <li>Sputum Culture</li>
-            <li>Stool Culture</li>
-            <li>Synovial Fluid Culture</li>
-            <li>Throat Swab Culture</li>
-            <li>Urethral Discharge Culture</li>
-            <li>Urine Culture</li>
-            <li>Vaginal Swab Culture</li>
+            <li><a href="tests/blood-culture-automated.html">Blood Culture (Automated)</a></li>
+            <li><a href="tests/breast-discharge-culture.html">Breast Discharge Culture</a></li>
+            <li><a href="tests/cervical-swab-culture.html">Cervical Swab Culture</a></li>
+            <li><a href="tests/conjunctival-swab-culture.html">Conjunctival Swab Culture</a></li>
+            <li><a href="tests/ear-discharge-culture.html">Ear Discharge Culture</a></li>
+            <li><a href="tests/eye-culture.html">Eye Culture</a></li>
+            <li><a href="tests/fungal-culture.html">Fungal Culture</a></li>
+            <li><a href="tests/gum-discharge-culture.html">Gum Discharge Culture</a></li>
+            <li><a href="tests/nasal-swab-culture.html">Nasal Swab Culture</a></li>
+            <li><a href="tests/prostatic-secretion-culture.html">Prostatic Secretion Culture</a></li>
+            <li><a href="tests/pus-from-wound-culture.html">Pus From Wound Culture</a></li>
+            <li><a href="tests/semen-culture.html">Semen Culture</a></li>
+            <li><a href="tests/sputum-culture.html">Sputum Culture</a></li>
+            <li><a href="tests/stool-culture.html">Stool Culture</a></li>
+            <li><a href="tests/synovial-fluid-culture.html">Synovial Fluid Culture</a></li>
+            <li><a href="tests/throat-swab-culture.html">Throat Swab Culture</a></li>
+            <li><a href="tests/urethral-discharge-culture.html">Urethral Discharge Culture</a></li>
+            <li><a href="tests/urine-culture.html">Urine Culture</a></li>
+            <li><a href="tests/vaginal-swab-culture.html">Vaginal Swab Culture</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-count">3 تحليل</span></summary>
           <ul class="tests">
-            <li>ACID-FAST STAIN (ZN Film)</li>
-            <li>KOH examination</li>
-            <li>Prostatic Discharge Examination</li>
+            <li><a href="tests/acid-fast-stain-zn-film.html">ACID-FAST STAIN (ZN Film)</a></li>
+            <li><a href="tests/koh-examination.html">KOH examination</a></li>
+            <li><a href="tests/prostatic-discharge-examination.html">Prostatic Discharge Examination</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">فحوص البراز والبول</span><span class="sub-count">7 تحليل</span></summary>
           <ul class="tests">
-            <li>Calprotectin in Stool</li>
-            <li>Occult Blood In Stool</li>
-            <li>PH in Stool</li>
-            <li>Reducing substance in stool</li>
-            <li>Stool</li>
-            <li>Urine</li>
-            <li>Urine Volume</li>
+            <li><a href="tests/calprotectin-in-stool.html">Calprotectin in Stool</a></li>
+            <li><a href="tests/occult-blood-in-stool.html">Occult Blood In Stool</a></li>
+            <li><a href="tests/ph-in-stool.html">PH in Stool</a></li>
+            <li><a href="tests/reducing-substance-in-stool.html">Reducing substance in stool</a></li>
+            <li><a href="tests/stool.html">Stool</a></li>
+            <li><a href="tests/urine.html">Urine</a></li>
+            <li><a href="tests/urine-volume.html">Urine Volume</a></li>
           </ul>
         </details>
       </div>
@@ -842,24 +864,24 @@
         <details class="sub">
           <summary><span class="sub-name">السائل المنوي</span><span class="sub-count">7 تحليل</span></summary>
           <ul class="tests">
-            <li>Alpha Glucosidase in semen</li>
-            <li>Anti Sperm Antibodies</li>
-            <li>Fructose in semen</li>
-            <li>POST-COITAL</li>
-            <li>Semen Examination</li>
-            <li>Semen Examination WHO5</li>
-            <li>Semen Examination(CASA)</li>
+            <li><a href="tests/alpha-glucosidase-in-semen.html">Alpha Glucosidase in semen</a></li>
+            <li><a href="tests/anti-sperm-antibodies.html">Anti Sperm Antibodies</a></li>
+            <li><a href="tests/fructose-in-semen.html">Fructose in semen</a></li>
+            <li><a href="tests/post-coital.html">POST-COITAL</a></li>
+            <li><a href="tests/semen-examination.html">Semen Examination</a></li>
+            <li><a href="tests/semen-examination-who5.html">Semen Examination WHO5</a></li>
+            <li><a href="tests/semen-examination-casa.html">Semen Examination(CASA)</a></li>
           </ul>
         </details>
         <details class="sub">
           <summary><span class="sub-name">فحوص متنوعة</span><span class="sub-count">6 تحليل</span></summary>
           <ul class="tests">
-            <li>Bone marrow examination</li>
-            <li>CSF EXAMINATION (Pleural, Synovial)</li>
-            <li>FMF Gene Mutation</li>
-            <li>Liquid Base Cytology (LBC)</li>
-            <li>Stone Analysis</li>
-            <li>Stone calculus</li>
+            <li><a href="tests/bone-marrow-examination.html">Bone marrow examination</a></li>
+            <li><a href="tests/csf-examination-pleural-synovial.html">CSF EXAMINATION (Pleural, Synovial)</a></li>
+            <li><a href="tests/fmf-gene-mutation.html">FMF Gene Mutation</a></li>
+            <li><a href="tests/liquid-base-cytology-lbc.html">Liquid Base Cytology (LBC)</a></li>
+            <li><a href="tests/stone-analysis.html">Stone Analysis</a></li>
+            <li><a href="tests/stone-calculus.html">Stone calculus</a></li>
           </ul>
         </details>
       </div>
@@ -929,5 +951,43 @@
   </div>
 </footer>
 
+<script>
+(function(){
+var D=[["ABO","تحاليل الدم","abo","يحدد فصيلة الدم ضمن نظام ABO، وهو أساس لازم قبل نقل الدم أو التبرع به."],["Bleeding Time","تحاليل الدم","bleeding-time","يقيس الزمن الذي يستغرقه توقف النزيف من جرح صغير على الجلد، لتقييم وظيفة الصفائح الدموية."],["Blood Rh","تحاليل الدم","blood-rh","يحدد وجود أو غياب عامل Rh على سطح كرات الدم الحمراء (موجب أو سالب)."],["CBC","تحاليل الدم","cbc","صورة دم كاملة تقيس عدد كرات الدم الحمراء والبيضاء والصفائح الدموية ونسب مكونات الدم."],["Clotting Time","تحاليل الدم","clotting-time","يقيس الزمن اللازم لتخثر الدم في أنبوب زجاجي، لتقييم سلامة عملية التجلط."],["Cross matching","تحاليل الدم","cross-matching","اختبار توافق بين دم المتبرع ودم المريض قبل نقل الدم للتأكد من عدم حدوث تفاعل."],["Cross matching (including viral screening)","تحاليل الدم","cross-matching-including-viral-screening","اختبار توافق بين دم المتبرع والمريض مع فحص فيروسات الدم قبل النقل."],["D-dimer","تحاليل الدم","d-dimer","يقيس نواتج تكسّر الفيبرين في الدم، وهي مؤشر على تكوّن الجلطات وتكسّرها."],["Direct Coombs","تحاليل الدم","direct-coombs","يكشف الأجسام المضادة أو المكمل المرتبط بسطح كرات الدم الحمراء."],["ESR","تحاليل الدم","esr","يقيس سرعة ترسيب كرات الدم الحمراء، وهو مؤشر عام على وجود التهاب."],["Factor II","تحاليل الدم","factor-ii","يقيس نشاط عامل التخثر الثاني (البروثرومبين) في الدم."],["Factor IX (F. 9)","تحاليل الدم","factor-ix-f-9","يقيس نشاط عامل التخثر التاسع، وأهميته في تقييم سيولة الدم."],["Factor V (F. 5)","تحاليل الدم","factor-v-f-5","يقيس نشاط عامل التخثر الخامس في الدم."],["Factor V Leiden by PCR","تحاليل الدم","factor-v-leiden-by-pcr","فحص جيني بالـ PCR يكشف طفرة Factor V Leiden المرتبطة بزيادة الميل للتجلط."],["Factor VII (F. 7)","تحاليل الدم","factor-vii-f-7","يقيس نشاط عامل التخثر السابع في الدم."],["Factor VIII (F. 8)","تحاليل الدم","factor-viii-f-8","يقيس نشاط عامل التخثر الثامن، وأهميته في تقييم سيولة الدم."],["Factor X (F. 10)","تحاليل الدم","factor-x-f-10","يقيس نشاط عامل التخثر العاشر في الدم."],["Factor XI (F. 11)","تحاليل الدم","factor-xi-f-11","يقيس نشاط عامل التخثر الحادي عشر في الدم."],["Factor XII (F. 12)","تحاليل الدم","factor-xii-f-12","يقيس نشاط عامل التخثر الثاني عشر في الدم."],["FDP","تحاليل الدم","fdp","يقيس نواتج تكسّر الفيبرين، وهي مؤشر على تنشيط إذابة الجلطات."],["Fibrinogen Level","تحاليل الدم","fibrinogen-level","يقيس كمية الفيبروجين في الدم، وهو البروتين اللازم لتكوين الجلطة."],["G6PD (Qualitative)","تحاليل الدم","g6pd-qualitative","فحص نوعي لإنزيم G6PD في كرات الدم الحمراء، ونقصه مرتبط بتكسّر الدم عند بعض المؤثرات."],["G6PD (Quantitative)","تحاليل الدم","g6pd-quantitative","قياس كمي لنشاط إنزيم G6PD في كرات الدم الحمراء."],["Hct","تحاليل الدم","hct","يقيس نسبة حجم كرات الدم الحمراء إلى حجم الدم الكلي (الهيماتوكريت)."],["Hemoglobin electrophoresis","تحاليل الدم","hemoglobin-electrophoresis","يفصل أنواع الهيموجلوبين بالكهرباء للكشف عن اعتلالات الهيموجلوبين مثل الثلاسيميا والأنيميا المنجلية."],["Hgb","تحاليل الدم","hgb","يقيس تركيز الهيموجلوبين في الدم، وهو المؤشر الأساسي لتقييم الأنيميا."],["Hgb And Indices","تحاليل الدم","hgb-and-indices","يقيس الهيموجلوبين مع مؤشرات كرات الدم الحمراء (الحجم والوزن والتركيز) للمساعدة في تصنيف الأنيميا."],["Indirect Coombs","تحاليل الدم","indirect-coombs","يكشف الأجسام المضادة الحرة في سيرم المريض ضد كرات دم حمراء أخرى."],["Osmotic fragility","تحاليل الدم","osmotic-fragility","يقيس مدى مقاومة كرات الدم الحمراء للتحلل في محاليل ملحية مختلفة التركيز."],["Plasminogen","تحاليل الدم","plasminogen","يقيس مستوى البلازمينوجين، وهو الطليعة التي تتحول إلى إنزيم إذابة الجلطة."],["Plt","تحاليل الدم","plt","يقيس عدد الصفائح الدموية في الدم، وهي المسؤولة عن تكوين الجلطة وإيقاف النزيف."],["Protien C","تحاليل الدم","protien-c","يقيس بروتين C، وهو من مثبطات التخثر الطبيعية."],["Protien S","تحاليل الدم","protien-s","يقيس بروتين S، وهو عامل مساعد لبروتين C في تنظيم التخثر."],["PRP","تحاليل الدم","prp","بلازما غنية بالصفائح الدموية، تُحضَّر ويُقاس محتواها من الصفائح؛ الاستخدام المقصود من هذا البند غير محدد في الكتالوج."],["PT","تحاليل الدم","pt","يقيس زمن البروثرومبين، ويُستخدم لتقييم مسار التخثر الخارجي ومتابعة أدوية السيولة."],["PTT","تحاليل الدم","ptt","يقيس زمن الترمبوبلاستين الجزئي، ويُستخدم لتقييم مسار التخثر الداخلي ومتابعة الهيبارين."],["RBC","تحاليل الدم","rbc","يقيس عدد كرات الدم الحمراء في وحدة حجم من الدم."],["Renal Failure (Hgb)","تحاليل الدم","renal-failure-hgb","قياس الهيموجلوبين ضمن متابعة مرضى الفشل الكلوي."],["RETICS (Reticulocyte Count)","تحاليل الدم","retics-reticulocyte-count","يقيس نسبة الخلايا الشبكية (كرات الدم الحمراء الحديثة) لتقييم نشاط نخاع العظم."],["Rh Antibody Titre","تحاليل الدم","rh-antibody-titre","يقيس تركيز الأجسام المضادة لعامل Rh في الدم، خاصة في متابعة الحمل."],["Sickle cell smear","تحاليل الدم","sickle-cell-smear","فحص مسحة دم تحت الميكروسكوب للبحث عن كرات الدم الحمراء المنجلية."],["Thrombin Time (TT)","تحاليل الدم","thrombin-time-tt","يقيس الزمن الذي يحتاجه الثرومبين لتحويل الفيبروجين إلى فيبرين."],["WBC","تحاليل الدم","wbc","يقيس عدد كرات الدم البيضاء في الدم."],["WBCs And Diff.","تحاليل الدم","wbcs-and-diff","يقيس عدد كرات الدم البيضاء مع تفصيل أنواعها ونسبها."],["5\\ Nucleotidase","الكيمياء","5-nucleotidase","يقيس إنزيم 5-نيوكليوتيداز، الذي يرتفع في بعض أمراض الكبد والمسارات الصفراوية."],["A/G Ratio","الكيمياء","a-g-ratio","النسبة بين الألبيومين والجلوبيولين في الدم، وتُستخدم في تقييم البروتينات وأمراض الكبد والكلى."],["ACE","الكيمياء","ace","يقيس إنزيم تحويل الأنجيوتنسين، ويُستخدم في متابعة بعض أمراض الرئة المناعية."],["Acetone in urine","الكيمياء","acetone-in-urine","يكشف وجود الأسيتون في البول، وهو من الكيتونات التي تظهر عند حرق الدهون بشكل مكثف."],["Albumin","الكيمياء","albumin","يقيس الألبيومين، وهو البروتين الرئيسي في الدم ويعكس حالة الكبد والكلى والتغذية."],["Albumin (Urine)","الكيمياء","albumin-urine","يقيس كمية الألبيومين التي تتسرب إلى البول."],["Albumin / creatinine ratio","الكيمياء","albumin-creatinine-ratio","نسبة الألبيومين إلى الكرياتينين في البول، وتُستخدم لتقييم تسرب البروتين من الكلى."],["Alcohol (In blood)","الكيمياء","alcohol-in-blood","يقيس نسبة الكحول (الإيثانول) في الدم."],["Aldolase","الكيمياء","aldolase","يقيس إنزيم الألدولاز، الذي يرتفع عند تلف العضلات أو الكبد."],["Alk. Ph.","الكيمياء","alk-ph","يقيس إنزيم الفوسفاتيز القلوي، الذي يوجد في الكبد والعظام والأمعاء."],["Aluminium (blood)","الكيمياء","aluminium-blood","يقيس مستوى الألومنيوم في الدم، خاصة عند مرضى الكلى."],["Aluminium (urine)","الكيمياء","aluminium-urine","يقيس كمية الألومنيوم المطروحة في البول."],["Aminogram (plasma)","الكيمياء","aminogram-plasma","يقيس الأحماض الأمينية المختلفة في البلازما."],["Aminogram (urine)","الكيمياء","aminogram-urine","يقيس الأحماض الأمينية المطروحة في البول."],["Amonia","الكيمياء","amonia","يقيس الأمونيا في الدم، وترتفع في بعض حالات خلل وظائف الكبد."],["Amphetamine","الكيمياء","amphetamine","يكشف وجود الأمفيتامين ومشتقاته في العينة."],["Amylase","الكيمياء","amylase","يقيس إنزيم الأميليز، الذي يرتفع في أمراض البنكرياس والغدد اللعابية."],["Arsenic (blood)","الكيمياء","arsenic-blood","يقيس مستوى الزرنيخ في الدم، وهو من المعادن الثقيلة التي قد تصل للجسم من الماء أو الطعام أو بيئة العمل."],["Arsenic (urine)","الكيمياء","arsenic-urine","يقيس كمية الزرنيخ المطروحة في البول."],["AST/ALT Ratio","الكيمياء","ast-alt-ratio","نسبة إنزيم AST إلى ALT، وتُستخدم للمساعدة في تمييز أسباب ارتفاع إنزيمات الكبد."],["B2 Microglobulin (Serum)","الكيمياء","b2-microglobulin-serum","يقيس بيتا-2 ميكروجلوبيولين في السيرم، ويُستخدم في تقييم وظائف الكلى وبعض أمراض الدم."],["B2 Microglobulin (Urine)","الكيمياء","b2-microglobulin-urine","يقيس بيتا-2 ميكروجلوبيولين في البول."],["Barbiturate","الكيمياء","barbiturate","يكشف وجود الباربيتورات (أدوية مهدئة) في العينة."],["Bence jones protein (Urine)","الكيمياء","bence-jones-protein-urine","يكشف بروتين بنس جونز في البول، وهو بروتين مرتبط ببعض أمراض نخاع العظم."],["Benzodiazepine (Valium)","الكيمياء","benzodiazepine-valium","يكشف وجود البنزوديازيبينات (مثل الفاليوم) في العينة."],["Bicarbonate","الكيمياء","bicarbonate","يقيس البيكربونات في الدم، وهي من مؤشرات توازن الأحماض والقواعد."],["Bilirubin Direct","الكيمياء","bilirubin-direct","يقيس البيليروبين المباشر (المرتبط)، وارتفاعه مرتبط بانسداد المسار الصفراوي."],["Bilirubin Indirect","الكيمياء","bilirubin-indirect","يقيس البيليروبين غير المباشر، وارتفاعه مرتبط بتكسّر الدم أو خلل الكبد."],["Bilirubin Total","الكيمياء","bilirubin-total","يقيس إجمالي البيليروبين في الدم، وهو الصبغة الناتجة عن تكسّر الهيموجلوبين."],["Biotin","الكيمياء","biotin","يقيس مستوى البيوتين (فيتامين B7) في الدم."],["Blood Gases","الكيمياء","blood-gases","يقيس غازات الدم ودرجة الحموضة لتقييم حالة التنفس والتوازن الحمضي القاعدي."],["Blood ph","الكيمياء","blood-ph","يقيس درجة حموضة الدم، وهي من أهم مؤشرات توازن الأحماض والقواعد في الجسم."],["Blood Urea Nitrogen (BUN)","الكيمياء","blood-urea-nitrogen-bun","يقيس نيتروجين اليوريا في الدم، وهو من مؤشرات وظائف الكلى."],["Cadmium (blood)","الكيمياء","cadmium-blood","يقيس مستوى الكادميوم في الدم، وهو معدن ثقيل قد يتعرض له الجسم عبر التدخين أو بيئة العمل."],["Cadmium (urine)","الكيمياء","cadmium-urine","يقيس كمية الكادميوم المطروحة في البول."],["Calcium (Ca) urine","الكيمياء","calcium-ca-urine","يقيس كمية الكالسيوم المطروحة في البول، وغالباً في تجميعة بول يومية."],["Calcium (Ionized) serum","الكيمياء","calcium-ionized-serum","يقيس الكالسيوم المتأين الحر في الدم، وهو الشكل النشط بيولوجياً."],["Calcium (Total) serum","الكيمياء","calcium-total-serum","يقيس إجمالي الكالسيوم في الدم، المرتبط والحر."],["Calcium/creatinine ratio","الكيمياء","calcium-creatinine-ratio","نسبة الكالسيوم إلى الكرياتينين في البول، لتقييم إفراز الكالسيوم."],["Cannabinoids (Hashish, Banjo)","الكيمياء","cannabinoids-hashish-banjo","يكشف وجود مشتقات القنب (الحشيش) في البول أو العينة، ويُستخدم في فحوص الكشف عن المخدرات."],["Chlorides (CL) CSF","الكيمياء","chlorides-cl-csf","يقيس تركيز الكلوريد في السائل النخاعي."],["Chlorides (CL) serum","الكيمياء","chlorides-cl-serum","يقيس تركيز الكلوريد في الدم، وهو من أملاح الجسم المهمة لتوازن السوائل والأحماض."],["Chlorides (CL) urine","الكيمياء","chlorides-cl-urine","يقيس تركيز الكلوريد في البول، ويساعد في تقييم توازن الأملاح والسوائل."],["Cholesterol","الكيمياء","cholesterol","يقيس الكوليسترول الكلي في الدم، وهو من الدهون التي تُقيَّم بها حالة القلب والشرايين."],["Chromium (blood)","الكيمياء","chromium-blood","يقيس مستوى الكروم في الدم، ويُطلب في متابعة التعرض المهني أو تقييم التغذية."],["Chromium (urine)","الكيمياء","chromium-urine","يقيس كمية الكروم المطروحة في البول."],["CK (MB)","الكيمياء","ck-mb","يقيس الجزء MB من إنزيم كيناز الكرياتين، وهو خاص بعضلة القلب."],["CK (Total)","الكيمياء","ck-total","يقيس إنزيم كيناز الكرياتين الكلي، الذي يرتفع عند تلف العضلات."],["Cobalt (blood)","الكيمياء","cobalt-blood","يقيس مستوى الكوبالت في الدم، ويُطلب في متابعة التعرض المهني."],["Cobalt (urine)","الكيمياء","cobalt-urine","يقيس كمية الكوبالت المطروحة في البول."],["Cocaine","الكيمياء","cocaine","يكشف وجود الكوكايين ومستقلباته في العينة."],["Copper (blood)","الكيمياء","copper-blood","يقيس مستوى النحاس في الدم، وهو عنصر أساسي يدخل في عمل بعض الإنزيمات."],["Copper (urine)","الكيمياء","copper-urine","يقيس كمية النحاس المطروحة في البول."],["Creatinine (Serum)","الكيمياء","creatinine-serum","يقيس الكرياتينين في الدم، وهو من أهم مؤشرات وظائف الكلى."],["Creatinine (urine)","الكيمياء","creatinine-urine","يقيس تركيز الكرياتينين في البول، ويُستخدم مع كرياتينين الدم في حساب كفاءة الكلى."],["Creatinine After","الكيمياء","creatinine-after","قياس الكرياتينين في الدم بعد انتهاء تجميعة البول، ضمن حساب تصفية الكرياتينين؛ طريقة الاستخدام الفعلية غير موثقة في الكتالوج."],["Creatinine Before","الكيمياء","creatinine-before","قياس الكرياتينين في الدم قبل بدء تجميعة البول، ضمن حساب تصفية الكرياتينين؛ طريقة الاستخدام الفعلية غير موثقة في الكتالوج."],["Creatinine Clearance","الكيمياء","creatinine-clearance","يحسب كفاءة الكلى في تنقية الكرياتينين، اعتماداً على كرياتينين الدم والبول وحجم البول."],["Cyclosporine","الكيمياء","cyclosporine","يقيس مستوى دواء السيكلوسبورين في الدم لمتابعة الجرعة."],["Depakene (Valporic acid, Epilim)","الكيمياء","depakene-valporic-acid-epilim","يقيس مستوى حمض الفالبروييك في الدم لمتابعة جرعة الدواء."],["Digoxin (Lanoxin)","الكيمياء","digoxin-lanoxin","يقيس مستوى الديجوكسين في الدم لمتابعة جرعة الدواء."],["eAG","الكيمياء","eag","السكر التقديري المتوسط المحسوب من نسبة الهيموجلوبين السكري."],["Ecstasy","الكيمياء","ecstasy","يكشف وجود عقار الإكستاسي في العينة."],["eGFR","الكيمياء","egfr","معدل الترشيح الكبيبي التقديري، ويُحسب من الكرياتينين لتقييم كفاءة الكلى."],["Estimated GFR","الكيمياء","estimated-gfr","تقدير معدل الترشيح الكبيبي للكلى اعتماداً على نتائج وظائف الكلى."],["FBG","الكيمياء","fbg","يقيس سكر الدم بعد صيام، وهو الفحص الأساسي لتقييم مستوى السكر."],["Ferritin","الكيمياء","ferritin","يقيس الفيريتين في الدم، وهو مخزن الحديد الرئيسي في الجسم."],["Folate (Folic Acid)","الكيمياء","folate-folic-acid","يقيس مستوى حمض الفوليك (فيتامين B9) في الدم."],["Fructosamine","الكيمياء","fructosamine","يقيس الفروكتوزامين، الذي يعكس متوسط سكر الدم في الأسابيع السابقة."],["GGT","الكيمياء","ggt","يقيس إنزيم جاما جلوتاميل ترانسفيراز، الذي يرتفع في أمراض الكبد والمسارات الصفراوية."],["Globulin","الكيمياء","globulin","يقيس الجلوبيولين في الدم، ويُحسب من الفرق بين البروتين الكلي والألبيومين."],["GLUCOSE TOLERANCE CURVE","الكيمياء","glucose-tolerance-curve","منحنى تحمل الجلوكوز: قياسات متتالية لسكر الدم بعد تناول جرعة جلوكوز."],["Glycosylated Hb","الكيمياء","glycosylated-hb","يقيس نسبة الهيموجلوبين المرتبط بالجلوكوز، ويُستخدم لمتابعة متوسط السكر."],["HbA1C","الكيمياء","hba1c","الهيموجلوبين السكري، ويعكس متوسط مستوى السكر في آخر شهرين إلى ثلاثة."],["HDL","الكيمياء","hdl","يقيس الكوليسترول عالي الكثافة، المعروف بالكوليسترول النافع."],["Homocystein","الكيمياء","homocystein","يقيس الحمض الأميني الهوموسيستين في الدم."],["Imipramine","الكيمياء","imipramine","يقيس مستوى دواء الإيميبرامين في الدم."],["Iron Total (Serum)","الكيمياء","iron-total-serum","يقيس كمية الحديد في سيرم الدم، وهو العنصر اللازم لتصنيع الهيموجلوبين."],["Lactate","الكيمياء","lactate","يقيس اللاكتات في الدم، وترتفع عند نقص الأكسجين في الأنسجة."],["LDH","الكيمياء","ldh","يقيس إنزيم لاكتات ديهيدروجيناز، الذي يوجد في كثير من الأنسجة ويرتفع عند تلفها."],["LDL","الكيمياء","ldl","يقيس الكوليسترول منخفض الكثافة، وهو النوع المرتبط بتراكم الدهون في الشرايين."],["Lead (blood)","الكيمياء","lead-blood","يقيس مستوى الرصاص في الدم، وهو معدن ثقيل يؤثر على الأعصاب والدم عند ارتفاعه."],["Lead (urine)","الكيمياء","lead-urine","يقيس كمية الرصاص المطروحة في البول."],["Lipase","الكيمياء","lipase","يقيس إنزيم الليباز، الذي يرتفع في أمراض البنكرياس."],["Lipoprotein a","الكيمياء","lipoprotein-a","يقيس الليبوبروتين (أ)، وهو من عوامل خطر أمراض القلب."],["Lithium","الكيمياء","lithium","يقيس مستوى الليثيوم في الدم لمتابعة جرعة الدواء."],["Magnesium (Mg) CSF","الكيمياء","magnesium-mg-csf","يقيس المغنيسيوم في السائل النخاعي، ويُطلب في حالات محددة بتوجيه الطبيب."],["Magnesium (Mg) serum","الكيمياء","magnesium-mg-serum","يقيس المغنيسيوم في الدم، وهو معدن يدخل في عمل العضلات والأعصاب والقلب."],["Magnesium (Mg) urine","الكيمياء","magnesium-mg-urine","يقيس المغنيسيوم المطروح في البول، ويساعد في تقييم توازنه بالجسم."],["Mercury (blood)","الكيمياء","mercury-blood","يقيس مستوى الزئبق في الدم، ويُطلب في متابعة التعرض للمعادن الثقيلة."],["Mercury (urine)","الكيمياء","mercury-urine","يقيس كمية الزئبق المطروحة في البول."],["Methotrexate","الكيمياء","methotrexate","يقيس مستوى دواء الميثوتريكسيت في الدم."],["Microalbumin (Random)","الكيمياء","microalbumin-random","يقيس كمية صغيرة من الألبيومين في عينة بول عشوائية."],["Microalbuminuria","الكيمياء","microalbuminuria","يكشف وجود كمية صغيرة من الألبيومين في البول، كمؤشر مبكر على تأثر الكلى."],["Nickel (blood)","الكيمياء","nickel-blood","يقيس مستوى النيكل في الدم، ويُطلب في متابعة التعرض المهني."],["Nickel (urine)","الكيمياء","nickel-urine","يقيس كمية النيكل المطروحة في البول."],["Non-HDL","الكيمياء","non-hdl","الكوليسترول غير عالي الكثافة، ويُحسب من الفرق بين الكوليسترول الكلي والـ HDL."],["Opiate (Heroin)","الكيمياء","opiate-heroin","يكشف وجود مشتقات الأفيون في العينة."],["Osmolality. (serum)","الكيمياء","osmolality-serum","يقيس تركيز الجزيئات الذائبة في السيرم (الأسمولالية)."],["Osmolality. (urine)","الكيمياء","osmolality-urine","يقيس تركيز الجزيئات الذائبة في البول."],["Phenobarbitone","الكيمياء","phenobarbitone","يقيس مستوى دواء الفينوباربيتون في الدم لمتابعة الجرعة."],["Phenytoin (Epanutin, Dilantin)","الكيمياء","phenytoin-epanutin-dilantin","يقيس مستوى دواء الفينيتوين في الدم لمتابعة الجرعة."],["Phosphorous (Ph) serum","الكيمياء","phosphorous-ph-serum","يقيس الفوسفور في الدم، وهو معدن يرتبط بالكالسيوم في العظام وفي إنتاج الطاقة."],["Phosphorous (Ph) urine","الكيمياء","phosphorous-ph-urine","يقيس الفوسفور المطروح في البول، ويساعد في تقييم توازن الفوسفور."],["Potassium (k) serum","الكيمياء","potassium-k-serum","يقيس البوتاسيوم في الدم، وهو من أهم الأملاح لوظائف القلب والعضلات والأعصاب."],["Potassium (k) urine","الكيمياء","potassium-k-urine","يقيس البوتاسيوم المطروح في البول، ويُستخدم مع البوتاسيوم في الدم لتقييم توازن الأملاح."],["PPBG","الكيمياء","ppbg","يقيس سكر الدم بعد ساعتين من تناول الطعام."],["Protein electrophoresis","الكيمياء","protein-electrophoresis","يفصل بروتينات الدم بالكهرباء لبيان نسب أنواعها."],["Protein in urine","الكيمياء","protein-in-urine","يقيس كمية البروتين في البول، وهي من مؤشرات سلامة الكلى."],["Protein/creatinine ratio","الكيمياء","protein-creatinine-ratio","نسبة البروتين إلى الكرياتينين في البول، لتقدير كمية البروتين المفقودة."],["Pyruvate","الكيمياء","pyruvate","يقيس البيروفات في الدم، وهو وسيط في تفاعلات إنتاج الطاقة داخل الخلايا."],["RBG","الكيمياء","rbg","يقيس سكر الدم في أي وقت دون اشتراط صيام."],["Renal Failure (Ca)","الكيمياء","renal-failure-ca","قياس الكالسيوم ضمن متابعة مرضى الفشل الكلوي."],["Renal Failure (k)","الكيمياء","renal-failure-k","قياس البوتاسيوم ضمن متابعة مرضى الفشل الكلوي."],["Renal Failure (Na)","الكيمياء","renal-failure-na","قياس الصوديوم ضمن متابعة مرضى الفشل الكلوي."],["Selenium (blood)","الكيمياء","selenium-blood","يقيس مستوى السيلينيوم في الدم، وهو عنصر نادر يدخل في عمل مضادات الأكسدة."],["Selenium (urine)","الكيمياء","selenium-urine","يقيس كمية السيلينيوم المطروحة في البول."],["Serum Transferrin","الكيمياء","serum-transferrin","يقيس الترانسفيرين، وهو البروتين الناقل للحديد في الدم."],["SGOT (AST)","الكيمياء","sgot-ast","يقيس إنزيم AST، الذي يوجد في الكبد والقلب والعضلات."],["SGPT (ALT)","الكيمياء","sgpt-alt","يقيس إنزيم ALT، وهو أكثر إنزيمات الكبد ارتباطاً بخلايا الكبد."],["Sodium (Na) serum","الكيمياء","sodium-na-serum","يقيس الصوديوم في الدم، وهو الملح الرئيسي المنظم لتوازن الماء في الجسم."],["Sodium (Na) urine","الكيمياء","sodium-na-urine","يقيس الصوديوم المطروح في البول، ويساعد في تقييم توازن الأملاح والسوائل."],["Tacrolimus","الكيمياء","tacrolimus","يقيس مستوى دواء التاكروليمس في الدم لمتابعة الجرعة."],["Tegretol (Carbamazepine)","الكيمياء","tegretol-carbamazepine","يقيس مستوى دواء الكاربامازيبين في الدم لمتابعة الجرعة."],["Theophylline","الكيمياء","theophylline","يقيس مستوى دواء الثيوفيلين في الدم لمتابعة الجرعة."],["TIBC","الكيمياء","tibc","سعة ارتباط الحديد الكلية بالترانسفيرين في الدم."],["Total Lipids","الكيمياء","total-lipids","يقيس مجموع الدهون في الدم، ويشمل الكوليسترول والدهون الثلاثية."],["Total Protein","الكيمياء","total-protein","يقيس مجموع البروتين في الدم (ألبيومين وجلوبيولين)."],["Tramadol","الكيمياء","tramadol","يكشف أو يقيس مستوى الترامادول في العينة."],["Transferrin","الكيمياء","transferrin","يقيس الترانسفيرين، البروتين الذي ينقل الحديد في الدم."],["Transferrin Saturation","الكيمياء","transferrin-saturation","نسبة الحديد المرتبط بالترانسفيرين إلى سعته الكلية."],["Triglyceride","الكيمياء","triglyceride","يقيس الدهون الثلاثية في الدم، وهي من أنواع الدهون المرتبطة بالغذاء والطاقة."],["Troponin (I)","الكيمياء","troponin-i","يقيس تروبونين I، وهو بروتين خاص بعضلة القلب يُستخدم لتقييم إصابة القلب."],["Troponin (T)","الكيمياء","troponin-t","يقيس تروبونين T، وهو بروتين خاص بعضلة القلب."],["UIBC","الكيمياء","uibc","سعة ارتباط الحديد غير المشبعة في الدم."],["Urea","الكيمياء","urea","يقيس اليوريا في الدم، وهي من مؤشرات وظائف الكلى."],["Urea After","الكيمياء","urea-after","قياس اليوريا في الدم بعد انتهاء تجميعة البول، ضمن اختبار تصفية اليوريا؛ طريقة الاستخدام الفعلية غير موثقة في الكتالوج."],["Urea Before","الكيمياء","urea-before","قياس اليوريا في الدم قبل بدء تجميعة البول، ضمن اختبار تصفية اليوريا؛ طريقة الاستخدام الفعلية غير موثقة في الكتالوج."],["Uric Acid","الكيمياء","uric-acid","يقيس حمض اليوريك في الدم، وهو ناتج تكسير البيورينات في الجسم."],["Uric Acid (Urine)","الكيمياء","uric-acid-urine","يقيس حمض اليوريك المطروح في البول، ويُستخدم في تقييم إفرازه."],["Uric acid/creatinine ratio","الكيمياء","uric-acid-creatinine-ratio","نسبة حمض اليوريك إلى الكرياتينين في البول."],["Vancomycin","الكيمياء","vancomycin","يقيس مستوى مضاد الفانكومايسين في الدم لمتابعة الجرعة."],["Vitamin A","الكيمياء","vitamin-a","يقيس فيتامين A في الدم، وهو فيتامين مهم للرؤية والمناعة."],["Vitamin B1","الكيمياء","vitamin-b1","يقيس فيتامين B1 (الثيامين) في الدم."],["Vitamin B12","الكيمياء","vitamin-b12","يقيس فيتامين B12 في الدم، وهو مهم لوظائف الأعصاب وتكوين الدم."],["Vitamin B2","الكيمياء","vitamin-b2","يقيس فيتامين B2 (الريبوفلافين) في الدم."],["Vitamin B6","الكيمياء","vitamin-b6","يقيس فيتامين B6 في الدم، وهو فيتامين يدخل في تفاعلات البروتين والأعصاب."],["Vitamin C","الكيمياء","vitamin-c","يقيس فيتامين C في الدم، وهو فيتامين مضاد للأكسدة لا يصنعه الجسم."],["Vitamin D","الكيمياء","vitamin-d","يقيس فيتامين D في الدم، وهو مهم لامتصاص الكالسيوم وسلامة العظام."],["Vitamin D3","الكيمياء","vitamin-d3","يقيس فيتامين D3 (كوليكالسيفيرول) في الدم."],["Vitamin E","الكيمياء","vitamin-e","يقيس فيتامين E في الدم، وهو فيتامين مضاد للأكسدة."],["Vitamin K","الكيمياء","vitamin-k","يقيس فيتامين K في الدم، وهو لازم لعوامل التخثر."],["VLDL","الكيمياء","vldl","يقيس الكوليسترول منخفض الكثافة جداً، ويُحسب غالباً من الدهون الثلاثية."],["Zinc (blood)","الكيمياء","zinc-blood","يقيس الزنك في الدم، وهو معدن مهم للمناعة والتئام الجروح."],["Zinc (urine)","الكيمياء","zinc-urine","يقيس الزنك المطروح في البول، ويساعد في تقييم توازنه بالجسم."],["17 OH Progesterone","الهرمونات","17-oh-progesterone","يقيس 17-هيدروكسي بروجستيرون، وهو هرمون ستيرويدي يُستخدم في تقييم قشرة الكظر."],["ACTH (9 AM)","الهرمونات","acth-9-am","يقيس الهرمون المنبه لقشرة الكظر في عينة صباحية."],["ACTH (9 PM)","الهرمونات","acth-9-pm","يقيس الهرمون المنبه لقشرة الكظر في عينة مسائية."],["Adrenaline","الهرمونات","adrenaline","يقيس الأدرينالين، وهو هرمون تفرزه الغدة الكظرية ويرتفع في حالات التوتر."],["Aldosterone","الهرمونات","aldosterone","يقيس الألدوستيرون، وهو هرمون ينظم الصوديوم والبوتاسيوم وضغط الدم."],["AMH","الهرمونات","amh","يقيس الهرمون المضاد لمولر، وهو مؤشر على مخزون المبيض."],["Androstenedione","الهرمونات","androstenedione","يقيس الأندروستينديون، وهو هرمون ستيرويدي سابق للهرمونات الذكرية والأنثوية."],["Anti Diuretic hormone","الهرمونات","anti-diuretic-hormone","يقيس الهرمون المضاد لإدرار البول (الفازوبريسين)."],["BHCG pregnancy in serum Quant.","الهرمونات","bhcg-pregnancy-in-serum-quant","قياس كمي لهرمون الحمل بيتا HCG في الدم."],["C-Peptide (Fasting)","الهرمونات","c-peptide-fasting","يقيس الببتيد C بعد صيام، وهو مؤشر على إفراز الإنسولين."],["C-Peptide (Posprendial)","الهرمونات","c-peptide-posprendial","يقيس الببتيد C بعد تناول الطعام، كمؤشر على إفراز الإنسولين."],["C-Peptide (Urine)","الهرمونات","c-peptide-urine","يقيس الببتيد C في البول، كمؤشر على إفراز الإنسولين."],["Calcitonin","الهرمونات","calcitonin","يقيس الكالسيتونين، وهو هرمون من الغدة الدرقية يشارك في تنظيم الكالسيوم."],["Catecholamines (Urine)","الهرمونات","catecholamines-urine","يقيس الكاتيكولامينات (أدرينالين ونورأدرينالين ودوبامين) في تجميعة بول."],["Cortisol (9 AM)","الهرمونات","cortisol-9-am","يقيس الكورتيزول في الدم في عينة صباحية."],["Cortisol (9 PM)","الهرمونات","cortisol-9-pm","يقيس الكورتيزول في الدم في عينة مسائية."],["Cortisol (Urine)","الهرمونات","cortisol-urine","يقيس الكورتيزول الحر في تجميعة بول يومية."],["DHEA","الهرمونات","dhea","يقيس هرمون ديهيدروإبياندروستيرون، وهو من هرمونات قشرة الكظر."],["DHEA-S","الهرمونات","dhea-s","يقيس الكبريتات المرتبطة بالـ DHEA، وهو من هرمونات قشرة الكظر."],["DHT","الهرمونات","dht","يقيس ثنائي هيدرو التستوستيرون، وهو الشكل النشط من التستوستيرون."],["Dopamine","الهرمونات","dopamine","يقيس الدوبامين، وهو ناقل عصبي وهرمون من عائلة الكاتيكولامينات."],["Dopamine Beta hydroxylase","الهرمونات","dopamine-beta-hydroxylase","يقيس إنزيم الدوبامين بيتا هيدروكسيلاز، الذي يحول الدوبامين إلى نورأدرينالين."],["E1 (Estrone)","الهرمونات","e1-estrone","يقيس الإسترون، أحد هرمونات الإستروجين."],["E2 (Estradiol)","الهرمونات","e2-estradiol","يقيس الإستراديول، وهو الإستروجين الرئيسي."],["E3 (Estriol)","الهرمونات","e3-estriol","يقيس الإستريول، وهو إستروجين يرتفع في الحمل."],["Erythropoietin (EPO)","الهرمونات","erythropoietin-epo","يقيس الإريثروبويتين، وهو هرمون يحفز إنتاج كرات الدم الحمراء."],["Free T3","الهرمونات","free-t3","يقيس هرمون T3 الحر في الدم، وهو الشكل النشط من هرمون الغدة الدرقية."],["Free T4","الهرمونات","free-t4","يقيس هرمون T4 الحر في الدم، وهو الشكل غير المرتبط بالبروتينات."],["FSH","الهرمونات","fsh","يقيس الهرمون المنبه للحوصلة، وهو من هرمونات الغدة النخامية."],["FTI","الهرمونات","fti","مؤشر الثيروكسين الحر، ويُحسب من T4 وامتصاص الراتنج."],["Gastrin","الهرمونات","gastrin","يقيس الجاسترين، وهو هرمون يحفز إفراز حمض المعدة."],["Glucagon","الهرمونات","glucagon","يقيس الجلوكاجون، وهو هرمون يرفع مستوى سكر الدم."],["Growth Hormone","الهرمونات","growth-hormone","يقيس هرمون النمو الذي تفرزه الغدة النخامية."],["Homa-IR","الهرمونات","homa-ir","مؤشر تقديري لمقاومة الإنسولين، يُحسب من سكر الصيام والإنسولين."],["Insulin (120 Min.)","الهرمونات","insulin-120-min","يقيس الإنسولين بعد 120 دقيقة من تحميل الجلوكوز."],["Insulin (180 Min.)","الهرمونات","insulin-180-min","يقيس الإنسولين بعد 180 دقيقة من تحميل الجلوكوز."],["Insulin (30 Min.)","الهرمونات","insulin-30-min","يقيس الإنسولين بعد 30 دقيقة من تحميل الجلوكوز."],["Insulin (60 Min.)","الهرمونات","insulin-60-min","يقيس الإنسولين بعد 60 دقيقة من تحميل الجلوكوز."],["Insulin (Fasting)","الهرمونات","insulin-fasting","يقيس الإنسولين في الدم بعد صيام، ويُستخدم مع سكر الصيام في تقييم إفراز الإنسولين."],["LH","الهرمونات","lh","يقيس الهرمون المنبه للجسم الأصفر، وهو من هرمونات الغدة النخامية."],["Noradrenaline","الهرمونات","noradrenaline","يقيس النورأدرينالين في الدم أو البول."],["Oesteocalcin","الهرمونات","oesteocalcin","يقيس الأوستيوكالسين، وهو بروتين من العظام يُستخدم كمؤشر على نشاط بنائها."],["Parathormone (PTH)","الهرمونات","parathormone-pth","يقيس الهرمون الجاردرقي، المسؤول عن تنظيم الكالسيوم والفوسفور."],["PBI","الهرمونات","pbi","يقيس اليود المرتبط بالبروتين، وهو من الفحوص القديمة لتقييم نشاط الغدة الدرقية."],["pregnancy in serum Qualt.","الهرمونات","pregnancy-in-serum-qualt","فحص نوعي للكشف عن هرمون الحمل في الدم."],["pregnancy in urine Qualt.","الهرمونات","pregnancy-in-urine-qualt","فحص نوعي للكشف عن هرمون الحمل في البول."],["Progesterone","الهرمونات","progesterone","يقيس هرمون البروجستيرون، وهو من هرمونات المبيض والحمل."],["Prolactin","الهرمونات","prolactin","يقيس البرولاكتين، وهو الهرمون المسؤول عن إفراز اللبن."],["Renin","الهرمونات","renin","يقيس الرينين، وهو إنزيم من الكلى يشارك في تنظيم ضغط الدم."],["SHBG","الهرمونات","shbg","يقيس الجلوبيولين الرابط للهرمونات الجنسية."],["T3RU","الهرمونات","t3ru","امتصاص T3 بالراتنج، ويُستخدم في حساب مؤشر الثيروكسين الحر."],["Testosterone Free","الهرمونات","testosterone-free","يقيس التستوستيرون الحر غير المرتبط بالبروتينات في الدم."],["Testosterone Total","الهرمونات","testosterone-total","يقيس التستوستيرون الكلي في الدم، المرتبط والحر."],["Thyroglobulin","الهرمونات","thyroglobulin","يقيس الثيروجلوبيولين، وهو بروتين تصنعه الغدة الدرقية."],["Total T3","الهرمونات","total-t3","يقيس هرمون T3 الكلي في الدم، المرتبط بالبروتينات والحر."],["Total T4","الهرمونات","total-t4","يقيس هرمون T4 الكلي في الدم، المرتبط بالبروتينات والحر."],["TSH","الهرمونات","tsh","يقيس الهرمون المنبه للغدة الدرقية، وهو المؤشر الأساسي على نشاطها."],["TSH ReceptorAntibody:TRAB","الهرمونات","tsh-receptorantibody-trab","يقيس الأجسام المضادة لمستقبل TSH، المرتبطة بفرط نشاط الغدة الدرقية المناعي."],["VMA (Urine)","الهرمونات","vma-urine","يقيس حمض الفانيليل مانديليك في البول، وهو ناتج تكسير الكاتيكولامينات."],["AFP","المناعة والأمصال","afp","يقيس ألفا فيتوبروتين، وهو بروتين يرتفع في بعض حالات الكبد والأورام الجنينية."],["Alpha-1 antitrypsin","المناعة والأمصال","alpha-1-antitrypsin","يقيس ألفا-1 أنتيتريبسين، وهو بروتين يحمي الأنسجة من بعض الإنزيمات."],["Alpha-2 macroglobulin","المناعة والأمصال","alpha-2-macroglobulin","يقيس ألفا-2 ماكروجلوبيولين، وهو بروتين ينظم نشاط الإنزيمات البروتينية في الدم."],["Ambeic antibody","المناعة والأمصال","ambeic-antibody","يكشف الأجسام المضادة لطفيل الأميبا (الإنتميبا هيستوليتيكا)."],["Amyloid A protein","المناعة والأمصال","amyloid-a-protein","يقيس بروتين الأميلويد A في الدم، وهو من مؤشرات الالتهاب."],["ANA (Elisa)","المناعة والأمصال","ana-elisa","يكشف الأجسام المضادة للنواة بطريقة الإليزا."],["ANA (IFA)","المناعة والأمصال","ana-ifa","يكشف الأجسام المضادة للنواة بالمجهر الفلوري."],["ANCA-Total","المناعة والأمصال","anca-total","يكشف الأجسام المضادة السيتوبلازمية للخلايا المتعادلة."],["Anti Cardiolipin IgG (ACL IgG)","المناعة والأمصال","anti-cardiolipin-igg-acl-igg","يقيس الأجسام المضادة للكارديوليبين من نوع IgG."],["Anti Cardiolipin IgM (ACL IgM)","المناعة والأمصال","anti-cardiolipin-igm-acl-igm","يقيس الأجسام المضادة للكارديوليبين من نوع IgM."],["Anti CCP antibodies","المناعة والأمصال","anti-ccp-antibodies","يقيس الأجسام المضادة للببتيد الحلقي الستيروليني، المرتبطة بالتهاب المفاصل الروماتويدي."],["Anti Centromere Antibodies","المناعة والأمصال","anti-centromere-antibodies","يكشف الأجسام المضادة للسنترومير، وهي من الأجسام المضادة المرتبطة بأمراض المناعة الذاتية."],["Anti Endomysial IgA","المناعة والأمصال","anti-endomysial-iga","يكشف الأجسام المضادة للاندوميسيوم من نوع IgA، المرتبطة بحساسية القمح."],["Anti Jo1","المناعة والأمصال","anti-jo1","يكشف الأجسام المضادة Jo-1، المرتبطة ببعض أمراض العضلات المناعية."],["Anti Keratin Antibodies","المناعة والأمصال","anti-keratin-antibodies","يكشف الأجسام المضادة للكيراتين؛ الاستخدام التشخيصي لهذا البند غير موثق في الكتالوج."],["Anti LKM (Liver Kidney Microsomal Antibody)","المناعة والأمصال","anti-lkm-liver-kidney-microsomal-antibody","يكشف الأجسام المضادة الميكروسومية للكبد والكلى."],["Anti Microsomal Antibody","المناعة والأمصال","anti-microsomal-antibody","يكشف الأجسام المضادة الميكروسومية، وغالباً ضد إنزيمات الغدة الدرقية."],["Anti Mitochondrial antibody (AMA)","المناعة والأمصال","anti-mitochondrial-antibody-ama","يكشف الأجسام المضادة للميتوكوندريا، المرتبطة بأمراض المسار الصفراوي."],["Anti Parietal Cell Antibody (APA)","المناعة والأمصال","anti-parietal-cell-antibody-apa","يكشف الأجسام المضادة لخلايا المعدة الجدارية."],["Anti Phospholipid IgG (APL IgG)","المناعة والأمصال","anti-phospholipid-igg-apl-igg","يقيس الأجسام المضادة للفوسفوليبيد من نوع IgG."],["Anti Phospholipid IgM (APL IgM)","المناعة والأمصال","anti-phospholipid-igm-apl-igm","يقيس الأجسام المضادة للفوسفوليبيد من نوع IgM."],["Anti reticulin","المناعة والأمصال","anti-reticulin","يكشف الأجسام المضادة للريتيكولين، وقد ترتبط ببعض أمراض الجهاز الهضمي المناعية."],["Anti Scl 70","المناعة والأمصال","anti-scl-70","يكشف الأجسام المضادة Scl-70، المرتبطة بتصلب الجلد."],["Anti Smith","المناعة والأمصال","anti-smith","يكشف الأجسام المضادة Sm، وهي من المؤشرات المرتبطة بالذئبة الحمراء."],["Anti Smooth muscle antibody (ASMA)","المناعة والأمصال","anti-smooth-muscle-antibody-asma","يكشف الأجسام المضادة للعضلات الملساء، المرتبطة بالتهاب الكبد المناعي."],["Anti SSA (Ro)","المناعة والأمصال","anti-ssa-ro","يكشف الأجسام المضادة SSA/Ro، وهي من الأجسام المضادة المرتبطة بأمراض المناعة الذاتية."],["Anti SSB (La)","المناعة والأمصال","anti-ssb-la","يكشف الأجسام المضادة SSB/La، وهي من الأجسام المضادة المرتبطة بأمراض المناعة الذاتية."],["Anti thrombin III","المناعة والأمصال","anti-thrombin-iii","يقيس مضاد الثرومبين الثالث، وهو مثبط طبيعي للتخثر."],["Anti Thyroglobulin Ab","المناعة والأمصال","anti-thyroglobulin-ab","يقيس الأجسام المضادة للثيروجلوبيولين."],["Anti Thyroid Peroxidase Ab (Anti TPO)","المناعة والأمصال","anti-thyroid-peroxidase-ab-anti-tpo","يقيس الأجسام المضادة لإنزيم بيروكسيداز الغدة الدرقية."],["Anti-DGP Ab","المناعة والأمصال","anti-dgp-ab","يقيس الأجسام المضادة للببتيدات المنزوعة الأمين من الجليادين."],["Anti-gliadin IgA","المناعة والأمصال","anti-gliadin-iga","يقيس الأجسام المضادة للجليادين من نوع IgA."],["Anti-gliadin IgG","المناعة والأمصال","anti-gliadin-igg","يقيس الأجسام المضادة للجليادين من نوع IgG."],["Anti-RNP","المناعة والأمصال","anti-rnp","يكشف الأجسام المضادة للريبونيوكلوبروتين."],["Apolipoprotein A1","المناعة والأمصال","apolipoprotein-a1","يقيس أبوليبوبروتين A1، وهو البروتين الرئيسي في الكوليسترول عالي الكثافة."],["Apolipoprotein B","المناعة والأمصال","apolipoprotein-b","يقيس أبوليبوبروتين B، وهو البروتين الرئيسي في الكوليسترول منخفض الكثافة."],["ASCA-IgG","المناعة والأمصال","asca-igg","يقيس الأجسام المضادة للخمائر من نوع IgG، المرتبطة بأمراض الأمعاء الالتهابية."],["ASOT","المناعة والأمصال","asot","يقيس الأجسام المضادة للستربتوليسين O، ودليل على تعرض سابق للبكتيريا السبحية."],["B2 Glycoprotein IgM","المناعة والأمصال","b2-glycoprotein-igm","يقيس الأجسام المضادة للبيتا-2 جليكوبروتين من نوع IgM."],["Bilharzias Antibodies (serum)","المناعة والأمصال","bilharzias-antibodies-serum","يكشف الأجسام المضادة لطفيل البلهارسيا في الدم."],["Bilharzias Antigen (serum)","المناعة والأمصال","bilharzias-antigen-serum","يكشف مستضد البلهارسيا في الدم، كمؤشر على وجود عدوى نشطة."],["Bilharzias Antigen (urine)","المناعة والأمصال","bilharzias-antigen-urine","يكشف مستضد البلهارسيا في البول، كمؤشر على وجود عدوى نشطة."],["Brucella (IgG)","المناعة والأمصال","brucella-igg","يكشف الأجسام المضادة IgG لبكتيريا البروسيلا."],["Brucella (IgM)","المناعة والأمصال","brucella-igm","يكشف الأجسام المضادة IgM لبكتيريا البروسيلا."],["Brucella Test","المناعة والأمصال","brucella-test","يكشف الأجسام المضادة لبكتيريا البروسيلا."],["C3","المناعة والأمصال","c3","يقيس المكون الثالث من نظام المكمل المناعي."],["C4","المناعة والأمصال","c4","يقيس المكون الرابع من نظام المكمل المناعي."],["CA 125","المناعة والأمصال","ca-125","يقيس مستضد CA 125، ويُستخدم في متابعة بعض أورام المبيض."],["CA 15.3","المناعة والأمصال","ca-15-3","يقيس مستضد CA 15.3، المرتبط بأورام الثدي."],["CA 19.9","المناعة والأمصال","ca-19-9","يقيس مستضد CA 19.9، المرتبط بأورام الجهاز الهضمي والبنكرياس."],["CD 10","المناعة والأمصال","cd-10","يقيس نسبة الخلايا الحاملة للعلامة CD10 بالتحليل المناعي الخلوي."],["CD 19","المناعة والأمصال","cd-19","يقيس نسبة الخلايا الحاملة للعلامة CD19 بالتحليل المناعي الخلوي."],["CD 20","المناعة والأمصال","cd-20","يقيس نسبة الخلايا الحاملة للعلامة CD20 بالتحليل المناعي الخلوي."],["CD 3","المناعة والأمصال","cd-3","يقيس نسبة الخلايا الحاملة للعلامة CD3 بالتحليل المناعي الخلوي."],["CD 34","المناعة والأمصال","cd-34","يقيس نسبة الخلايا الحاملة للعلامة CD34 بالتحليل المناعي الخلوي."],["CD 5","المناعة والأمصال","cd-5","يقيس نسبة الخلايا الحاملة للعلامة CD5 بالتحليل المناعي الخلوي."],["CD 7","المناعة والأمصال","cd-7","يقيس نسبة الخلايا الحاملة للعلامة CD7 بالتحليل المناعي الخلوي."],["CEA","المناعة والأمصال","cea","يقيس المستضد السرطاني الجنيني، ويُستخدم في متابعة بعض الأورام."],["Ceruloplasmin","المناعة والأمصال","ceruloplasmin","يقيس السيرولوبلازمين، وهو البروتين الناقل للنحاس في الدم."],["Chlamydia antigen","المناعة والأمصال","chlamydia-antigen","يكشف مستضد بكتيريا الكلاميديا في العينة."],["Chlamydia lgG","المناعة والأمصال","chlamydia-lgg","يكشف الأجسام المضادة IgG لبكتيريا الكلاميديا."],["CMV DNA by PCR","المناعة والأمصال","cmv-dna-by-pcr","يكشف الحمض النووي للفيروس المضخم للخلايا بالـ PCR."],["CMV IgG","المناعة والأمصال","cmv-igg","يكشف الأجسام المضادة IgG للفيروس المضخم للخلايا."],["CMV IgM","المناعة والأمصال","cmv-igm","يكشف الأجسام المضادة IgM للفيروس المضخم للخلايا."],["CRP","المناعة والأمصال","crp","يقيس البروتين التفاعلي C، وهو مؤشر على وجود التهاب."],["Cryoglobulins","المناعة والأمصال","cryoglobulins","يكشف وجود الجلوبيولينات البردية في الدم."],["ds-DNA (Anti DNA antibody)","المناعة والأمصال","ds-dna-anti-dna-antibody","يكشف الأجسام المضادة للحامض النووي مزدوج الشريط."],["Endomysial IgG","المناعة والأمصال","endomysial-igg","يكشف الأجسام المضادة للاندوميسيوم من نوع IgG."],["Epstein barr virus (EBV IgG)","المناعة والأمصال","epstein-barr-virus-ebv-igg","يكشف الأجسام المضادة IgG لفيروس إبشتاين بار."],["Epstein barr virus (EBV IgM)","المناعة والأمصال","epstein-barr-virus-ebv-igm","يكشف الأجسام المضادة IgM لفيروس إبشتاين بار."],["Fasciola antibody","المناعة والأمصال","fasciola-antibody","يكشف الأجسام المضادة لطفيل الفاشيولا."],["H pylori Ab (Serum)","المناعة والأمصال","h-pylori-ab-serum","يكشف الأجسام المضادة لبكتيريا Helicobacter pylori في الدم."],["H pylori Ag (Stool) (Automated Elisa)","المناعة والأمصال","h-pylori-ag-stool-automated-elisa","يكشف مستضد بكتيريا Helicobacter pylori في البراز بالإليزا الآلي."],["H pylori Ag in Stool","المناعة والأمصال","h-pylori-ag-in-stool","يكشف مستضد بكتيريا Helicobacter pylori في البراز."],["H pylori biopsy","المناعة والأمصال","h-pylori-biopsy","يكشف بكتيريا Helicobacter pylori في عينة نسيج من المعدة."],["H pylori IgA (Serum)","المناعة والأمصال","h-pylori-iga-serum","يكشف الأجسام المضادة IgA لبكتيريا Helicobacter pylori في الدم."],["H pylori IgG (Serum)","المناعة والأمصال","h-pylori-igg-serum","يكشف الأجسام المضادة IgG لبكتيريا Helicobacter pylori في الدم."],["H pylori IgM (Serum)","المناعة والأمصال","h-pylori-igm-serum","يكشف الأجسام المضادة IgM لبكتيريا Helicobacter pylori في الدم."],["Haptoglobin","المناعة والأمصال","haptoglobin","يقيس الهابتوجلوبين، وهو بروتين يرتبط بالهيموجلوبين الحر في الدم."],["HAV Antibodies","المناعة والأمصال","hav-antibodies","يكشف الأجسام المضادة لفيروس التهاب الكبد A."],["HAV IgG antibodies","المناعة والأمصال","hav-igg-antibodies","يكشف الأجسام المضادة IgG لفيروس التهاب الكبد A، ودليل على تعرض سابق أو مناعة."],["HAV IgM antibodies","المناعة والأمصال","hav-igm-antibodies","يكشف الأجسام المضادة IgM لفيروس التهاب الكبد A، ودليل على عدوى حديثة."],["HBc IgG antibodies","المناعة والأمصال","hbc-igg-antibodies","يكشف الأجسام المضادة IgG للغلاف الداخلي لفيروس التهاب الكبد B."],["HBc IgM antibodies","المناعة والأمصال","hbc-igm-antibodies","يكشف الأجسام المضادة IgM للغلاف الداخلي لفيروس التهاب الكبد B."],["HBe antibodies","المناعة والأمصال","hbe-antibodies","يكشف الأجسام المضادة لمستضد e لفيروس التهاب الكبد B."],["HBe antigen","المناعة والأمصال","hbe-antigen","يكشف مستضد e لفيروس التهاب الكبد B."],["HBs antibodies","المناعة والأمصال","hbs-antibodies","يكشف الأجسام المضادة لمستضد السطح لفيروس التهاب الكبد B، ودليل على المناعة."],["HBs Antigen","المناعة والأمصال","hbs-antigen","يكشف مستضد السطح لفيروس التهاب الكبد B."],["HBV - DNA (Qualitative) by PCR","المناعة والأمصال","hbv-dna-qualitative-by-pcr","يكشف وجود الحمض النووي لفيروس التهاب الكبد B."],["HBV - DNA (Quantitative) by PCR","المناعة والأمصال","hbv-dna-quantitative-by-pcr","يقيس كمية الحمض النووي لفيروس التهاب الكبد B في الدم."],["HCV - RNA (Qualitative) by PCR","المناعة والأمصال","hcv-rna-qualitative-by-pcr","يكشف وجود الحمض النووي الريبوزي لفيروس التهاب الكبد C."],["HCV - RNA (Quantitative) by PCR","المناعة والأمصال","hcv-rna-quantitative-by-pcr","يقيس كمية الحمض النووي الريبوزي لفيروس التهاب الكبد C في الدم."],["HCV antibodies","المناعة والأمصال","hcv-antibodies","يكشف الأجسام المضادة لفيروس التهاب الكبد C."],["HCV genotyping","المناعة والأمصال","hcv-genotyping","يحدد النمط الجيني لفيروس التهاب الكبد C."],["HCV IgG antibodies","المناعة والأمصال","hcv-igg-antibodies","يكشف الأجسام المضادة IgG لفيروس التهاب الكبد C."],["HCV in liver biopsy by (ISH)","المناعة والأمصال","hcv-in-liver-biopsy-by-ish","يكشف الحمض النووي الريبوزي لفيروس التهاب الكبد C في عينة نسيج الكبد بالتهجين الموضعي."],["HCV lgM","المناعة والأمصال","hcv-lgm","يكشف الأجسام المضادة IgM لفيروس التهاب الكبد C."],["HDV antibody (total)","المناعة والأمصال","hdv-antibody-total","يكشف الأجسام المضادة الكلية لفيروس التهاب الكبد D."],["HDV IgG","المناعة والأمصال","hdv-igg","يكشف الأجسام المضادة IgG لفيروس التهاب الكبد D."],["HDV IgM","المناعة والأمصال","hdv-igm","يكشف الأجسام المضادة IgM لفيروس التهاب الكبد D."],["Herpes IgG I","المناعة والأمصال","herpes-igg-i","يكشف الأجسام المضادة IgG لفيروس الهربس من النوع الأول."],["Herpes IgG II","المناعة والأمصال","herpes-igg-ii","يكشف الأجسام المضادة IgG لفيروس الهربس من النوع الثاني."],["Herpes IgM I","المناعة والأمصال","herpes-igm-i","يكشف الأجسام المضادة IgM لفيروس الهربس من النوع الأول."],["Herpes IgM II","المناعة والأمصال","herpes-igm-ii","يكشف الأجسام المضادة IgM لفيروس الهربس من النوع الثاني."],["HEV antibodies IgM","المناعة والأمصال","hev-antibodies-igm","يكشف الأجسام المضادة IgM لفيروس التهاب الكبد E."],["HEV antibody IgG","المناعة والأمصال","hev-antibody-igg","يكشف الأجسام المضادة IgG لفيروس التهاب الكبد E."],["HGV-RNA by PCR","المناعة والأمصال","hgv-rna-by-pcr","يكشف الحمض النووي الريبوزي لفيروس التهاب الكبد G."],["HIV Antibody","المناعة والأمصال","hiv-antibody","يكشف الأجسام المضادة لفيروس نقص المناعة البشري."],["HIV by PCR","المناعة والأمصال","hiv-by-pcr","يكشف المادة الوراثية لفيروس نقص المناعة البشري."],["HIV by Western Blott","المناعة والأمصال","hiv-by-western-blott","اختبار تأكيدي لفيروس نقص المناعة البشري بطريقة الويسترن بلوت."],["HLA B27","المناعة والأمصال","hla-b27","يكشف وجود HLA-B27، وهو من المؤشرات المرتبطة بأمراض المفاصل الالتهابية."],["HLA Class l (ABC)","المناعة والأمصال","hla-class-l-abc","تحديد نوع HLA من الصنف الأول (A وB وC)."],["HLA Class ll (DR) by PCR","المناعة والأمصال","hla-class-ll-dr-by-pcr","تحديد نوع HLA-DR من الصنف الثاني بالـ PCR."],["HSV (I) DNA by PCR","المناعة والأمصال","hsv-i-dna-by-pcr","يكشف الحمض النووي لفيروس الهربس البسيط من النوع الأول."],["HSV (II) DNA by PCR","المناعة والأمصال","hsv-ii-dna-by-pcr","يكشف الحمض النووي لفيروس الهربس البسيط من النوع الثاني."],["Hydatid antibody","المناعة والأمصال","hydatid-antibody","يكشف الأجسام المضادة لطفيل الأكياس المائية."],["IgA","المناعة والأمصال","iga","يقيس مستوى الجلوبيولين المناعي IgA في الدم."],["IgD","المناعة والأمصال","igd","يقيس مستوى الجلوبيولين المناعي IgD في الدم."],["IgE Food allergy test panel","المناعة والأمصال","ige-food-allergy-test-panel","يقيس IgE النوعي لمجموعة من مسببات حساسية الطعام."],["IgE Inhalant allergy testing panel","المناعة والأمصال","ige-inhalant-allergy-testing-panel","يقيس IgE النوعي لمجموعة من مسببات الحساسية الاستنشاقية."],["IgM","المناعة والأمصال","igm","يقيس مستوى الجلوبيولين المناعي IgM في الدم."],["Islet cell anti body","المناعة والأمصال","islet-cell-anti-body","يكشف الأجسام المضادة لخلايا جزر البنكرياس."],["LE cell","المناعة والأمصال","le-cell","يكشف خلايا الذئبة (LE cells) في الدم."],["Lupus Anticoagulant","المناعة والأمصال","lupus-anticoagulant","يكشف مضاد التخثر الذئبي، وهو جسم مضاد قد يزيد الميل للتجلط."],["Mixed Allergy Panel (Food & Inhalant) (40 Causes)","المناعة والأمصال","mixed-allergy-panel-food-inhalant-40-causes","يقيس IgE النوعي لمجموعة مختلطة من مسببات الحساسية الغذائية والاستنشاقية."],["Monospot","المناعة والأمصال","monospot","فحص سريع للكشف عن الأجسام المضادة غير النوعية لفيروس إبشتاين بار."],["Neutrophil Function (chemotoxis)","المناعة والأمصال","neutrophil-function-chemotoxis","يقيس قدرة الخلايا المتعادلة على الحركة الكيميائية."],["Neutrophil Function (NBT)","المناعة والأمصال","neutrophil-function-nbt","اختبار اختزال النيتروترازوليوم الأزرق لتقييم قدرة الخلايا المتعادلة على القتل."],["NSE","المناعة والأمصال","nse","يقيس إنزيم التحلل العصبي النوعي، ويُستخدم كمؤشر ورمي."],["Paul Bunnel","المناعة والأمصال","paul-bunnel","اختبار أجسام مضادة غير نوعية لفيروس إبشتاين بار."],["Pediatric Panel (Food & Inhalant) (20 Causes of Al","المناعة والأمصال","pediatric-panel-food-inhalant-20-causes-of-al","يقيس IgE النوعي لمجموعة من مسببات الحساسية الغذائية والاستنشاقية للأطفال."],["Procalcitonin","المناعة والأمصال","procalcitonin","يقيس البروكالسيتونين، وهو مؤشر على العدوى البكتيرية."],["PSA (Free)","المناعة والأمصال","psa-free","يقيس الجزء الحر من مستضد البروستاتا النوعي."],["PSA (Total)","المناعة والأمصال","psa-total","يقيس مستضد البروستاتا النوعي الكلي."],["PSA Ratio","المناعة والأمصال","psa-ratio","نسبة الجزء الحر من مستضد البروستاتا إلى المستضد الكلي."],["RF (Rheumatoid Factor)","المناعة والأمصال","rf-rheumatoid-factor","يقيس العامل الروماتويدي في الدم، وهو جسم مضاد يُطلب في تقييم أمراض المفاصل."],["Rose waller (titre)","المناعة والأمصال","rose-waller-titre","اختبار روز-والر لقياس العامل الروماتويدي بعيار."],["Rota virus antigen detection","المناعة والأمصال","rota-virus-antigen-detection","يكشف مستضد فيروس الروتا في البراز، وهو من أسباب النزلات المعوية."],["RPR","المناعة والأمصال","rpr","فحص سريع غير نوعي للكشف عن مرض الزهري."],["Rubella IgG","المناعة والأمصال","rubella-igg","يكشف الأجسام المضادة IgG لفيروس الحصبة الألمانية."],["Rubella IgM","المناعة والأمصال","rubella-igm","يكشف الأجسام المضادة IgM لفيروس الحصبة الألمانية."],["Salm. paratyphi AH Ab","المناعة والأمصال","salm-paratyphi-ah-ab","يكشف الأجسام المضادة AH لبكتيريا السالمونيلا باراتيفي."],["Salm. paratyphi BH Ab","المناعة والأمصال","salm-paratyphi-bh-ab","يكشف الأجسام المضادة BH لبكتيريا السالمونيلا باراتيفي."],["Salmonella typhi (IgG)","المناعة والأمصال","salmonella-typhi-igg","يكشف الأجسام المضادة IgG لبكتيريا السالمونيلا التيفية."],["Salmonella typhi (IgM)","المناعة والأمصال","salmonella-typhi-igm","يكشف الأجسام المضادة IgM لبكتيريا السالمونيلا التيفية."],["TB - DNA by PCR","المناعة والأمصال","tb-dna-by-pcr","يكشف الحمض النووي لبكتيريا السل بالـ PCR."],["Tissue Transglutaminase(IgA)","المناعة والأمصال","tissue-transglutaminase-iga","يقيس الأجسام المضادة لإنزيم ترانسجلوتاميناز الأنسجة من نوع IgA."],["Tissue Transglutaminase(IgG)","المناعة والأمصال","tissue-transglutaminase-igg","يقيس الأجسام المضادة لإنزيم ترانسجلوتاميناز الأنسجة من نوع IgG."],["Total IgE","المناعة والأمصال","total-ige","يقيس إجمالي الجلوبيولين المناعي IgE في الدم."],["Total IgG","المناعة والأمصال","total-igg","يقيس إجمالي الجلوبيولين المناعي IgG في الدم."],["Toxo IgG","المناعة والأمصال","toxo-igg","يكشف الأجسام المضادة IgG لطفيل التوكسوبلازما."],["Toxo IgM","المناعة والأمصال","toxo-igm","يكشف الأجسام المضادة IgM لطفيل التوكسوبلازما."],["Toxo IHA","المناعة والأمصال","toxo-iha","يكشف الأجسام المضادة لطفيل التوكسوبلازما بطريقة التلازن الدموي."],["TPHA","المناعة والأمصال","tpha","اختبار تأكيدي نوعي للكشف عن مرض الزهري."],["TUBERCULIN TEST","المناعة والأمصال","tuberculin-test","اختبار جلدي يقيس تفاعل الجسم مع مستضد بكتيريا السل."],["VDRL","المناعة والأمصال","vdrl","فحص غير نوعي للكشف عن مرض الزهري."],["Weil Felix Test","المناعة والأمصال","weil-felix-test","اختبار تلازن للكشف عن عدوى الريكتسيا."],["Widal Test","المناعة والأمصال","widal-test","اختبار تلازن للكشف عن عدوى السالمونيلا (التيفود)."],["ACID-FAST STAIN (ZN Film)","الأحياء الدقيقة","acid-fast-stain-zn-film","صبغة زيل-نيلسن للبحث عن البكتيريا المقاومة للحموض في العينة."],["Blood Culture (Automated)","الأحياء الدقيقة","blood-culture-automated","مزرعة دم بنظام آلي للكشف عن البكتيريا أو الفطريات في الدم."],["Breast Discharge Culture","الأحياء الدقيقة","breast-discharge-culture","مزرعة لإفرازات الثدي للكشف عن الميكروب المسبب."],["Calprotectin in Stool","الأحياء الدقيقة","calprotectin-in-stool","يقيس الكالبروتكتين في البراز، وهو مؤشر على التهاب الأمعاء."],["Cervical Swab Culture","الأحياء الدقيقة","cervical-swab-culture","مزرعة مسحة من عنق الرحم للكشف عن الميكروب المسبب."],["Conjunctival Swab Culture","الأحياء الدقيقة","conjunctival-swab-culture","مزرعة مسحة من ملتحمة العين للكشف عن الميكروب المسبب."],["Ear Discharge Culture","الأحياء الدقيقة","ear-discharge-culture","مزرعة لإفرازات الأذن للكشف عن الميكروب المسبب."],["Eye Culture","الأحياء الدقيقة","eye-culture","مزرعة من العين للكشف عن الميكروب المسبب."],["Fungal Culture","الأحياء الدقيقة","fungal-culture","مزرعة للكشف عن الفطريات في العينة وتحديد نوعها."],["Gum Discharge Culture","الأحياء الدقيقة","gum-discharge-culture","مزرعة لإفرازات اللثة للكشف عن الميكروب المسبب."],["KOH examination","الأحياء الدقيقة","koh-examination","فحص العينة بمحلول هيدروكسيد البوتاسيوم للكشف عن الفطريات."],["Nasal Swab Culture","الأحياء الدقيقة","nasal-swab-culture","مزرعة مسحة من الأنف للكشف عن الميكروب المسبب."],["Occult Blood In Stool","الأحياء الدقيقة","occult-blood-in-stool","يكشف وجود دم خفي في البراز، وهو من فحوص الجهاز الهضمي."],["PH in Stool","الأحياء الدقيقة","ph-in-stool","يقيس درجة حموضة البراز، وتساعد في تقييم الهضم والامتصاص."],["Prostatic Discharge Examination","الأحياء الدقيقة","prostatic-discharge-examination","فحص مجهري لإفرازات البروستاتا للبحث عن الخلايا والميكروبات."],["Prostatic Secretion Culture","الأحياء الدقيقة","prostatic-secretion-culture","مزرعة لإفرازات البروستاتا للكشف عن الميكروب المسبب."],["Pus From Wound Culture","الأحياء الدقيقة","pus-from-wound-culture","مزرعة صديد من الجرح للكشف عن الميكروب المسبب."],["Reducing substance in stool","الأحياء الدقيقة","reducing-substance-in-stool","يكشف السكريات المختزلة في البراز، كمؤشر على عدم اكتمال هضم السكريات."],["Semen Culture","الأحياء الدقيقة","semen-culture","مزرعة للسائل المنوي للكشف عن الميكروب المسبب."],["Sputum Culture","الأحياء الدقيقة","sputum-culture","مزرعة للبلغم للكشف عن الميكروب المسبب."],["Stool","الأحياء الدقيقة","stool","فحص براز عام بالعين المجردة والميكروسكوب."],["Stool Culture","الأحياء الدقيقة","stool-culture","مزرعة براز للكشف عن البكتيريا الممرضة."],["Synovial Fluid Culture","الأحياء الدقيقة","synovial-fluid-culture","مزرعة لسائل المفصل للكشف عن الميكروب المسبب."],["Throat Swab Culture","الأحياء الدقيقة","throat-swab-culture","مزرعة مسحة من الحلق للكشف عن الميكروب المسبب."],["Urethral Discharge Culture","الأحياء الدقيقة","urethral-discharge-culture","مزرعة لإفرازات الإحليل للكشف عن الميكروب المسبب."],["Urine","الأحياء الدقيقة","urine","فحص بول عام كيميائياً ومجهرياً للكشف عن مكونات البول وخلاياه."],["Urine Culture","الأحياء الدقيقة","urine-culture","مزرعة بول للكشف عن الميكروب المسبب."],["Urine Volume","الأحياء الدقيقة","urine-volume","قياس حجم البول المجموع، وغالباً في تجميعة بول يومية."],["Vaginal Swab Culture","الأحياء الدقيقة","vaginal-swab-culture","مزرعة مسحة من المهبل للكشف عن الميكروب المسبب."],["Alpha Glucosidase in semen","أخرى","alpha-glucosidase-in-semen","يقيس إنزيم ألفا جلوكوزيداز في السائل المنوي، وهو مؤشر على وظيفة البربخ."],["Anti Sperm Antibodies","أخرى","anti-sperm-antibodies","يكشف الأجسام المضادة التي تستهدف الحيوانات المنوية."],["Bone marrow examination","أخرى","bone-marrow-examination","فحص عينة من نخاع العظم بالمجهر لتقييم خلايا الدم وتكوينها."],["CSF EXAMINATION (Pleural, Synovial)","أخرى","csf-examination-pleural-synovial","تحليل سائل الجسم (نخاعي أو جنبي أو مفصلي) من حيث الخلايا والبروتين والسكر."],["FMF Gene Mutation","أخرى","fmf-gene-mutation","فحص جيني للكشف عن الطفرات المرتبطة بحمى البحر الأبيض المتوسط العائلية."],["Fructose in semen","أخرى","fructose-in-semen","يقيس الفركتوز في السائل المنوي، وهو مصدر الطاقة الرئيسي للحيوانات المنوية."],["Liquid Base Cytology (LBC)","أخرى","liquid-base-cytology-lbc","تحضير الخلايا في وسط سائل لفحصها مجهرياً، ويُستخدم غالباً لمسحة عنق الرحم."],["POST-COITAL","أخرى","post-coital","فحص مخاط عنق الرحم بعد الجماع للبحث عن الحيوانات المنوية وحركتها."],["Semen Examination","أخرى","semen-examination","تحليل السائل المنوي: الحجم والعدد والحركة والشكل."],["Semen Examination WHO5","أخرى","semen-examination-who5","تحليل السائل المنوي وفق معايير منظمة الصحة العالمية (الإصدار الخامس)."],["Semen Examination(CASA)","أخرى","semen-examination-casa","تحليل السائل المنوي بالتحليل الآلي المحوسب للعدد والحركة."],["Stone Analysis","أخرى","stone-analysis","تحليل التركيب الكيميائي للحصوة المطرودة."],["Stone calculus","أخرى","stone-calculus","تحليل التركيب الكيميائي للحصوة (حجر) المطرودة."]];
+function n(s){return s.toLowerCase()
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+ .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627")
+ .replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+ .replace(/[^\w\u0600-\u06FF]+/g," ").replace(/\s+/g," ").trim();}
+var I=D.map(function(r){return {n:r[0],c:r[1],s:r[2],h:n(r[0]+" "+r[1]+" "+r[3])};});
+var q=document.getElementById("q"),res=document.getElementById("qres"),
+    meta=document.getElementById("qmeta"),cats=document.getElementById("cats");
+if(!q||!res||!meta||!cats){return;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function render(){
+  var terms=n(q.value).split(" ").filter(Boolean);
+  if(!terms.length){res.hidden=true;cats.hidden=false;meta.hidden=true;res.innerHTML="";return;}
+  var out=[],i,k,ok,m;
+  for(i=0;i<I.length;i++){
+    m=I[i];ok=true;
+    for(k=0;k<terms.length;k++){if(m.h.indexOf(terms[k])<0){ok=false;break;}}
+    if(ok){out.push(m);}
+  }
+  cats.hidden=true;res.hidden=false;meta.hidden=false;
+  meta.textContent=out.length?(out.length+" نتيجة"):
+    "مفيش تحليل بالاسم ده. جرّب كلمة تانية أو كلّمنا على أرقام الفروع.";
+  var lim=out.slice(0,80),h="";
+  for(i=0;i<lim.length;i++){
+    h+='<a class="trow" href="tests/'+lim[i].s+'.html"><span class="tn">'+esc(lim[i].n)+
+       '</span><span class="tc">'+esc(lim[i].c)+'</span></a>';
+  }
+  if(out.length>80){h+='<p class="empty">فيه نتايج أكتر، اكتب كلمة أدق.</p>';}
+  res.innerHTML=h;
+}
+var t=null;
+q.addEventListener("input",function(){if(t){clearTimeout(t);}t=setTimeout(render,70);});
+q.addEventListener("search",render);
+})();
+</script>
 </body>
-  </html>
+</html>
