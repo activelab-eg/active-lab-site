@@ -39,14 +39,14 @@
   /* ---------- hero ---------- */
   .hero{
     background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(242,247,253,.52) 55%,rgba(230,240,250,.66) 100%),
-      url('img/hero-c-800.webp') center/cover no-repeat,#eef5fc;
+      url('img/hero-9574399-800.webp') center/cover no-repeat,#eef5fc;
     border-bottom:4px solid var(--red);
     padding:34px 0 32px;
     text-align:center;
   }
   @media (min-width:601px){
     .hero{background-image:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(242,247,253,.52) 55%,rgba(230,240,250,.66) 100%),
-      url('img/hero-c-1600.webp')}
+      url('img/hero-9574399-1600.webp')}
   }
   .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 0}
   .tag{
@@ -101,21 +101,29 @@
     font-size:.78rem;font-weight:700;color:var(--blue);background:#eaf2fb;
     border-radius:999px;padding:2px 10px;white-space:nowrap;
   }
-  .subs{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
-  .sub{background:#fbfdff;border:1px solid var(--line);border-radius:10px}
+  .subs{padding:0 10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (min-width:601px){.subs{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:901px){.subs{grid-template-columns:repeat(4,1fr)}}
+  .sub{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(11,79,156,.06)}
+  .sub[open]{grid-column:1/-1;box-shadow:0 2px 10px rgba(11,79,156,.10)}
   .sub > summary{
-    display:flex;align-items:center;gap:8px;cursor:pointer;
-    padding:11px 14px;font-weight:700;font-size:.95rem;color:#22405f;list-style:none;
+    display:flex;align-items:center;gap:9px;cursor:pointer;
+    padding:10px 11px;list-style:none;min-height:62px;
   }
   .sub > summary::-webkit-details-marker{display:none}
-  .sub > summary::after{
-    content:"\25BE";margin-inline-start:auto;color:#8298ae;font-size:.78rem;
-    transition:transform .15s ease;
+  .ico{
+    flex:0 0 auto;width:40px;height:40px;border-radius:12px;padding:0 2px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#fff;font-weight:700;font-size:.8rem;line-height:1.05;
   }
-  .sub[open] > summary::after{transform:rotate(180deg)}
+  .ico.sm{font-size:.65rem}
+  .stx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:right}
+  .sub-name{font-weight:700;font-size:.86rem;line-height:1.3;color:var(--ink)}
+  .sub-lat{font-size:.65rem;line-height:1.2;color:var(--muted);direction:ltr;unicode-bidi:isolate;
+    text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sub-count{
-    font-size:.74rem;font-weight:700;color:var(--muted);background:#eef4fb;
-    border-radius:999px;padding:1px 8px;white-space:nowrap;
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#eef5fb;color:var(--blue-dark);
+    font-size:.76rem;font-weight:700;display:flex;align-items:center;justify-content:center;
   }
   .tests{list-style:none;margin:0;padding:0 14px 12px;columns:1;column-gap:22px}
   .tests li{
@@ -251,7 +259,7 @@
       <summary><span class="cat-name">تحاليل الدم</span><span class="cat-count">44 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">صورة الدم العامة</span><span class="sub-count">10 تحليل</span></summary>
+          <summary><span class="ico" style="background:#8d5a63">دم</span><span class="stx"><span class="sub-name">صورة الدم العامة</span><span class="sub-lat" dir="ltr">CBC</span></span><span class="sub-count">10</span></summary>
           <ul class="tests">
             <li><a href="tests/cbc.html">CBC</a></li>
             <li><a href="tests/esr.html">ESR</a></li>
@@ -266,7 +274,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-count">7 تحليل</span></summary>
+          <summary><span class="ico" style="background:#a8763a">زمرة</span><span class="stx"><span class="sub-name">فصائل الدم والتوافق</span><span class="sub-lat" dir="ltr">Blood Type</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/abo.html">ABO</a></li>
             <li><a href="tests/blood-rh.html">Blood Rh</a></li>
@@ -278,7 +286,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-count">20 تحليل</span></summary>
+          <summary><span class="ico" style="background:#4f6f9c">تجلط</span><span class="stx"><span class="sub-name">التخثر وعوامل التجلط</span><span class="sub-lat" dir="ltr">Coagulation</span></span><span class="sub-count">20</span></summary>
           <ul class="tests">
             <li><a href="tests/bleeding-time.html">Bleeding Time</a></li>
             <li><a href="tests/clotting-time.html">Clotting Time</a></li>
@@ -303,7 +311,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-count">7 تحليل</span></summary>
+          <summary><span class="ico" style="background:#7d5a8e">فقر</span><span class="stx"><span class="sub-name">أنيميا وأمراض الدم الأخرى</span><span class="sub-lat" dir="ltr">Anemia</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/g6pd-qualitative.html">G6PD (Qualitative)</a></li>
             <li><a href="tests/g6pd-quantitative.html">G6PD (Quantitative)</a></li>
@@ -320,7 +328,7 @@
       <summary><span class="cat-name">الكيمياء</span><span class="cat-count">155 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">الفيتامينات</span><span class="sub-count">12 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#3f7d6e">فيتامين</span><span class="stx"><span class="sub-name">الفيتامينات</span><span class="sub-lat" dir="ltr">Vitamins</span></span><span class="sub-count">12</span></summary>
           <ul class="tests">
             <li><a href="tests/biotin.html">Biotin</a></li>
             <li><a href="tests/folate-folic-acid.html">Folate (Folic Acid)</a></li>
@@ -337,7 +345,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الأدوية والسموم</span><span class="sub-count">21 تحليل</span></summary>
+          <summary><span class="ico" style="background:#b4534b">سموم</span><span class="stx"><span class="sub-name">الأدوية والسموم</span><span class="sub-lat" dir="ltr">Toxins</span></span><span class="sub-count">21</span></summary>
           <ul class="tests">
             <li><a href="tests/alcohol-in-blood.html">Alcohol (In blood)</a></li>
             <li><a href="tests/amphetamine.html">Amphetamine</a></li>
@@ -363,7 +371,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">غازات الدم والحموضة</span><span class="sub-count">4 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#8a6a3b">غازات</span><span class="stx"><span class="sub-name">غازات الدم والحموضة</span><span class="sub-lat" dir="ltr">Blood Gases</span></span><span class="sub-count">4</span></summary>
           <ul class="tests">
             <li><a href="tests/blood-gases.html">Blood Gases</a></li>
             <li><a href="tests/blood-ph.html">Blood ph</a></li>
@@ -372,7 +380,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">السكر</span><span class="sub-count">9 تحليل</span></summary>
+          <summary><span class="ico" style="background:#6d7b3c">سكر</span><span class="stx"><span class="sub-name">السكر</span><span class="sub-lat" dir="ltr">Diabetes</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/acetone-in-urine.html">Acetone in urine</a></li>
             <li><a href="tests/eag.html">eAG</a></li>
@@ -386,7 +394,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">وظائف الكبد</span><span class="sub-count">15 تحليل</span></summary>
+          <summary><span class="ico" style="background:#6b5b4b">كبد</span><span class="stx"><span class="sub-name">وظائف الكبد</span><span class="sub-lat" dir="ltr">Liver</span></span><span class="sub-count">15</span></summary>
           <ul class="tests">
             <li><a href="tests/5-nucleotidase.html">5\ Nucleotidase</a></li>
             <li><a href="tests/a-g-ratio.html">A/G Ratio</a></li>
@@ -406,7 +414,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">وظائف الكلى</span><span class="sub-count">29 تحليل</span></summary>
+          <summary><span class="ico" style="background:#7b8794">كلى</span><span class="stx"><span class="sub-name">وظائف الكلى</span><span class="sub-lat" dir="ltr">Kidney</span></span><span class="sub-count">29</span></summary>
           <ul class="tests">
             <li><a href="tests/albumin-urine.html">Albumin (Urine)</a></li>
             <li><a href="tests/albumin-creatinine-ratio.html">Albumin / creatinine ratio</a></li>
@@ -440,7 +448,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الدهون</span><span class="sub-count">8 تحليل</span></summary>
+          <summary><span class="ico" style="background:#9a5f8a">دهون</span><span class="stx"><span class="sub-name">الدهون</span><span class="sub-lat" dir="ltr">Lipids</span></span><span class="sub-count">8</span></summary>
           <ul class="tests">
             <li><a href="tests/cholesterol.html">Cholesterol</a></li>
             <li><a href="tests/hdl.html">HDL</a></li>
@@ -453,7 +461,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الأملاح والكهارل</span><span class="sub-count">16 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#4a7d8c">أملاح</span><span class="stx"><span class="sub-name">الأملاح والكهارل</span><span class="sub-lat" dir="ltr">Electrolytes</span></span><span class="sub-count">16</span></summary>
           <ul class="tests">
             <li><a href="tests/bicarbonate.html">Bicarbonate</a></li>
             <li><a href="tests/calcium-ca-urine.html">Calcium (Ca) urine</a></li>
@@ -474,7 +482,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-count">22 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#5b7f9a">معادن</span><span class="stx"><span class="sub-name">المعادن والعناصر النادرة</span><span class="sub-lat" dir="ltr">Trace Metals</span></span><span class="sub-count">22</span></summary>
           <ul class="tests">
             <li><a href="tests/aluminium-blood.html">Aluminium (blood)</a></li>
             <li><a href="tests/aluminium-urine.html">Aluminium (urine)</a></li>
@@ -501,7 +509,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-count">6 تحليل</span></summary>
+          <summary><span class="ico" style="background:#7f6a4f">قلب</span><span class="stx"><span class="sub-name">إنزيمات القلب والعضلات</span><span class="sub-lat" dir="ltr">Cardiac</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/aldolase.html">Aldolase</a></li>
             <li><a href="tests/ck-mb.html">CK (MB)</a></li>
@@ -512,7 +520,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-count">7 تحليل</span></summary>
+          <summary><span class="ico" style="background:#6a7f5f">حديد</span><span class="stx"><span class="sub-name">الحديد والبروتينات الناقلة</span><span class="sub-lat" dir="ltr">Iron</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/ferritin.html">Ferritin</a></li>
             <li><a href="tests/iron-total-serum.html">Iron Total (Serum)</a></li>
@@ -524,7 +532,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-count">6 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#a0603f">إنزيم</span><span class="stx"><span class="sub-name">إنزيمات وأحماض أمينية أخرى</span><span class="sub-lat" dir="ltr">Enzymes</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/ace.html">ACE</a></li>
             <li><a href="tests/aminogram-plasma.html">Aminogram (plasma)</a></li>
@@ -540,7 +548,7 @@
       <summary><span class="cat-name">الهرمونات</span><span class="cat-count">59 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">الغدة الدرقية</span><span class="sub-count">11 تحليل</span></summary>
+          <summary><span class="ico" style="background:#8d5a63">غدة</span><span class="stx"><span class="sub-name">الغدة الدرقية</span><span class="sub-lat" dir="ltr">Thyroid</span></span><span class="sub-count">11</span></summary>
           <ul class="tests">
             <li><a href="tests/calcitonin.html">Calcitonin</a></li>
             <li><a href="tests/free-t3.html">Free T3</a></li>
@@ -556,7 +564,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-count">19 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#a8763a">خصوبة</span><span class="stx"><span class="sub-name">الخصوبة والهرمونات الجنسية</span><span class="sub-lat" dir="ltr">Fertility</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/17-oh-progesterone.html">17 OH Progesterone</a></li>
             <li><a href="tests/amh.html">AMH</a></li>
@@ -580,7 +588,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-count">15 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#4f6f9c">كظرية</span><span class="stx"><span class="sub-name">الغدة الكظرية والنخامية</span><span class="sub-lat" dir="ltr">Adrenal</span></span><span class="sub-count">15</span></summary>
           <ul class="tests">
             <li><a href="tests/acth-9-am.html">ACTH (9 AM)</a></li>
             <li><a href="tests/acth-9-pm.html">ACTH (9 PM)</a></li>
@@ -600,7 +608,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-count">10 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#7d5a8e">تمثيل</span><span class="stx"><span class="sub-name">هرمونات السكر والتمثيل الغذائي</span><span class="sub-lat" dir="ltr">Metabolic</span></span><span class="sub-count">10</span></summary>
           <ul class="tests">
             <li><a href="tests/c-peptide-fasting.html">C-Peptide (Fasting)</a></li>
             <li><a href="tests/c-peptide-posprendial.html">C-Peptide (Posprendial)</a></li>
@@ -615,7 +623,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">هرمونات أخرى</span><span class="sub-count">4 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#3f7d6e">هرمون</span><span class="stx"><span class="sub-name">هرمونات أخرى</span><span class="sub-lat" dir="ltr">Hormones</span></span><span class="sub-count">4</span></summary>
           <ul class="tests">
             <li><a href="tests/erythropoietin-epo.html">Erythropoietin (EPO)</a></li>
             <li><a href="tests/gastrin.html">Gastrin</a></li>
@@ -629,7 +637,7 @@
       <summary><span class="cat-name">المناعة والأمصال</span><span class="cat-count">158 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">فيروسات الكبد</span><span class="sub-count">24 تحليل</span></summary>
+          <summary><span class="ico" style="background:#b4534b">كبد</span><span class="stx"><span class="sub-name">فيروسات الكبد</span><span class="sub-lat" dir="ltr">Hepatitis</span></span><span class="sub-count">24</span></summary>
           <ul class="tests">
             <li><a href="tests/hav-antibodies.html">HAV Antibodies</a></li>
             <li><a href="tests/hav-igg-antibodies.html">HAV IgG antibodies</a></li>
@@ -658,7 +666,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الفيروسات</span><span class="sub-count">19 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#8a6a3b">فيروس</span><span class="stx"><span class="sub-name">الفيروسات</span><span class="sub-lat" dir="ltr">Viruses</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/cmv-dna-by-pcr.html">CMV DNA by PCR</a></li>
             <li><a href="tests/cmv-igg.html">CMV IgG</a></li>
@@ -682,7 +690,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-count">8 تحليل</span></summary>
+          <summary><span class="ico" style="background:#6d7b3c">قمح</span><span class="stx"><span class="sub-name">حساسية القمح والجهاز الهضمي</span><span class="sub-lat" dir="ltr">Celiac</span></span><span class="sub-count">8</span></summary>
           <ul class="tests">
             <li><a href="tests/anti-endomysial-iga.html">Anti Endomysial IgA</a></li>
             <li><a href="tests/anti-dgp-ab.html">Anti-DGP Ab</a></li>
@@ -695,7 +703,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">دلالات الأورام</span><span class="sub-count">9 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#6b5b4b">أورام</span><span class="stx"><span class="sub-name">دلالات الأورام</span><span class="sub-lat" dir="ltr">Tumor Markers</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/afp.html">AFP</a></li>
             <li><a href="tests/ca-125.html">CA 125</a></li>
@@ -709,7 +717,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">المناعة الذاتية</span><span class="sub-count">32 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#7b8794">ذاتية</span><span class="stx"><span class="sub-name">المناعة الذاتية</span><span class="sub-lat" dir="ltr">Autoimmune</span></span><span class="sub-count">32</span></summary>
           <ul class="tests">
             <li><a href="tests/ana-elisa.html">ANA (Elisa)</a></li>
             <li><a href="tests/ana-ifa.html">ANA (IFA)</a></li>
@@ -746,7 +754,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-count">9 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#9a5f8a">حساسية</span><span class="stx"><span class="sub-name">الحساسية والجلوبيولينات</span><span class="sub-lat" dir="ltr">Allergy</span></span><span class="sub-count">9</span></summary>
           <ul class="tests">
             <li><a href="tests/iga.html">IgA</a></li>
             <li><a href="tests/igd.html">IgD</a></li>
@@ -760,7 +768,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-count">33 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#4a7d8c">بكتيريا</span><span class="stx"><span class="sub-name">البكتيريا والطفيليات</span><span class="sub-lat" dir="ltr">Bacteria</span></span><span class="sub-count">33</span></summary>
           <ul class="tests">
             <li><a href="tests/ambeic-antibody.html">Ambeic antibody</a></li>
             <li><a href="tests/asot.html">ASOT</a></li>
@@ -798,7 +806,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">مناعة والتهاب</span><span class="sub-count">24 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#5b7f9a">مناعة</span><span class="stx"><span class="sub-name">مناعة والتهاب</span><span class="sub-lat" dir="ltr">Inflammation</span></span><span class="sub-count">24</span></summary>
           <ul class="tests">
             <li><a href="tests/alpha-1-antitrypsin.html">Alpha-1 antitrypsin</a></li>
             <li><a href="tests/alpha-2-macroglobulin.html">Alpha-2 macroglobulin</a></li>
@@ -832,7 +840,7 @@
       <summary><span class="cat-name">الأحياء الدقيقة</span><span class="cat-count">29 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">المزارع</span><span class="sub-count">19 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#7f6a4f">مزرعة</span><span class="stx"><span class="sub-name">المزارع</span><span class="sub-lat" dir="ltr">Cultures</span></span><span class="sub-count">19</span></summary>
           <ul class="tests">
             <li><a href="tests/blood-culture-automated.html">Blood Culture (Automated)</a></li>
             <li><a href="tests/breast-discharge-culture.html">Breast Discharge Culture</a></li>
@@ -856,7 +864,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-count">3 تحليل</span></summary>
+          <summary><span class="ico" style="background:#6a7f5f">صبغة</span><span class="stx"><span class="sub-name">صبغات وفحوص مباشرة</span><span class="sub-lat" dir="ltr">Stains</span></span><span class="sub-count">3</span></summary>
           <ul class="tests">
             <li><a href="tests/acid-fast-stain-zn-film.html">ACID-FAST STAIN (ZN Film)</a></li>
             <li><a href="tests/koh-examination.html">KOH examination</a></li>
@@ -864,7 +872,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">فحوص البراز والبول</span><span class="sub-count">7 تحليل</span></summary>
+          <summary><span class="ico" style="background:#a0603f">بول</span><span class="stx"><span class="sub-name">فحوص البراز والبول</span><span class="sub-lat" dir="ltr">Urine / Stool</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/calprotectin-in-stool.html">Calprotectin in Stool</a></li>
             <li><a href="tests/occult-blood-in-stool.html">Occult Blood In Stool</a></li>
@@ -881,7 +889,7 @@
       <summary><span class="cat-name">أخرى</span><span class="cat-count">13 تحليل</span></summary>
       <div class="subs">
         <details class="sub">
-          <summary><span class="sub-name">السائل المنوي</span><span class="sub-count">7 تحليل</span></summary>
+          <summary><span class="ico" style="background:#8d5a63">منوي</span><span class="stx"><span class="sub-name">السائل المنوي</span><span class="sub-lat" dir="ltr">Semen</span></span><span class="sub-count">7</span></summary>
           <ul class="tests">
             <li><a href="tests/alpha-glucosidase-in-semen.html">Alpha Glucosidase in semen</a></li>
             <li><a href="tests/anti-sperm-antibodies.html">Anti Sperm Antibodies</a></li>
@@ -893,7 +901,7 @@
           </ul>
         </details>
         <details class="sub">
-          <summary><span class="sub-name">فحوص متنوعة</span><span class="sub-count">6 تحليل</span></summary>
+          <summary><span class="ico sm" style="background:#a8763a">متنوع</span><span class="stx"><span class="sub-name">فحوص متنوعة</span><span class="sub-lat" dir="ltr">Misc</span></span><span class="sub-count">6</span></summary>
           <ul class="tests">
             <li><a href="tests/bone-marrow-examination.html">Bone marrow examination</a></li>
             <li><a href="tests/csf-examination-pleural-synovial.html">CSF EXAMINATION (Pleural, Synovial)</a></li>
